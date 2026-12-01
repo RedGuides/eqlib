@@ -104,11 +104,12 @@ const char* szContainerInstanceNames[] = {
 	"Personal Tradeskill Depot",
 	"Guild Depot",
 	"Persona Equipment",
+	"Collection Depot",
 
 	// Some extra in case of expansion in the future
-	"Unknown(46)",
 	"Unknown(47)",
 	"Unknown(48)",
+	"Unknown(49)",
 };
 
 const char* GetNameForContainerInstance(ItemContainerInstance container)

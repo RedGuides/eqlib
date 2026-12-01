@@ -372,7 +372,7 @@ struct [[offsetcomments]] RaidData
 /*0xdc*/
 };
 
-constexpr size_t CRaid_size = 0x3678; // @sizeof(CRaid) :: 2026-11-12 (live) @ 0x140186A19
+constexpr size_t CRaid_size = 0x3678; // @sizeof(CRaid) :: 2026-11-24 (live) @ 0x14018C589
 
 class [[offsetcomments]] CRaid : public PopDialogHandler
 {
@@ -427,7 +427,7 @@ public:
 	//EQLIB_OBJECT void SetLootTypeResponse(SCRaidMessage*);
 	//EQLIB_OBJECT void UpdateLevelAverage();
 
-/*0x0000*/ RaidData          raidData;
+/*0x0008*/ RaidData          raidData;
 /*0x00e4*/ bool              locations[MAX_RAID_SIZE];
 /*0x012c*/ RaidMember        raidMembers[MAX_RAID_SIZE];
 /*0x2d0c*/ int               raidId;

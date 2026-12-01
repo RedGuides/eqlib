@@ -62,6 +62,7 @@ class CChatWindow;
 class CChatWindowManager;
 class CCheckBoxWnd;
 class CClickStickInfo;
+class CCollectionDepotWnd;
 class CColorPickerWnd;
 class CCombatAbilityWnd;
 class CCombatSkillsSelectWnd;

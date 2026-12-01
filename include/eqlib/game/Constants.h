@@ -432,7 +432,7 @@ constexpr int HOTBUTTONS_PER_PAGE = 12;
 constexpr int MAX_HOTBUTTON_WNDS = 12;
 
 // KeypressHandler__HandleKeyUp_x has this one
-constexpr int nEQMappableCommands = 553;
+constexpr int nEQMappableCommands = 554;
 // found using __BindList_x
 constexpr int nNormalEQMappableCommands = nEQMappableCommands - 22;
 
@@ -785,7 +785,7 @@ enum ALTCURRENCY
 	ALTCURRENCY_DUPLICITOUSMARKS = 66, // FOF
 
 	ALTCURRENCY_FIRST = ALTCURRENCY_DOUBLOONS,
-	ALTCURRENCY_LAST = ALTCURRENCY_FORGOTTENRUINEDCOINS,
+	ALTCURRENCY_LAST = ALTCURRENCY_DUPLICITOUSMARKS,
 
 	ALTCURRENCY_CROWNS = 999999,
 
@@ -968,7 +968,7 @@ enum class ServerID : int {
 
 
 // zones
-constexpr int ZONE_COUNT = 888;
+constexpr int ZONE_COUNT = 894;
 
 // Math
 

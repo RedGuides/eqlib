@@ -1207,6 +1207,7 @@ ForeignPointer<CCastSpellWnd>                    pCastSpellWnd;
 ForeignPointer<CCharacterCreation>               pCharacterCreation;
 ForeignPointer<CCharacterListWnd>                pCharacterListWnd;
 ForeignPointer<ClaimWindow>                      pClaimWnd;
+ForeignPointer<CCollectionDepotWnd>              pCollectionDepotWnd;
 ForeignPointer<CColorPickerWnd>                  pColorPickerWnd;
 ForeignPointer<CCombatAbilityWnd>                pCombatAbilityWnd;
 ForeignPointer<CCombatSkillsSelectWnd>           pCombatSkillsSelectWnd;

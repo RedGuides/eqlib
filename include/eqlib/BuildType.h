@@ -33,7 +33,7 @@
 #include "eqlib/game/Expansions.h"
 
 // Defines the expansion level of this build.
-#define MQ_EXPANSION_LEVEL EXPANSION_LEVEL_SOR
+#define MQ_EXPANSION_LEVEL EXPANSION_LEVEL_FOF
 
 
 //----------------------------------------------------------------------------
@@ -78,6 +78,9 @@
 
 // Autoskills was added April 19, 2017
 #define HAS_AUTOSKILLS IS_CLIENT_DATE(20170419)
+
+// Collection Depot was added with the Favors of Fortune expansion.
+#define HAS_COLLECTION_DEPOT IS_EXPANSION_LEVEL(EXPANSION_LEVEL_FOF)
 
 // DirectX 11 Support added to Test on 9/12/2023 and Live on 1/16/2024
 #define HAS_DIRECTX_11 ((IS_CLIENT_DATE(20230912) && IS_TEST_CLIENT) || IS_CLIENT_DATE(20240116))

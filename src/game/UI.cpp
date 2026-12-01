@@ -950,6 +950,7 @@ static std::unordered_multimap<std::string_view, ForeignPointer<CSidlScreenWnd>&
 	{ "CharacterCreation",                      pCharacterCreation.ref<CSidlScreenWnd>() },
 	{ "CharacterListWnd",                       pCharacterListWnd.ref<CSidlScreenWnd>() },
 	{ "ClaimWnd",                               pClaimWnd.ref<CSidlScreenWnd>() },
+	{ "CollectionDepotWnd",                     pCollectionDepotWnd.ref<CSidlScreenWnd>() },
 	{ "ColorPickerWnd",                         pColorPickerWnd.ref<CSidlScreenWnd>() },
 	{ "CombatAbilityWnd",                       pCombatAbilityWnd.ref<CSidlScreenWnd>() },
 	{ "CombatSkillSelectWnd",                   pCombatSkillsSelectWnd.ref<CSidlScreenWnd>() },
