@@ -1360,6 +1360,14 @@ enum ESTMLParseState
 	STML_PARSE_STATE_HEAD,
 };
 
+struct [[offsetcomments]] SPlayerLinkNotification
+{
+/*0x00*/ const char*        PlayerName;
+/*0x08*/ CXPoint            Point;
+/*0x10*/
+};
+
+constexpr size_t CStmlWnd_size = 0x360; // @sizeof(CStmlWnd) :: 2026-12-03 (live) @ 0x1406106B5
 
 class [[offsetcomments]] CStmlWnd : public CXWnd
 {
@@ -1438,12 +1446,11 @@ public:
 	//----------------------------------------------------------------------------
 	// data members
 
-	// todo: verify
 /*0x268*/ CXStr                        STMLText;
 /*0x270*/ CircularArrayClass2<STextLine> TextLines;
 /*0x2a0*/ int32_t                      TextTotalHeight;
 /*0x2a4*/ int32_t                      TextTotalWidth;
-/*0x2a8*/ int32_t                      Unknown0x224;
+/*0x2a8*/ int32_t                      TextContentHeight;
 /*0x2b0*/ ArrayClass2<SLinkInfo>       Links;
 /*0x2d0*/ ArrayClass<STable>           Tables;
 /*0x2e8*/ bool                         bReparseNow;
@@ -1463,12 +1470,11 @@ public:
 /*0x338*/ int32_t                      HistoryIndex;
 /*0x340*/ CStmlReport*                 pStmlReport;
 /*0x348*/ int                          MaxLines;
-/*0x34c*/ int                          PlayerContextMenuIndex;
-/*0x350*/ int                          Unknown0x2ac;
-/*0x354*/ int                          Unknown0x2b0;
-/*0x358*/ int                          Unknown0x2b4;
-/*0x35c*/
+/*0x350*/ SPlayerLinkNotification      PlayerLinkNotification; // payload for XWM_RAIDINVITE_LINK
+/*0x360*/
 };
+
+SIZE_CHECK(CStmlWnd, CStmlWnd_size);
 
 //============================================================================
 // CTabWnd
