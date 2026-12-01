@@ -105,8 +105,9 @@ const char* szContainerInstanceNames[] = {
 	"Guild Depot",
 	"Persona Equipment",
 
+	"Collection Depot",
+
 	// Some extra in case of expansion in the future
-	"Unknown(46)",
 	"Unknown(47)",
 	"Unknown(48)",
 };

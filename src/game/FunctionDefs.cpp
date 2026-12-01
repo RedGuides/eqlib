@@ -2137,7 +2137,7 @@ FUNCTION_AT_ADDRESS(void, CEverQuest::initCustom(), CEverQuest__initCustom);
 
 // We use CLoginViewManager to find the ServerInfo instance
 FUNCTION_AT_ADDRESS(int, CLoginViewManager::HandleLButtonUp(CXPoint&), EQMain__CLoginViewManager__HandleLButtonUp);
-FUNCTION_AT_ADDRESS(unsigned int, LoginServerAPI::JoinServer(int, void*, int), EQMain__LoginServerAPI__JoinServer);
+FUNCTION_AT_ADDRESS(unsigned int, LoginServerAPI::JoinServer(int, void*, int, bool), EQMain__LoginServerAPI__JoinServer);
 
 //============================================================================
 // Function Addresses: GraphicsEngine

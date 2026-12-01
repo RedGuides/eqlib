@@ -1930,7 +1930,7 @@ public:
 // CBankWnd
 //============================================================================
 
-constexpr size_t CBankWnd_size = 0x2360; // @sizeof(CBankWnd) :: 2026-11-12 (live) @ 0x1401A1C58
+constexpr size_t CBankWnd_size = 0x2410; // @sizeof(CBankWnd) :: 2026-11-24 (live) @ 0x140391B7F
 
 class [[offsetcomments]] CBankWnd : public CGFScreenWnd, public WndEventHandler
 {
@@ -1955,6 +1955,7 @@ private:
 /*0x0520*/ CButtonWnd*            m_findItemButton;                            // FindItemButton
 /*0x0528*/ CButtonWnd*            m_dragonHoardButton;                         // DragonHoard
 /*0x0530*/ CButtonWnd*            m_tradeskillDepotButton;                     // TradeskillDepot
+/*0x0538*/ CButtonWnd*            m_collectionDepotButton;                     // CollectionDepot
 
 public:
 	// CButtonWnd* MoneyButtons[5];
@@ -2020,20 +2021,24 @@ public:
 	CButtonWnd* _get_tradeskillDepotButton() { return GetNewUIEngineWindow(m_tradeskillDepotButton, tradeskillDepotButtonComponent); }
 	__declspec(property(get = _get_tradeskillDepotButton)) CButtonWnd* TradeskillDepotButton;
 
-/*0x0538*/ UIButtonComponent      doneButtonComponent;                         // BNK_DoneButton
-/*0x05e0*/ UIButtonComponent      changeButtonComponent;                       // BNK_ChangeButton
-/*0x0688*/ UIButtonComponent      autoButtonComponent;                         // BNK_AutoButton
-/*0x0730*/ UIButtonComponent      altStorageButtonComponent;                   // BNK_AltStorageButton
-/*0x07d8*/ UIButtonComponent      findItemButtonComponent;                     // BNK_FindItemButton
-/*0x0880*/ UIButtonComponent      dragonHoardButtonComponent;                  // BNK_DragonHoard
-/*0x0928*/ UIButtonComponent      tradeskillDepotButtonComponent;              // BNK_TradeskillDepot
-/*0x09d0*/ UIButtonComponent      moneyButtonComponents[5];                    // BNK_Money%d / BNK_SharedMoney%d
-/*0x0d18*/ UIInvSlotComponent     invSlotComponents[NUM_BANK_SLOTS];           // BNK_BankSlot%d
-/*0x1cd8*/ UIInvSlotComponent     sharedSlotComponents[NUM_SHAREDBANK_SLOTS];  // BNK_SharedBankSlot%d
-/*0x2218*/ UILabelComponent       sharedBankLabelComponent;                    // BNK_SharedBankLabel
-/*0x22b8*/ UILabelComponent       bankerNameComponent;                         // BNK_BankerName
-/*0x2358*/ int                    BankSize;
-/*0x235c*/
+	CButtonWnd* _get_collectionDepotButton() { return GetNewUIEngineWindow(m_collectionDepotButton, collectionDepotButtonComponent); }
+	__declspec(property(get = _get_collectionDepotButton)) CButtonWnd* CollectionDepotButton;
+
+/*0x0540*/ UIButtonComponent      doneButtonComponent;                         // BNK_DoneButton
+/*0x05e8*/ UIButtonComponent      changeButtonComponent;                       // BNK_ChangeButton
+/*0x0690*/ UIButtonComponent      autoButtonComponent;                         // BNK_AutoButton
+/*0x0738*/ UIButtonComponent      altStorageButtonComponent;                   // BNK_AltStorageButton
+/*0x07e0*/ UIButtonComponent      findItemButtonComponent;                     // BNK_FindItemButton
+/*0x0888*/ UIButtonComponent      dragonHoardButtonComponent;                  // BNK_DragonHoard
+/*0x0930*/ UIButtonComponent      tradeskillDepotButtonComponent;              // BNK_TradeskillDepot
+/*0x09d8*/ UIButtonComponent      collectionDepotButtonComponent;              // BNK_CollectionDepot
+/*0x0a80*/ UIButtonComponent      moneyButtonComponents[5];                    // BNK_Money%d / BNK_SharedMoney%d
+/*0x0dc8*/ UIInvSlotComponent     invSlotComponents[NUM_BANK_SLOTS];           // BNK_BankSlot%d
+/*0x1d88*/ UIInvSlotComponent     sharedSlotComponents[NUM_SHAREDBANK_SLOTS];  // BNK_SharedBankSlot%d
+/*0x22c8*/ UILabelComponent       sharedBankLabelComponent;                    // BNK_SharedBankLabel
+/*0x2368*/ UILabelComponent       bankerNameComponent;                         // BNK_BankerName
+/*0x2408*/ int                    BankSize;
+/*0x240c*/
 
 	CBankWnd(CXWnd*, CXStr);
 	virtual ~CBankWnd();
@@ -3479,7 +3484,7 @@ public:
 // CFindItemWnd
 //============================================================================
 
-constexpr size_t CFindItemWnd_size = 0x408; // @sizeof(CFindItemWnd) :: 2026-11-12 (live) @ 0x1401A207C
+constexpr size_t CFindItemWnd_size = 0x410; // @sizeof(CFindItemWnd) :: 2026-11-24 (live)
 
 class [[offsetcomments]] CFindItemWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -3531,21 +3536,22 @@ public:
 /*0x380*/ CButtonWnd*         FIW_HighlightButton;
 /*0x388*/ CButtonWnd*         FIW_DestroyItem;
 /*0x390*/ CButtonWnd*         FIW_SearchDepotButton;
-/*0x398*/ CButtonWnd*         FIW_AutoUnlock;
-/*0x3a0*/ CComboWnd*          FIW_ItemLocationCombobox;
-/*0x3a8*/ CComboWnd*          FIW_ItemSlotCombobox;
-/*0x3b0*/ CComboWnd*          FIW_StatSlotCombobox;
-/*0x3b8*/ CComboWnd*          FIW_RaceSlotCombobox;
-/*0x3c0*/ CComboWnd*          FIW_ClassSlotCombobox;
-/*0x3c8*/ CComboWnd*          FIW_ItemTypeCombobox;
-/*0x3d0*/ CComboWnd*          FIW_ItemPrestigeCombobox;
-/*0x3d8*/ CComboWnd*          FIW_ItemAugmentCombobox;
-/*0x3e0*/ CComboWnd*          FIW_ItemExpansionCombobox;
-/*0x3e8*/ CEditWnd*           FIW_ItemNameInput;
-/*0x3f0*/ CEditWnd*           FIW_MaxLevelInput;
-/*0x3f8*/ CEditWnd*           FIW_MinLevelInput;
-/*0x400*/ CLabelWnd*          FIW_DragonHoardLabel;
-/*0x408*/
+/*0x398*/ CButtonWnd*         FIW_SearchCollectionDepotButton;
+/*0x3a0*/ CButtonWnd*         FIW_AutoUnlock;
+/*0x3a8*/ CComboWnd*          FIW_ItemLocationCombobox;
+/*0x3b0*/ CComboWnd*          FIW_ItemSlotCombobox;
+/*0x3b8*/ CComboWnd*          FIW_StatSlotCombobox;
+/*0x3c0*/ CComboWnd*          FIW_RaceSlotCombobox;
+/*0x3c8*/ CComboWnd*          FIW_ClassSlotCombobox;
+/*0x3d0*/ CComboWnd*          FIW_ItemTypeCombobox;
+/*0x3d8*/ CComboWnd*          FIW_ItemPrestigeCombobox;
+/*0x3e0*/ CComboWnd*          FIW_ItemAugmentCombobox;
+/*0x3e8*/ CComboWnd*          FIW_ItemExpansionCombobox;
+/*0x3f0*/ CEditWnd*           FIW_ItemNameInput;
+/*0x3f8*/ CEditWnd*           FIW_MaxLevelInput;
+/*0x400*/ CEditWnd*           FIW_MinLevelInput;
+/*0x408*/ CLabelWnd*          FIW_DragonHoardLabel;
+/*0x410*/
 };
 
 SIZE_CHECK(CFindItemWnd, CFindItemWnd_size);
@@ -6890,10 +6896,10 @@ public:
 	//virtual void Unserialize(CUnserializeBuffer&);
 
 /*0x0008*/ ZoneGuideZone                     zones[ZONE_COUNT];
-/*0xf9c8*/ ArrayClass<ZoneGuideContinent>    continents;
-/*0xf9e0*/ ArrayClass<ZoneGuideZoneType>     zoneTypes;
-/*0xf9f8*/ ArrayClass<ZoneGuideTransferType> transferTypes;
-/*0xfa10*/
+/*0xfb78*/ ArrayClass<ZoneGuideContinent>    continents;
+/*0xfb90*/ ArrayClass<ZoneGuideZoneType>     zoneTypes;
+/*0xfba8*/ ArrayClass<ZoneGuideTransferType> transferTypes;
+/*0xfbc0*/
 
 	ZoneGuideZone* GetZone(EQZoneIndex zi)
 	{
@@ -6924,22 +6930,22 @@ public:
 
 using ZonePathArray = ArrayClass<ZonePathData>;
 
-constexpr size_t ZoneGuideManagerClient_size = 0xFA50; // @sizeof(ZoneGuideManagerClient) :: 2026-11-12 (live) @ 0x14036278F
+constexpr size_t ZoneGuideManagerClient_size = 0xFC00; // @sizeof(ZoneGuideManagerClient) :: 2026-11-24 (live) @ 0x140368CFF
 
 class [[offsetcomments]] ZoneGuideManagerClient : public ZoneGuideManagerBase
 {
 	FORCE_SYMBOLS
 
 public:
-/*0xfa10*/ ZonePathArray     activePath;
-/*0xfa28*/ ZonePathArray     previewPath;
-/*0xfa40*/ EQZoneIndex       currentZone;
-/*0xfa44*/ int               heroesJourneyIndex;
-/*0xfa48*/ bool              zoneGuideDataSet;
-/*0xfa49*/ bool              includeBindZoneInPath;
-/*0xfa4a*/ bool              autoFindActivePath;
-/*0xfa4b*/ bool              findActivePath;
-/*0xfa4c*/
+/*0xfbc0*/ ZonePathArray     activePath;
+/*0xfbd8*/ ZonePathArray     previewPath;
+/*0xfbf0*/ EQZoneIndex       currentZone;
+/*0xfbf4*/ int               heroesJourneyIndex;
+/*0xfbf8*/ bool              zoneGuideDataSet;
+/*0xfbf9*/ bool              includeBindZoneInPath;
+/*0xfbfa*/ bool              autoFindActivePath;
+/*0xfbfb*/ bool              findActivePath;
+/*0xfbfc*/
 
 	EQLIB_OBJECT static ZoneGuideManagerClient& Instance();
 };

@@ -308,16 +308,16 @@ public:
 struct [[offsetcomments]] PZCPhysicsInfo
 {
 // @start: PZCPhysicsInfo Members
-/*0x00*/ float Y;
+/*0x00*/ float X;
 /*0x04*/ int ZHeading : 12;
-/*0x04*/ int Heading : 12;
-/*0x08*/ float DeltaY;
-/*0x0c*/ int Acceleration : 10;
-/*0x10*/ float Z;
-/*0x14*/ float X;
-/*0x18*/ float DeltaX;
+/*0x04*/ int Acceleration : 10;
+/*0x08*/ float DeltaZ;
+/*0x0c*/ float Y;
+/*0x10*/ float DeltaX;
+/*0x14*/ int Heading : 12;
+/*0x18*/ float Z;
 /*0x1c*/ int DeltaHeading : 10;
-/*0x20*/ float DeltaZ;
+/*0x20*/ float DeltaY;
 /*0x24*/
 
 // @end: PZCPhysicsInfo Members
@@ -493,151 +493,151 @@ public:
 /*0x01c8*/ unsigned int             LastIntimidateUse;
 
 // @start: PlayerZoneClient Members
-/*0x01cc*/ char                     GM;
-/*0x01d0*/ int                      Unknown3;
-/*0x01d4*/ unsigned int             LoginSerial;
-/*0x01d8*/ float                    AnimationSpeedRelated;
-/*0x01e0*/ int64_t                  HPCurrent;
-/*0x01e8*/ unsigned int             SitStartTime;
-/*0x01ec*/ unsigned int             LastTimeStoodStill;
-/*0x01f0*/ char                     Handle[0x20];
-/*0x0210*/ bool                     bBetaBuffed;
-/*0x0214*/ unsigned int             EnduranceMax;
-/*0x0218*/ uint8_t                  FishingEvent;
-/*0x021c*/ float                    MerchantGreed;
-/*0x0220*/ uint8_t                  Original;
-/*0x0224*/ float                    ViewHeight;
-/*0x0228*/ void*                    pTouchingSwitch;
-/*0x0230*/ uint8_t                  IsPassenger;
-/*0x0231*/ uint8_t                  Blind;
-/*0x0238*/ int64_t                  HPMax;
-/*0x0240*/ bool                     bAnimationOnPop;
-/*0x0244*/ int                      Buyer;
-/*0x0248*/ uint8_t                  StandState;
-/*0x0249*/ bool                     bTempPet;
-/*0x024c*/ LaunchSpellData          CastingData;
-/*0x0290*/ int                      NpcTintIndex;
-/*0x0294*/ bool                     bOfflineMode;
-/*0x0298*/ unsigned int             MasterID;
-/*0x02a0*/ int64_t                  GuildID;
-/*0x02a8*/ bool                     bSummoned;
-/*0x02ac*/ int                      Unknown1;
-/*0x02b0*/ float                    FallingStartZ;
-/*0x02b4*/ float                    MissileRangeToTarget;
-/*0x02b8*/ int                      Anon;
-/*0x02bc*/ int                      DoSpecialMelee;
-/*0x02c0*/ int                      PrimaryTintIndex;
-/*0x02c4*/ bool                     bShowHelm;
-/*0x02c8*/ int                      EnduranceCurrent;
-/*0x02cc*/ char                     DragNames[2][0x40];
-/*0x034c*/ int                      Deity;
-/*0x0350*/ unsigned int             LastPrimaryUseTime;
-/*0x0354*/ float                    MyWalkSpeed;
-/*0x0358*/ int                      IsAttacking;
-/*0x035c*/ EqItemGuid               realEstateItemGuid;
-/*0x036e*/ char                     Title[0x80];
-/*0x03f0*/ int                      AltAttack;
-/*0x03f4*/ bool                     bAttackRelated;
-/*0x03f8*/ float                    BearingToTarget;
-/*0x03fc*/ bool                     LFG;
-/*0x03fd*/ uint8_t                  Level;
-/*0x0400*/ int                      PetID;
-/*0x0404*/ unsigned int             CorpseDragCount;
-/*0x0408*/ int                      RealEstateID;
-/*0x040c*/ bool                     bBuffTimersOnHold;
-/*0x040d*/ char                     DraggingPlayer[0x40];
-/*0x0450*/ int                      AFK;
-/*0x0454*/ unsigned int             RespawnTimer;
-/*0x0458*/ float                    CameraOffset;
-/*0x045c*/ uint8_t                  TitleVisible;
-/*0x0460*/ int                      ManaCurrent;
-/*0x0464*/ bool                     bSwitchMoved;
-/*0x0465*/ uint8_t                  HoldingAnimation;
-/*0x0468*/ unsigned int             LastRefresh;
-/*0x046c*/ unsigned int             MinuteTimer;
-/*0x0470*/ bool                     PvPFlag;
-/*0x0471*/ char                     Suffix[0x80];
+/*0x01cc*/ unsigned int             LastResendAddPlayerPacket;
+/*0x01d0*/ void*                    pRaceGenderInfo;
+/*0x01d8*/ bool                     PvPFlag;
+/*0x01dc*/ float                    MyWalkSpeed;
+/*0x01e0*/ uint8_t                  FD;
+/*0x01e4*/ unsigned int             LastPrimaryUseTime;
+/*0x01e8*/ int                      PetID;
+/*0x01ec*/ char                     DragNames[2][0x40];
+/*0x026c*/ uint8_t                  Original;
+/*0x0270*/ int                      ManaCurrent;
+/*0x0274*/ CPhysicsInfo             LastCollision;
+/*0x02a4*/ int                      Unknown3;
+/*0x02a8*/ uint8_t                  IntimidateCount;
+/*0x02a9*/ uint8_t                  StandState;
+/*0x02ac*/ float                    ViewHeight;
+/*0x02b0*/ unsigned int             LastRefresh;
+/*0x02b4*/ uint8_t                  InPvPArea;
+/*0x02b8*/ unsigned int             StunTimer;
+/*0x02bc*/ float                    FallingStartZ;
+/*0x02c0*/ uint8_t                  Blind;
+/*0x02c1*/ bool                     berserker;
+/*0x02c2*/ bool                     bAttackRelated;
+/*0x02c4*/ unsigned int             SpellGemETA[15];
+/*0x0300*/ int                      RealEstateItemId;
+/*0x0304*/ unsigned int             CombatSkillUsed[CONCURRENT_SKILLS];
+/*0x030c*/ int                      Anon;
+/*0x0310*/ int                      EnduranceCurrent;
+/*0x0314*/ int                      DoSpecialMelee;
+/*0x0318*/ bool                     bShowHelm;
+/*0x031c*/ unsigned int             Meditating;
+/*0x0320*/ unsigned int             MinuteTimer;
+/*0x0324*/ bool                     bStationary;
+/*0x0328*/ float                    BearingToTarget;
+/*0x0330*/ int64_t                  GuildID;
+/*0x0338*/ float                    MissileRangeToTarget;
+/*0x033c*/ char                     Title[0x80];
+/*0x03bc*/ uint8_t                  Light;
+/*0x03bd*/ uint8_t                  HoldingAnimation;
+/*0x03c0*/ int                      Birthdate;
+/*0x03c4*/ unsigned int             EnduranceMax;
+/*0x03c8*/ int                      NpcTintIndex;
+/*0x03cc*/ unsigned int             FishingETA;
+/*0x03d0*/ int                      SomeData[2];
+/*0x03d8*/ unsigned int             LastTrapDamageTime;
+/*0x03dc*/ uint8_t                  FindBits;
+/*0x03e0*/ int                      ManaMax;
+/*0x03e4*/ char                     Handle[0x20];
+/*0x0404*/ EqItemGuid               realEstateItemGuid;
+/*0x0418*/ unsigned int             NextSwim;
+/*0x041c*/ unsigned int             CombatSkillTicks[CONCURRENT_SKILLS];
+/*0x0424*/ bool                     bTempPet;
+/*0x0425*/ char                     DraggingPlayer[0x40];
+/*0x0465*/ char                     GM;
+/*0x0468*/ int                      IsAttacking;
+/*0x046c*/ float                    CameraOffset;
+/*0x0470*/ bool                     LFG;
+/*0x0474*/ LaunchSpellData          CastingData;
+/*0x04b8*/ bool                     bBuffTimersOnHold;
+/*0x04b9*/ bool                     Sneak;
+/*0x04bc*/ unsigned int             CorpseDragCount;
+/*0x04c0*/ uint8_t                  Unknown0x4c0; // Legacy CharClass/TitleVisible identities are unresolved.
+/*0x04c4*/ unsigned int             LastTimeStoodStill;
+/*0x04c8*/ bool                     bBetaBuffed;
+/*0x04cc*/ int                      Buyer;
+/*0x04d0*/ int                      PrimaryTintIndex;
+/*0x04d8*/ PlayerClient*            pViewPlayer;
+/*0x04e0*/ float                    RunSpeed;
+/*0x04e4*/ bool                     bSummoned;
+/*0x04e8*/ unsigned int             NextIntimidateTime;
+/*0x04ec*/ int                      AltAttack;
+/*0x04f0*/ uint8_t                  FishingEvent;
 /*0x04f8*/ CharacterZoneClient*     pCharacter;
-/*0x0500*/ uint8_t                  GMRank;
-/*0x0501*/ uint8_t                  FindBits;
-/*0x0504*/ unsigned int             SpellGemETA[15];
-/*0x0540*/ int                      Birthdate;
-/*0x0544*/ unsigned int             LastResendAddPlayerPacket;
-/*0x0548*/ unsigned int             LastSecondaryUseTime;
-/*0x054c*/ bool                     Linkdead;
-/*0x0550*/ int                      Trader;
-/*0x0554*/ bool                     bStationary;
-/*0x0558*/ unsigned int             LastTick;
-/*0x055c*/ uint8_t                  Light;
-/*0x0560*/ unsigned int**           ppUDP;
-/*0x0568*/ float                    GetMeleeRangeVar1;
-/*0x056c*/ unsigned int             CombatSkillUsed[CONCURRENT_SKILLS];
-/*0x0574*/ unsigned int             Meditating;
-/*0x0578*/ bool                     Mercenary;
-/*0x057c*/ int                      Unknown4;
-/*0x0580*/ bool                     bAlwaysShowAura;
-/*0x0584*/ CPhysicsInfo             LastCollision;
-/*0x05b4*/ bool                     berserker;
-/*0x05b8*/ int                      SecondaryTintIndex;
-/*0x05bc*/ uint8_t                  CharClass;
-/*0x05c0*/ int                      WarCry;
-/*0x05c4*/ int                      SomeData[2];
-/*0x05cc*/ char                     LoginRelated[0x20];
-/*0x05f0*/ void*                    pRaceGenderInfo;
-/*0x05f8*/ unsigned int             NextIntimidateTime;
-/*0x05fc*/ int                      ManaMax;
-/*0x0600*/ int                      HideMode;
-/*0x0604*/ uint8_t                  LastAttack;
-/*0x0608*/ float                    RunSpeed;
-/*0x060c*/ uint8_t                  InPvPArea;
-/*0x0610*/ unsigned int             SpellCooldownETA;
-/*0x0614*/ unsigned int             StunTimer;
-/*0x0618*/ unsigned int             NextSwim;
-/*0x061c*/ uint8_t                  FD;
-/*0x0620*/ PlayerClient*            pViewPlayer;
-/*0x0628*/ bool                     Sneak;
-/*0x062c*/ unsigned int             LastRangedUsedTime;
-/*0x0630*/ unsigned int             LastTrapDamageTime;
-/*0x0634*/ unsigned int             HibernatingCount;
+/*0x0500*/ int64_t                  HPCurrent;
+/*0x0508*/ char                     Suffix[0x80];
+/*0x0588*/ unsigned int             Zone;
+/*0x058c*/ bool                     Linkdead;
+/*0x058d*/ uint8_t                  Level;
+/*0x058e*/ uint8_t                  Unknown0x58e; // Use GetClass() for the verified actor class.
+/*0x0590*/ float                    GetMeleeRangeVar1;
+/*0x0598*/ int64_t                  HPMax;
+/*0x05a0*/ unsigned int             LoginSerial;
+/*0x05a4*/ char                     LoginRelated[0x20];
+/*0x05c4*/ bool                     Mercenary;
+/*0x05c5*/ bool                     bAlwaysShowAura;
+/*0x05c8*/ unsigned int             LastMealTime;
+/*0x05cc*/ uint8_t                  LastAttack;
+/*0x05d0*/ int                      HideMode;
+/*0x05d4*/ uint8_t                  GMRank;
+/*0x05d8*/ unsigned int             SitStartTime;
+/*0x05dc*/ bool                     bSwitchMoved;
+/*0x05e0*/ unsigned int             LastTick;
+/*0x05e4*/ int                      Unknown4;
+/*0x05e8*/ unsigned int             MasterID;
+/*0x05ec*/ int                      SecondaryTintIndex;
+/*0x05f0*/ int                      Deity;
+/*0x05f4*/ bool                     bOfflineMode;
+/*0x05f8*/ unsigned int             LastRangedUsedTime;
+/*0x05fc*/ uint8_t                  IsPassenger;
+/*0x0600*/ unsigned int             HibernatingCount;
+/*0x0604*/ float                    MerchantGreed;
+/*0x0608*/ unsigned int             TimeStamp;
+/*0x0610*/ unsigned int**           ppUDP;
+/*0x0618*/ float                    AnimationSpeedRelated;
+/*0x061c*/ int                      WarCry;
+/*0x0620*/ int                      Unknown1;
+/*0x0628*/ void*                    pTouchingSwitch;
+/*0x0630*/ unsigned int             SpellCooldownETA;
+/*0x0634*/ int                      Trader;
 /*0x0638*/ int                      CurrIOState;
-/*0x063c*/ unsigned int             FishingETA;
-/*0x0640*/ unsigned int             TimeStamp;
-/*0x0644*/ unsigned int             CombatSkillTicks[CONCURRENT_SKILLS];
-/*0x064c*/ int                      RealEstateItemId;
-/*0x0650*/ uint8_t                  IntimidateCount;
-/*0x0654*/ unsigned int             Zone;
-/*0x0658*/ unsigned int             LastMealTime;
-/*0x065c*/
+/*0x063c*/ bool                     bAnimationOnPop;
+/*0x0640*/ unsigned int             LastSecondaryUseTime;
+/*0x0644*/ int                      AFK;
+/*0x0648*/ unsigned int             RespawnTimer;
+/*0x064c*/ int                      RealEstateID;
+/*0x0650*/
 
 // @end: PlayerZoneClient Members
 
-/*0x065c*/ TCircularBuffer<SDoCollisionMovementStats, MAX_MOVEMENT_STATS> MovementStats;
-/*0x0f78*/ PlayerClient*      WhoFollowing;                       // NULL if autofollow off
-/*0x0f80*/ unsigned int       GroupAssistNPC[MAX_GROUP_ASSISTS];
-/*0x0f84*/ unsigned int       RaidAssistNPC[MAX_RAID_ASSISTS];
-/*0x0f90*/ unsigned int       GroupMarkNPC[MAX_GROUP_MARK_TARGETS];
-/*0x0f9c*/ unsigned int       RaidMarkNPC[MAX_RAID_MARK_TARGETS];
-/*0x0fa8*/ unsigned int       TargetOfTarget;
-/*0x0fac*/ PZCPhysicsInfo     PZCLastPhysics;
-/*0x0fd0*/ unsigned int       ParticleCastStartTime;
-/*0x0fd4*/ unsigned int       ParticleCastDuration;
-/*0x0fd8*/ int                ParticleVisualSpellNum;
-/*0x0fe0*/ ActorClient        mActorClient;
-/*0x11f0*/ PlayerAnimationBase* pAnimation;
-/*0x11f8*/ float              MeleeRadius;                        // used by GetMeleeRange
-/*0x11fc*/ unsigned int       CollisionCounter;
-/*0x1200*/ float              CachedFloorLocationY;
-/*0x1204*/ float              CachedFloorLocationX;
-/*0x1208*/ float              CachedFloorLocationZ;
-/*0x120c*/ float              CachedFloorHeight;
-/*0x1210*/ float              CachedCeilingLocationY;
-/*0x1214*/ float              CachedCeilingLocationX;
-/*0x1218*/ float              CachedCeilingLocationZ;
-/*0x121c*/ float              CachedCeilingHeight;
-/*0x1220*/ CCapsule           StaticCollision;
-/*0x1240*/ ArrayClass<PhysicsEffect> mPhysicsEffects;
-/*0x1258*/ eqstd::vector<bool> PhysicsEffectsUpdated;
-/*0x1278*/
+/*0x0650*/ TCircularBuffer<SDoCollisionMovementStats, MAX_MOVEMENT_STATS> MovementStats;
+/*0x0f68*/ PlayerClient*      WhoFollowing;                       // NULL if autofollow off
+/*0x0f70*/ unsigned int       GroupAssistNPC[MAX_GROUP_ASSISTS];
+/*0x0f74*/ unsigned int       RaidAssistNPC[MAX_RAID_ASSISTS];
+/*0x0f80*/ unsigned int       GroupMarkNPC[MAX_GROUP_MARK_TARGETS];
+/*0x0f8c*/ unsigned int       RaidMarkNPC[MAX_RAID_MARK_TARGETS];
+/*0x0f98*/ unsigned int       TargetOfTarget;
+/*0x0f9c*/ PZCPhysicsInfo     PZCLastPhysics;
+/*0x0fc0*/ unsigned int       ParticleCastStartTime;
+/*0x0fc4*/ unsigned int       ParticleCastDuration;
+/*0x0fc8*/ int                ParticleVisualSpellNum;
+/*0x0fd0*/ ActorClient        mActorClient;
+/*0x11e0*/ PlayerAnimationBase* pAnimation;
+/*0x11e8*/ float              MeleeRadius;                        // used by GetMeleeRange
+/*0x11ec*/ unsigned int       CollisionCounter;
+/*0x11f0*/ float              CachedFloorLocationY;
+/*0x11f4*/ float              CachedFloorLocationX;
+/*0x11f8*/ float              CachedFloorLocationZ;
+/*0x11fc*/ float              CachedFloorHeight;
+/*0x1200*/ float              CachedCeilingLocationY;
+/*0x1204*/ float              CachedCeilingLocationX;
+/*0x1208*/ float              CachedCeilingLocationZ;
+/*0x120c*/ float              CachedCeilingHeight;
+/*0x1210*/ CCapsule           StaticCollision;
+/*0x1230*/ ArrayClass<PhysicsEffect> mPhysicsEffects;
+/*0x1248*/ eqstd::vector<bool> PhysicsEffectsUpdated;
+/*0x1268*/
 
 	EQLIB_OBJECT bool LegalPlayerRace();
 
@@ -738,136 +738,136 @@ struct BardQueueUnknown
 // PlayerClient
 //============================================================================
 
-constexpr size_t PlayerClient_size = 0x20D8; // @sizeof(PlayerClient) :: 2026-11-12 (live) @ 0x14030FDCE
+constexpr size_t PlayerClient_size = 0x20C8; // @sizeof(PlayerClient) :: 2026-11-24 (live)
 
 class [[offsetcomments]] PlayerClient : public PlayerZoneClient
 {
 public:
-/*0x1278*/ int               Animation;                    // Current Animation Playing.
-/*0x127c*/ int               NextAnim;
-/*0x1280*/ int               CurrLowerBodyAnim;
-/*0x1284*/ int               NextLowerBodyAnim;
-/*0x1288*/ int               CurrLowerAnimVariation;
-/*0x128c*/ int               CurrAnimVariation;
-/*0x1290*/ int               CurrAnimRndVariation;
+/*0x1268*/ int               Animation;                    // Current Animation Playing.
+/*0x126c*/ int               NextAnim;
+/*0x1270*/ int               CurrLowerBodyAnim;
+/*0x1274*/ int               NextLowerBodyAnim;
+/*0x1278*/ int               CurrLowerAnimVariation;
+/*0x127c*/ int               CurrAnimVariation;
+/*0x1280*/ int               CurrAnimRndVariation;
 
 	// Beginning of sound ids
-/*0x1294*/ int               Loop3d_SoundID;
-/*0x1298*/ int               Step_SoundID;
-/*0x129c*/ int               CurLoop_SoundID;
-/*0x12a0*/ int               Idle3d1_SoundID;
-/*0x12a4*/ int               Idle3d2_SoundID;
-/*0x12a8*/ int               Jump_SoundID;
-/*0x12ac*/ int               Hit1_SoundID;
-/*0x12b0*/ int               Hit2_SoundID;
-/*0x12b4*/ int               Hit3_SoundID;
-/*0x12b8*/ int               Hit4_SoundID;
-/*0x12bc*/ int               Gasp1_SoundID;
-/*0x12c0*/ int               Gasp2_SoundID;
-/*0x12c4*/ int               Drown_SoundID;
-/*0x12c8*/ int               Death_SoundID;
-/*0x12cc*/ int               Attk1_SoundID;
-/*0x12d0*/ int               Attk2_SoundID;
-/*0x12d4*/ int               Attk3_SoundID;
-/*0x12d8*/ int               Walk_SoundID;
-/*0x12dc*/ int               Run_SoundID;
-/*0x12e0*/ int               Crouch_SoundID;
-/*0x12e4*/ int               Swim_SoundID;
-/*0x12e8*/ int               TreadWater_SoundID;
-/*0x12ec*/ int               Climb_SoundID;
-/*0x12f0*/ int               Sit_SoundID;
-/*0x12f4*/ int               Kick_SoundID;
-/*0x12f8*/ int               Bash_SoundID;
-/*0x12fc*/ int               FireBow_SoundID;
-/*0x1300*/ int               MonkAttack1_SoundID;
-/*0x1304*/ int               MonkAttack2_SoundID;
-/*0x1308*/ int               MonkSpecial_SoundID;
-/*0x130c*/ int               PrimaryBlunt_SoundID;
-/*0x1310*/ int               PrimarySlash_SoundID;
-/*0x1314*/ int               PrimaryStab_SoundID;
-/*0x1318*/ int               Punch_SoundID;
-/*0x131c*/ int               Roundhouse_SoundID;
-/*0x1320*/ int               SecondaryBlunt_SoundID;
-/*0x1324*/ int               SecondarySlash_SoundID;
-/*0x1328*/ int               SecondaryStab_SoundID;
-/*0x132c*/ int               SwimAttack_SoundID;
-/*0x1330*/ int               TwoHandedBlunt_SoundID;
-/*0x1334*/ int               TwoHandedSlash_SoundID;
-/*0x1338*/ int               TwoHandedStab_SoundID;
-/*0x133c*/ int               SecondaryPunch_SoundID;
-/*0x1340*/ int               JumpAcross_SoundID;
-/*0x1344*/ int               WalkBackwards_SoundID;
-/*0x1348*/ int               CrouchWalk_SoundID;
-/*0x134c*/ unsigned int      LastHurtSound;
-/*0x1350*/ unsigned int      LastWalkTime;                 // used for animations
-/*0x1354*/ int               ShipRelated;                  // ID? look into.
-/*0x1358*/ int               RightHolding;                 // Nothing=0 Other/Weapon=1 shield=2
-/*0x135c*/ int               LeftHolding;                  // old Holding
-/*0x1360*/ unsigned int      DeathAnimationFinishTime;
-/*0x1364*/ bool              bRemoveCorpseAfterDeathAnim;  // used by /hidecorpse
-/*0x1368*/ unsigned int      LastBubblesTime;
-/*0x136c*/ unsigned int      LastBubblesTime1;
-/*0x1370*/ unsigned int      LastColdBreathTime;
-/*0x1374*/ unsigned int      LastParticleUpdateTime;
-/*0x1378*/ unsigned int      MercID;                       // if the spawn is player and has a merc up this is it's spawn ID
-/*0x137c*/ unsigned int      ContractorID;                 // if the spawn is a merc this is its contractor's spawn ID
-/*0x1380*/ float             CeilingHeightAtCurrLocation;
-/*0x1388*/ EqMobileEmitter*  MobileEmitter;
-/*0x1390*/ bool              bInstantHPGaugeChange;
-/*0x1394*/ unsigned int      LastUpdateReceivedTime;
-/*0x1398*/ float             MaxSpeakDistance;
-/*0x139c*/ float             WalkSpeed;                    // how much we will slow down while sneaking
-/*0x13a0*/ bool              bHideCorpse;
-/*0x13a1*/ char              AssistName[0x40];
-/*0x13e1*/ bool              InvitedToGroup;
-/*0x13e4*/ int               GroupMemberTargeted;          // -1 if no target, else 1 through 5
-/*0x13e8*/ bool              bRemovalPending;
-/*0x13f0*/ void*             pCorpse;
-/*0x13f8*/ float             EmitterScalingRadius;
-/*0x13fc*/ int               DefaultEmitterID;
-/*0x1400*/ bool              bDisplayNameSprite;
-/*0x1401*/ bool              bIdleAnimationOff;
-/*0x1402*/ bool              bIsInteractiveObject;
-/*0x1403*/ uint8_t           InteractiveObjectModelName[0x80];
-/*0x1483*/ uint8_t           InteractiveObjectOtherName[0x80];
-/*0x1503*/ uint8_t           InteractiveObjectName[0x40];
-/*0x1544*/ CPhysicsInfo      PhysicsBeforeLastPort;
-/*0x1574*/ unsigned int      notsure;                      // could be part of CPhysicsInfo?
-/*0x1578*/ SFellowship       Fellowship;
-/*0x1dd8*/ float             CampfireY;
-/*0x1ddc*/ float             CampfireX;
-/*0x1de0*/ float             CampfireZ;
-/*0x1de4*/ int               CampfireZoneID;               // zone ID where campfire is
-/*0x1de8*/ int               CampfireTimestamp;            // CampfireTimestamp-FastTime()=time left on campfire
-/*0x1dec*/ int               CampfireTimestamp2;
-/*0x1df0*/ int               FellowShipID;
-/*0x1df4*/ int               FellowShipID2;
-/*0x1df8*/ int               CampType;
-/*0x1dfc*/ bool              Campfire;
-/*0x1e00*/ TSafeArrayStatic<int, 3> SeeInvis;
-/*0x1e0c*/ EQUIPMENT         Equipment;
-/*0x1ec0*/ bool              bIsPlacingItem;
-/*0x1ec1*/ bool              bGMCreatedNPC;
-/*0x1ec4*/ int               ObjectAnimationID;
-/*0x1ec8*/ bool              bInteractiveObjectCollidable;
-/*0x1ec9*/ uint8_t           InteractiveObjectType;
-/*0x1ecc*/ int               SoundIDs[10];
-/*0x1ef4*/ int               unk1edc;
-/*0x1ef8*/ int*              unk1ee0;
-/*0x1f00*/ int*              unk1ee8; // these two pointers are substracted and divided by 4 to get a count.
-/*0x1f08*/ uint64_t          unk1ef0;
-/*0x1f10*/ BardQueueUnknown  BardQueueData[14];
-/*0x2028*/ HashList<uint64_t, 5> BardMelodyQueue; // /queuemelody related - definitely not a HashList // 2010
-/*0x2070*/ PlayerPhysicsClient mPlayerPhysicsClient;
-/*0x20a8*/ int               SpawnStatus[6];
-/*0x20c0*/ int               BannerIndex0;                 // guild banners
-/*0x20c4*/ int               BannerIndex1;
-/*0x20c8*/ ARGBCOLOR         BannerTint0;
-/*0x20cc*/ ARGBCOLOR         BannerTint1;
-/*0x20d0*/ int               MountAnimationRelated;
-/*0x20d4*/ bool              bGuildShowAnim;               // or sprite? need to check
-/*0x20d5*/ bool              bWaitingForPort;
-/*0x20d8*/
+/*0x1284*/ int               Loop3d_SoundID;
+/*0x1288*/ int               Step_SoundID;
+/*0x128c*/ int               CurLoop_SoundID;
+/*0x1290*/ int               Idle3d1_SoundID;
+/*0x1294*/ int               Idle3d2_SoundID;
+/*0x1298*/ int               Jump_SoundID;
+/*0x129c*/ int               Hit1_SoundID;
+/*0x12a0*/ int               Hit2_SoundID;
+/*0x12a4*/ int               Hit3_SoundID;
+/*0x12a8*/ int               Hit4_SoundID;
+/*0x12ac*/ int               Gasp1_SoundID;
+/*0x12b0*/ int               Gasp2_SoundID;
+/*0x12b4*/ int               Drown_SoundID;
+/*0x12b8*/ int               Death_SoundID;
+/*0x12bc*/ int               Attk1_SoundID;
+/*0x12c0*/ int               Attk2_SoundID;
+/*0x12c4*/ int               Attk3_SoundID;
+/*0x12c8*/ int               Walk_SoundID;
+/*0x12cc*/ int               Run_SoundID;
+/*0x12d0*/ int               Crouch_SoundID;
+/*0x12d4*/ int               Swim_SoundID;
+/*0x12d8*/ int               TreadWater_SoundID;
+/*0x12dc*/ int               Climb_SoundID;
+/*0x12e0*/ int               Sit_SoundID;
+/*0x12e4*/ int               Kick_SoundID;
+/*0x12e8*/ int               Bash_SoundID;
+/*0x12ec*/ int               FireBow_SoundID;
+/*0x12f0*/ int               MonkAttack1_SoundID;
+/*0x12f4*/ int               MonkAttack2_SoundID;
+/*0x12f8*/ int               MonkSpecial_SoundID;
+/*0x12fc*/ int               PrimaryBlunt_SoundID;
+/*0x1300*/ int               PrimarySlash_SoundID;
+/*0x1304*/ int               PrimaryStab_SoundID;
+/*0x1308*/ int               Punch_SoundID;
+/*0x130c*/ int               Roundhouse_SoundID;
+/*0x1310*/ int               SecondaryBlunt_SoundID;
+/*0x1314*/ int               SecondarySlash_SoundID;
+/*0x1318*/ int               SecondaryStab_SoundID;
+/*0x131c*/ int               SwimAttack_SoundID;
+/*0x1320*/ int               TwoHandedBlunt_SoundID;
+/*0x1324*/ int               TwoHandedSlash_SoundID;
+/*0x1328*/ int               TwoHandedStab_SoundID;
+/*0x132c*/ int               SecondaryPunch_SoundID;
+/*0x1330*/ int               JumpAcross_SoundID;
+/*0x1334*/ int               WalkBackwards_SoundID;
+/*0x1338*/ int               CrouchWalk_SoundID;
+/*0x133c*/ unsigned int      LastHurtSound;
+/*0x1340*/ unsigned int      LastWalkTime;                 // used for animations
+/*0x1344*/ int               ShipRelated;                  // ID? look into.
+/*0x1348*/ int               RightHolding;                 // Nothing=0 Other/Weapon=1 shield=2
+/*0x134c*/ int               LeftHolding;                  // old Holding
+/*0x1350*/ unsigned int      DeathAnimationFinishTime;
+/*0x1354*/ bool              bRemoveCorpseAfterDeathAnim;  // used by /hidecorpse
+/*0x1358*/ unsigned int      LastBubblesTime;
+/*0x135c*/ unsigned int      LastBubblesTime1;
+/*0x1360*/ unsigned int      LastColdBreathTime;
+/*0x1364*/ unsigned int      LastParticleUpdateTime;
+/*0x1368*/ unsigned int      MercID;                       // if the spawn is player and has a merc up this is it's spawn ID
+/*0x136c*/ unsigned int      ContractorID;                 // if the spawn is a merc this is its contractor's spawn ID
+/*0x1370*/ float             CeilingHeightAtCurrLocation;
+/*0x1378*/ EqMobileEmitter*  MobileEmitter;
+/*0x1380*/ bool              bInstantHPGaugeChange;
+/*0x1384*/ unsigned int      LastUpdateReceivedTime;
+/*0x1388*/ float             MaxSpeakDistance;
+/*0x138c*/ float             WalkSpeed;                    // how much we will slow down while sneaking
+/*0x1390*/ bool              bHideCorpse;
+/*0x1391*/ char              AssistName[0x40];
+/*0x13d1*/ bool              InvitedToGroup;
+/*0x13d4*/ int               GroupMemberTargeted;          // -1 if no target, else 1 through 5
+/*0x13d8*/ bool              bRemovalPending;
+/*0x13e0*/ void*             pCorpse;
+/*0x13e8*/ float             EmitterScalingRadius;
+/*0x13ec*/ int               DefaultEmitterID;
+/*0x13f0*/ bool              bDisplayNameSprite;
+/*0x13f1*/ bool              bIdleAnimationOff;
+/*0x13f2*/ bool              bIsInteractiveObject;
+/*0x13f3*/ uint8_t           InteractiveObjectModelName[0x80];
+/*0x1473*/ uint8_t           InteractiveObjectOtherName[0x80];
+/*0x14f3*/ uint8_t           InteractiveObjectName[0x40];
+/*0x1534*/ CPhysicsInfo      PhysicsBeforeLastPort;
+/*0x1564*/ unsigned int      notsure;                      // could be part of CPhysicsInfo?
+/*0x1568*/ SFellowship       Fellowship;
+/*0x1dc8*/ float             CampfireY;
+/*0x1dcc*/ float             CampfireX;
+/*0x1dd0*/ float             CampfireZ;
+/*0x1dd4*/ int               CampfireZoneID;               // zone ID where campfire is
+/*0x1dd8*/ int               CampfireTimestamp;            // CampfireTimestamp-FastTime()=time left on campfire
+/*0x1ddc*/ int               CampfireTimestamp2;
+/*0x1de0*/ int               FellowShipID;
+/*0x1de4*/ int               FellowShipID2;
+/*0x1de8*/ int               CampType;
+/*0x1dec*/ bool              Campfire;
+/*0x1df0*/ TSafeArrayStatic<int, 3> SeeInvis;
+/*0x1dfc*/ EQUIPMENT         Equipment;
+/*0x1eb0*/ bool              bIsPlacingItem;
+/*0x1eb1*/ bool              bGMCreatedNPC;
+/*0x1eb4*/ int               ObjectAnimationID;
+/*0x1eb8*/ bool              bInteractiveObjectCollidable;
+/*0x1eb9*/ uint8_t           InteractiveObjectType;
+/*0x1ebc*/ int               SoundIDs[10];
+/*0x1ee4*/ int               unk1edc;
+/*0x1ee8*/ int*              unk1ee0;
+/*0x1ef0*/ int*              unk1ee8; // these two pointers are substracted and divided by 4 to get a count.
+/*0x1ef8*/ uint64_t          unk1ef0;
+/*0x1f00*/ BardQueueUnknown  BardQueueData[14];
+/*0x2018*/ HashList<uint64_t, 5> BardMelodyQueue; // /queuemelody related - definitely not a HashList // 2010
+/*0x2060*/ PlayerPhysicsClient mPlayerPhysicsClient;
+/*0x2098*/ int               SpawnStatus[6];
+/*0x20b0*/ int               BannerIndex0;                 // guild banners
+/*0x20b4*/ int               BannerIndex1;
+/*0x20b8*/ ARGBCOLOR         BannerTint0;
+/*0x20bc*/ ARGBCOLOR         BannerTint1;
+/*0x20c0*/ int               MountAnimationRelated;
+/*0x20c4*/ bool              bGuildShowAnim;               // or sprite? need to check
+/*0x20c5*/ bool              bWaitingForPort;
+/*0x20c8*/
 
 	void Initialize(PlayerClient*, unsigned char, unsigned int, unsigned char, char*);
 	~PlayerClient();
