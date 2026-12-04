@@ -372,7 +372,7 @@ struct [[offsetcomments]] RaidData
 /*0xdc*/
 };
 
-constexpr size_t CRaid_size = 0x3678; // @sizeof(CRaid) :: 2026-11-24 (live) @ 0x14018C589
+constexpr size_t CRaid_size = 0x3678; // @sizeof(CRaid) :: 2026-12-03 (live) @ 0x14018C589
 
 class [[offsetcomments]] CRaid : public PopDialogHandler
 {

@@ -319,7 +319,7 @@ enum EButtonStyle : uint32_t
 	ButtonStyle_NoBorder = 0x40000,
 };
 
-constexpr size_t CButtonWnd_size = 0x350; // @sizeof(CButtonWnd) :: 2026-11-24 (live) @ 0x14060ED60
+constexpr size_t CButtonWnd_size = 0x350; // @sizeof(CButtonWnd) :: 2026-12-03 (live) @ 0x14060EAA0
 
 class [[offsetcomments]] CButtonWnd : public CXWnd
 {
@@ -1732,7 +1732,7 @@ enum eAdvLootStatus
 	eAdvLootStatusFreeGrab,
 };
 
-constexpr size_t AdvancedLootItem_size = 0xB0; // @sizeof(AdvancedLootItem) :: 2026-11-24 (live) @ 0x1400A941D
+constexpr size_t AdvancedLootItem_size = 0xB0; // @sizeof(AdvancedLootItem) :: 2026-12-03 (live) @ 0x1400A941D
 
 struct [[offsetcomments]] AdvancedLootItem
 {
@@ -1930,7 +1930,7 @@ public:
 // CBankWnd
 //============================================================================
 
-constexpr size_t CBankWnd_size = 0x2410; // @sizeof(CBankWnd) :: 2026-11-24 (live) @ 0x1401A7858
+constexpr size_t CBankWnd_size = 0x2410; // @sizeof(CBankWnd) :: 2026-12-03 (live) @ 0x1401A7858
 
 class [[offsetcomments]] CBankWnd : public CGFScreenWnd, public WndEventHandler
 {
@@ -2419,7 +2419,7 @@ enum BuffWindowType
 	BuffWindowShortDuration,
 };
 
-constexpr size_t CBuffWindow_size = 0x350; // @sizeof(CBuffWindow) :: 2026-11-24 (live) @ 0x1401A72F3
+constexpr size_t CBuffWindow_size = 0x350; // @sizeof(CBuffWindow) :: 2026-12-03 (live) @ 0x1401A72F3
 
 class [[offsetcomments]] CBuffWindow : public CSidlScreenWnd, public WndEventHandler
 {
@@ -2917,7 +2917,7 @@ public:
 // CCollectionDepotWnd
 //============================================================================
 
-constexpr size_t CCollectionDepotWnd_size = 0x3A0; // @sizeof(CCollectionDepotWnd) :: 2026-11-24 (live) @ 0x1401A9726
+constexpr size_t CCollectionDepotWnd_size = 0x3A0; // @sizeof(CCollectionDepotWnd) :: 2026-12-03 (live) @ 0x1401A9726
 
 class [[offsetcomments]] CCollectionDepotWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -3176,7 +3176,7 @@ inline namespace deprecated {
 
 constexpr int MAX_CONTAINERS = 45;
 
-constexpr size_t CContainerMgr_size = 0x1B0; // @sizeof(CContainerMgr) :: 2026-11-24 (live) @ 0x1401A62EE
+constexpr size_t CContainerMgr_size = 0x1B0; // @sizeof(CContainerMgr) :: 2026-12-03 (live) @ 0x1401A62EE
 
 class [[offsetcomments]] CContainerMgr
 {
@@ -3354,7 +3354,7 @@ enum ECursorAttachmentType
 	eCursorAttachment_EquipmentKeyRingLink,
 };
 
-constexpr size_t CCursorAttachment_size = 0x648; // @sizeof(CCursorAttachment) :: 2026-11-24 (live) @ 0x1401A668C
+constexpr size_t CCursorAttachment_size = 0x648; // @sizeof(CCursorAttachment) :: 2026-12-03 (live) @ 0x1401A668C
 
 class [[offsetcomments]] CCursorAttachment : public CGFScreenWnd, public WndEventHandler
 {
@@ -3517,7 +3517,7 @@ public:
 // CFindItemWnd
 //============================================================================
 
-constexpr size_t CFindItemWnd_size = 0x410; // @sizeof(CFindItemWnd) :: 2026-11-24 (live) @ 0x1401A7C7C
+constexpr size_t CFindItemWnd_size = 0x410; // @sizeof(CFindItemWnd) :: 2026-12-03 (live) @ 0x1401A7C7C
 
 class [[offsetcomments]] CFindItemWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -3605,7 +3605,7 @@ enum FindLocationType {
 };
 EQLIB_API const char* FindLocationTypeToString(FindLocationType type);
 
-constexpr size_t CFindLocationWnd_size = 0x7C0; // @sizeof(CFindLocationWnd) :: 2026-11-24 (live) @ 0x1401A8433
+constexpr size_t CFindLocationWnd_size = 0x7C0; // @sizeof(CFindLocationWnd) :: 2026-12-03 (live) @ 0x1401A8433
 
 class [[offsetcomments]] CFindLocationWnd : public CGFScreenWnd
 {
@@ -3819,7 +3819,7 @@ public:
 // CGiveWnd
 //============================================================================
 
-constexpr size_t CGiveWnd_size = 0xB50; // @sizeof(CGiveWnd) :: 2026-11-24 (live) @ 0x1401A7EEC
+constexpr size_t CGiveWnd_size = 0xB50; // @sizeof(CGiveWnd) :: 2026-12-03 (live) @ 0x1401A7EEC
 
 class [[offsetcomments]] CGiveWnd : public CGFScreenWnd, public PopDialogHandler, public WndEventHandler
 {
@@ -4008,7 +4008,7 @@ public:
 // CGroupWnd
 //============================================================================
 
-constexpr size_t CGroupWnd_size = 0x4728; // @sizeof(CGroupWnd) :: 2026-11-24 (live) @ 0x1401A6E0B
+constexpr size_t CGroupWnd_size = 0x4728; // @sizeof(CGroupWnd) :: 2026-12-03 (live) @ 0x1401A6E0B
 
 class [[offsetcomments]] CGroupWnd : public CGFScreenWnd
 {
@@ -4168,7 +4168,7 @@ SIZE_CHECK(CGroupWnd, CGroupWnd_size);
 // CGuildMgmtWnd
 //============================================================================
 
-constexpr size_t GuildMember_size = 0x3B8; // @sizeof(GuildMember) :: 2026-11-24 (live) @ 0x1400D0676
+constexpr size_t GuildMember_size = 0x3B8; // @sizeof(GuildMember) :: 2026-12-03 (live) @ 0x1400D0676
 
 struct [[offsetcomments]] GuildMemberBase
 {
@@ -4621,7 +4621,7 @@ inline namespace deprecated {
 
 class CInvSlotWnd;
 
-constexpr size_t CInvSlot_size = 0x28; // @sizeof(CInvSlot) :: 2026-11-24 (live) @ 0x140433BC1
+constexpr size_t CInvSlot_size = 0x28; // @sizeof(CInvSlot) :: 2026-12-03 (live) @ 0x140433901
 
 class [[offsetcomments]] CInvSlot
 {
@@ -4668,7 +4668,7 @@ SIZE_CHECK(CInvSlot, CInvSlot_size);
 
 constexpr int MAX_INV_SLOTS = 4000;  // CInvSlotMgr::CreateInvSlot
 
-constexpr size_t CInvSlotMgr_size = 0x7DC8; // @sizeof(CInvSlotMgr) :: 2026-11-24 (live) @ 0x1401A6231
+constexpr size_t CInvSlotMgr_size = 0x7DC8; // @sizeof(CInvSlotMgr) :: 2026-12-03 (live) @ 0x1401A6231
 
 class [[offsetcomments]] CInvSlotMgr
 {
@@ -4714,7 +4714,7 @@ SIZE_CHECK(CInvSlotMgr, CInvSlotMgr_size);
 
 //----------------------------------------------------------------------------
 
-constexpr size_t CInvSlotWnd_size = 0x468; // @sizeof(CInvSlotWnd) :: 2026-11-24 (live) @ 0x1405232C9
+constexpr size_t CInvSlotWnd_size = 0x468; // @sizeof(CInvSlotWnd) :: 2026-12-03 (live) @ 0x140523009
 
 class [[offsetcomments]] CInvSlotWnd : public CButtonWnd
 {
@@ -4795,7 +4795,7 @@ enum ItemDisplayFlags
 	FROM_BARTER_SEARCH = 0x00000010
 };
 
-constexpr size_t CItemDisplayWnd_size = 0xAB0; // @sizeof(CItemDisplayWnd) :: 2026-11-24 (live) @ 0x140455784
+constexpr size_t CItemDisplayWnd_size = 0xAB0; // @sizeof(CItemDisplayWnd) :: 2026-12-03 (live) @ 0x1404554C4
 
 class [[offsetcomments]] CItemDisplayWnd : public CSidlScreenWnd
 {
@@ -4976,7 +4976,7 @@ public:
 // CKeyRingWnd
 //============================================================================
 
-constexpr size_t CKeyRingWnd_size = 0x4A8; // @sizeof(CKeyRingWnd) :: 2026-11-24 (live) @ 0x1401A780B
+constexpr size_t CKeyRingWnd_size = 0x4A8; // @sizeof(CKeyRingWnd) :: 2026-12-03 (live) @ 0x1401A780B
 
 class [[offsetcomments]] CKeyRingWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5102,7 +5102,7 @@ public:
 
 struct loot_msg;
 
-constexpr size_t CLootWnd_size = 0xCC0; // @sizeof(CLootWnd) :: 2026-11-24 (live) @ 0x1401A79AA
+constexpr size_t CLootWnd_size = 0xCC0; // @sizeof(CLootWnd) :: 2026-12-03 (live) @ 0x1401A79AA
 
 class [[offsetcomments]] CLootWnd : public CSidlScreenWnd, public PopDialogHandler, public WndEventHandler
 {
@@ -5319,7 +5319,7 @@ public:
 	static VirtualFunctionTable* sm_vftable;
 };
 
-constexpr size_t CMapViewWnd_size = 0x858; // @sizeof(CMapViewWnd) :: 2026-11-24 (live) @ 0x1401A716D
+constexpr size_t CMapViewWnd_size = 0x858; // @sizeof(CMapViewWnd) :: 2026-12-03 (live) @ 0x1401A716D
 
 class [[offsetcomments]] CMapViewWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5532,7 +5532,7 @@ enum MerchantPages
 
 constexpr int MAX_ITEM_MULTISELECT = 25;
 
-constexpr size_t CMerchantWnd_size = 0xA10; // @sizeof(CMerchantWnd) :: 2026-11-24 (live) @ 0x1401A7AF6
+constexpr size_t CMerchantWnd_size = 0xA10; // @sizeof(CMerchantWnd) :: 2026-12-03 (live) @ 0x1401A7AF6
 
 class [[offsetcomments]] CMerchantWnd : public CSidlScreenWnd, public WndEventHandler, PopDialogHandler
 {
@@ -5752,7 +5752,7 @@ public:
 
 constexpr const int MAX_PET_BUTTONS = 14;
 
-constexpr size_t CPetInfoWnd_size = 0x3D0; // @sizeof(CPetInfoWnd) :: 2026-11-24 (live) @ 0x1401A6C33
+constexpr size_t CPetInfoWnd_size = 0x3D0; // @sizeof(CPetInfoWnd) :: 2026-12-03 (live) @ 0x1401A6C33
 
 class [[offsetcomments]] CPetInfoWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5891,7 +5891,7 @@ enum ECombatState
 };
 
 
-constexpr size_t CPlayerWnd_size = 0x408; // @sizeof(CPlayerWnd) :: 2026-11-24 (live) @ 0x1401A7639
+constexpr size_t CPlayerWnd_size = 0x408; // @sizeof(CPlayerWnd) :: 2026-12-03 (live) @ 0x1401A7639
 
 class [[offsetcomments]] CPlayerWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -6286,7 +6286,7 @@ enum ESpellDisplayType
 	SpellDisplayType_TargetBuff,
 };
 
-constexpr size_t CSpellDisplayWnd_size = 0x3B8; // @sizeof(CSpellDisplayWnd) :: 2026-11-24 (live) @ 0x14052FD7E
+constexpr size_t CSpellDisplayWnd_size = 0x3B8; // @sizeof(CSpellDisplayWnd) :: 2026-12-03 (live) @ 0x14052FABE
 
 class [[offsetcomments]] CSpellDisplayWnd : public CSidlScreenWnd
 {
@@ -6388,7 +6388,7 @@ public:
 // CTargetWnd
 //============================================================================
 
-constexpr size_t CTargetWnd_size = 0x3C8; // @sizeof(CTargetWnd) :: 2026-11-24 (live) @ 0x1401A7442
+constexpr size_t CTargetWnd_size = 0x3C8; // @sizeof(CTargetWnd) :: 2026-12-03 (live) @ 0x1401A7442
 
 class [[offsetcomments]] CTargetWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -6696,7 +6696,7 @@ public:
 // CTradeWnd
 //============================================================================
 
-constexpr size_t CTradeWnd_size = 0x1758; // @sizeof(CTradeWnd) :: 2026-11-24 (live) @ 0x1401A7B92
+constexpr size_t CTradeWnd_size = 0x1758; // @sizeof(CTradeWnd) :: 2026-12-03 (live) @ 0x1401A7B92
 
 class [[offsetcomments]] CTradeWnd : public CGFScreenWnd, public WndEventHandler
 {
@@ -6963,7 +6963,7 @@ public:
 
 using ZonePathArray = ArrayClass<ZonePathData>;
 
-constexpr size_t ZoneGuideManagerClient_size = 0xFC00; // @sizeof(ZoneGuideManagerClient) :: 2026-11-24 (live) @ 0x140368CFF
+constexpr size_t ZoneGuideManagerClient_size = 0xFC00; // @sizeof(ZoneGuideManagerClient) :: 2026-12-03 (live) @ 0x140368A3F
 
 class [[offsetcomments]] ZoneGuideManagerClient : public ZoneGuideManagerBase
 {

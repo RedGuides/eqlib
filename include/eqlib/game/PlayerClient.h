@@ -738,7 +738,7 @@ struct BardQueueUnknown
 // PlayerClient
 //============================================================================
 
-constexpr size_t PlayerClient_size = 0x20C8; // @sizeof(PlayerClient) :: 2026-11-24 (live) @ 0x1403160DE
+constexpr size_t PlayerClient_size = 0x20C8; // @sizeof(PlayerClient) :: 2026-12-03 (live) @ 0x14031610E
 
 class [[offsetcomments]] PlayerClient : public PlayerZoneClient
 {

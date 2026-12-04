@@ -804,7 +804,7 @@ public:
 	}
 };
 
-constexpr size_t ItemDefinition_size = 0x6A8; // @sizeof(ItemDefinition) :: 2026-11-24 (live) @ 0x140230394
+constexpr size_t ItemDefinition_size = 0x6A8; // @sizeof(ItemDefinition) :: 2026-12-03 (live) @ 0x1402303C4
 
 class [[offsetcomments]] ItemDefinition
 {
@@ -1257,7 +1257,7 @@ public:
 	__declspec(property(get = get_Item2)) ItemDefinition* Item2;
 };
 
-constexpr size_t ItemClient_size = 0x128; // @sizeof(ItemClient) :: 2026-11-24 (live) @ 0x1401F70F9
+constexpr size_t ItemClient_size = 0x128; // @sizeof(ItemClient) :: 2026-12-03 (live) @ 0x1401F7129
 
 class [[offsetcomments]] ItemClient : public ItemBase
 {

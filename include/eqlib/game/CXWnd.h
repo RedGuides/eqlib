@@ -252,7 +252,7 @@ public:
 // CXWnd
 //============================================================================
 
-constexpr size_t CXWnd_size = 0x268; // @sizeof(CXWnd) :: 2026-11-24 (live) @ 0x1405F0986
+constexpr size_t CXWnd_size = 0x268; // @sizeof(CXWnd) :: 2026-12-03 (live) @ 0x1405F06C6
 constexpr size_t CXWnd_vftable_size = 0x348;
 
 class [[offsetcomments]] CXWnd
@@ -875,7 +875,7 @@ enum eIniFlags
 	eIniFlag_All                     = 0xffffffff
 };
 
-constexpr size_t CSidlScreenWnd_size = 0x2D0; // @sizeof(CSidlScreenWnd) :: 2026-11-24 (live) @ 0x140610691
+constexpr size_t CSidlScreenWnd_size = 0x2D0; // @sizeof(CSidlScreenWnd) :: 2026-12-03 (live) @ 0x1406103D1
 constexpr size_t CSidlScreenWnd_vftable_size = 0x380;
 
 class [[offsetcomments]] CSidlScreenWnd : public CXWnd
@@ -1182,7 +1182,7 @@ public:
 // CEQXWndManager
 //============================================================================
 
-constexpr size_t CEQXWndManager_size = 0x2A0; // @sizeof(CEQXWndManager) :: 2026-11-24 (live) @ 0x1401AA9E5
+constexpr size_t CEQXWndManager_size = 0x2A0; // @sizeof(CEQXWndManager) :: 2026-12-03 (live) @ 0x1401AA9E5
 
 class [[offsetcomments]] CEQXWndManager : public CXWndManager
 {

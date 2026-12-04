@@ -50,7 +50,7 @@ enum EPlace
 	CanPlaceAndGoto,
 };
 
-constexpr size_t zoneHeader_size = 0x2A8; // @sizeof(zoneHeader) :: 2026-11-24 (live) @ 0x140ED3DC4
+constexpr size_t zoneHeader_size = 0x2A8; // @sizeof(zoneHeader) :: 2026-12-03 (live) @ 0x140ED3DC4
 
 struct [[offsetcomments]] zoneHeader
 {
@@ -315,7 +315,7 @@ struct [[offsetcomments]] EQGameOptions
 
 
 // size of EverQuestinfo is the distance from this byte to the end of the struct
-constexpr size_t EverQuestinfo_size = 0x75290; // @sizeof(EverQuestinfo) :: 2026-11-24 (live) @ 0x140ED3BD0
+constexpr size_t EverQuestinfo_size = 0x75290; // @sizeof(EverQuestinfo) :: 2026-12-03 (live) @ 0x140ED3BD0
 
 struct [[offsetcomments]] EverQuestinfo
 {
@@ -662,7 +662,7 @@ inline namespace deprecated {
 }
 
 
-constexpr size_t CharSelectInfo_size = 0x170; // @sizeof(CharSelectInfo) :: 2026-11-24 (live) @ 0x14022ADAA
+constexpr size_t CharSelectInfo_size = 0x170; // @sizeof(CharSelectInfo) :: 2026-12-03 (live) @ 0x1400DC71D
 
 struct [[offsetcomments]] CharSelectInfo
 {
@@ -722,7 +722,7 @@ public:
 };
 
 
-constexpr size_t CEverQuest_size = 0x19710; // @sizeof(CEverQuest) :: 2026-11-24 (live) @ 0x1403605A4
+constexpr size_t CEverQuest_size = 0x19710; // @sizeof(CEverQuest) :: 2026-12-03 (live) @ 0x1403605D4
 
 class [[offsetcomments]] CEverQuest : public CEverQuestBase, public UniversalChatProxyHandler, public PopDialogHandler
 {

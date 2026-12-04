@@ -287,7 +287,7 @@ using AchievementStateInfoArray = ArrayClass<SingleAchievementIdAndInfo>;
 //============================================================================
 // Achievement Manager
 
-constexpr size_t AchievementManager_size = 0x140; // @sizeof(AchievementManager) :: 2026-11-24 (live) @ 0x14009CB35
+constexpr size_t AchievementManager_size = 0x140; // @sizeof(AchievementManager) :: 2026-12-03 (live) @ 0x14009CB35
 
 class [[offsetcomments]] AchievementManager
 {

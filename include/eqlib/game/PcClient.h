@@ -182,7 +182,7 @@ private:
 	void ClearRoles();
 };
 
-constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-11-24 (live) @ 0x1402F64AA
+constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-12-03 (live) @ 0x1402F64DA
 
 class [[offsetcomments]] CGroupMember : public CGroupMemberBase
 {
@@ -1660,7 +1660,7 @@ public:
 
 class [[offsetcomments]] PcZoneClient : public PcBase, public CharacterZoneClient, public DebugText
 {
-/*0x2e18*/ // vftable
+/*0x2e98*/ // vftable
 public:
 /*0x2ea0*/ uint32_t                              Flags[3];
 /*0x2eac*/ uint32_t                              TransfersReceived;
@@ -1698,7 +1698,7 @@ public:
 	int GetDeityBitmask() const { return 1 << (GetDeityReal() - 1); }
 };
 
-constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-11-24 (live) @ 0x14029C15B
+constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-12-03 (live) @ 0x14029C18B
 
 class [[offsetcomments]] PcClient : public PcZoneClient
 {
