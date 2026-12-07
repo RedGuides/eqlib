@@ -1039,6 +1039,7 @@ EQLIB_VAR uintptr_t __ProcessList;
 
 EQLIB_VAR uintptr_t __eqgraphics_fopen;
 EQLIB_VAR uintptr_t CEQGBitmap__GetFirstBitmap;
+EQLIB_VAR uintptr_t CEQGBitmap__LoadD3DTexture;
 EQLIB_VAR uintptr_t CParticleSystem__Render;
 EQLIB_VAR uintptr_t CParticleSystem__CreateSpellEmitter;
 EQLIB_VAR uintptr_t CRender__RenderScene;
