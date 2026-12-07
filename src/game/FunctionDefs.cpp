@@ -1431,6 +1431,17 @@ FUNCTION_AT_ADDRESS(unsigned long, CPlayerPointManager::GetAltCurrency(unsigned 
 #endif
 
 //----------------------------------------------------------------------------
+// RaceTagManager
+//----------------------------------------------------------------------------
+
+#ifdef RaceTagManager__Instance_x
+FUNCTION_AT_ADDRESS(RaceTagManager&, RaceTagManager::Instance(), RaceTagManager__Instance);
+#endif
+#ifdef RaceTagManager__GetActorTag_x
+FUNCTION_AT_ADDRESS(void, RaceTagManager::GetActorTag(char*, int, int) const, RaceTagManager__GetActorTag);
+#endif
+
+//----------------------------------------------------------------------------
 // RealEstateManagerClient
 //----------------------------------------------------------------------------
 

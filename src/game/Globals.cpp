@@ -1049,6 +1049,8 @@ INITIALIZE_EQGAME_OFFSET(PlayerZoneClient__GetLevel);
 INITIALIZE_EQGAME_OFFSET(PlayerZoneClient__IsValidTeleport);
 INITIALIZE_EQGAME_OFFSET(PlayerZoneClient__LegalPlayerRace);
 INITIALIZE_EQGAME_OFFSET(ProfileManager__GetCurrentProfile);
+INITIALIZE_EQGAME_OFFSET(RaceTagManager__GetActorTag);
+INITIALIZE_EQGAME_OFFSET(RaceTagManager__Instance);
 INITIALIZE_EQGAME_OFFSET(RealEstateManagerClient__Instance);
 INITIALIZE_EQGAME_OFFSET(SpellManager__GetSpellByGroupAndRank);
 INITIALIZE_EQGAME_OFFSET(Spellmanager__LoadTextSpells);

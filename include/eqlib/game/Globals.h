@@ -716,6 +716,8 @@ EQLIB_VAR uintptr_t PlayerZoneClient__GetLevel;
 EQLIB_VAR uintptr_t PlayerZoneClient__IsValidTeleport;
 EQLIB_VAR uintptr_t PlayerZoneClient__LegalPlayerRace;
 EQLIB_VAR uintptr_t ProfileManager__GetCurrentProfile;
+EQLIB_VAR uintptr_t RaceTagManager__GetActorTag;
+EQLIB_VAR uintptr_t RaceTagManager__Instance;
 EQLIB_VAR uintptr_t RealEstateManagerClient__Instance;
 EQLIB_VAR uintptr_t SpellManager__GetSpellByGroupAndRank;
 EQLIB_VAR uintptr_t Spellmanager__LoadTextSpells;
