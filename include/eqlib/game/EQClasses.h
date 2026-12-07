@@ -575,7 +575,7 @@ struct [[offsetcomments]] RaceTagEntry
 /*0x28*/ int           race;
 /*0x2c*/ int           gender;
 /*0x30*/ int           fallbackRaceID;
-/*0x34*/ int           Unknown0x34;
+/*0x34*/ uint32_t      flags;
 /*0x38*/
 };
 SIZE_CHECK(RaceTagEntry, 0x38);
