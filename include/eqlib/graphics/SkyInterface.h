@@ -99,6 +99,8 @@ class CloudRefList;
 struct CIniKeyEntry;
 struct CIniSection;
 struct CSkySetting;
+struct CSkyPropertyObject;
+struct CSkyElementTable;
 struct CSatelliteState;
 struct CColorMap;
 struct CColorSet;
@@ -151,6 +153,39 @@ struct [[offsetcomments]] CSkySetting
 };
 SIZE_CHECK(CSkySetting, 0x80);
 
+struct [[offsetcomments]] CSkyPropertyObject
+{
+/*0x00*/ void*                     vftable;
+/*0x08*/ uint8_t                   Unknown_0x8[0x18];
+/*0x20*/ void*                     FirstProperty;
+/*0x28*/ void*                     LastProperty;
+/*0x30*/ const char*               TypeName;
+/*0x38*/ uint8_t                   Unknown_0x38[0x8];
+/*0x40*/
+};
+SIZE_CHECK(CSkyPropertyObject, 0x40);
+
+struct [[offsetcomments]] CSkyElementTable
+{
+/*0x00*/ uint8_t                   Unknown_0x0[0x2c];
+/*0x2c*/ uint32_t                  BlockSize;
+/*0x30*/ uint32_t                  BlockMask;
+/*0x34*/ uint32_t                  BlockShift;
+/*0x38*/ void**                    Blocks;
+/*0x40*/ int32_t                   BlockCount;
+/*0x44*/ uint8_t                   Unknown_0x44[0x4];
+/*0x48*/ void**                    Buckets;
+/*0x50*/ uint32_t                  BucketCount;
+/*0x54*/ uint8_t                   Unknown_0x54[0xc];
+/*0x60*/ int32_t*                  BucketIndices;
+/*0x68*/ uint8_t                   Unknown_0x68[0x8];
+/*0x70*/ const char*               ElementName;
+/*0x78*/ CSkyPropertyObject        Properties;
+/*0xb8*/ CSky*                     pSky;
+/*0xc0*/
+};
+SIZE_CHECK(CSkyElementTable, 0xc0);
+
 struct [[offsetcomments]] CSatelliteState
 {
 /*0x00*/ uint8_t                   Unknown_0x0[0x40];
@@ -165,7 +200,7 @@ SIZE_CHECK(CSatelliteState, 0x60);
 struct [[offsetcomments]] CColorMap
 {
 /*0x00*/ uint32_t                  Pixels[1024];
-/*0x1000*/ uint8_t                   Unknown_0x1000[0x40];
+/*0x1000*/ CSkyPropertyObject        Properties;
 /*0x1040*/ CXStr                     File;
 /*0x1048*/ uint8_t                   Unknown_0x1048[0x8];
 /*0x1050*/ CXStr                     Name;
@@ -309,7 +344,31 @@ SIZE_CHECK(CBackdropRing, 0xb48);
 
 struct [[offsetcomments]] CSkyWeather
 {
-/*0x00*/ uint8_t                   Unknown_0x0[0x1628];
+/*0x00*/ CSkyElementTable          WeatherPatterns;
+/*0xc0*/ CSkyElementTable          ColorSets;
+/*0x180*/ CSkyElementTable          ColorMaps;
+/*0x240*/ CSkyElementTable          Clouds;
+/*0x300*/ CSkyElementTable          Satellites;
+/*0x3c0*/ CSkyElementTable          SatelliteStates;
+/*0x480*/ CSkyElementTable          AreaFogs;
+/*0x540*/ TList<CCloud>             ActiveClouds;
+/*0x550*/ CWeatherPattern*          CurrentPattern;
+/*0x558*/ CWeatherPattern*          PreviousPattern;
+/*0x560*/ float                     TransitionTime;
+/*0x564*/ float                     TransitionTimeRemaining;
+/*0x568*/ CColorMap                 BlendedColorMap;
+/*0x15c0*/ CColorMap*                ActiveColorMap;
+/*0x15c8*/ CSky*                     pSky;
+/*0x15d0*/ float                     CloudElevation;
+/*0x15d4*/ uint8_t                   Unknown_0x15d4[0x4];
+/*0x15d8*/ CSkyPropertyObject        Properties;
+/*0x1618*/ bool                      bColorMapChanged;
+/*0x1619*/ uint8_t                   ColorMapBlend;
+/*0x161a*/ uint8_t                   Unknown_0x161a[0x2];
+/*0x161c*/ RGB                       FogAreaOverride;
+/*0x1620*/ float                     FogDensityOverride;
+/*0x1624*/ bool                      bUsingFogAreaOverride;
+/*0x1625*/ uint8_t                   Unknown_0x1625[0x3];
 /*0x1628*/
 };
 SIZE_CHECK(CSkyWeather, 0x1628);

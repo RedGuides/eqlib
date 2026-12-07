@@ -42,8 +42,6 @@
 
 #define CRender__EQG_CreateVertexBuffer_x                          0x1800D8B20
 #define CRender__EQG_ReleaseVertexBuffer_x                         0x1800D8C30
-#define CRender__GetDebugLineBuffer_x                              0x1800F78E0
-#define pinstCRender_x                                             0x180375AF0
 #define __DebugLineBuffer_x                                        0x1803BB600
 
 #define CRenderStateCache__FlushToDevice_x                         0x1800E4170
@@ -54,7 +52,6 @@
 
 #define C2DPrimitiveManager__InsertDeferredText_x                  0x1800F6E20
 
-#define CCachedFont__DrawPageRun_x                                 0x180101BD0
 #define CFontManager__GetFont_x                                    0x1800FC5F0
 #define pinstCFontManager_x                                        0x1803DAAC8
 

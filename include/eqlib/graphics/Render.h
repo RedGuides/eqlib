@@ -485,7 +485,6 @@ public:
 
 	EQLIB_OBJECT int EQG_CreateVertexBuffer(uint32_t length, uint32_t usage, uint32_t fvf, uint32_t pool, Direct3DVertexBuffer9** vertexBuffer, void* sharedHandle, int tag);
 	EQLIB_OBJECT void EQG_ReleaseVertexBuffer(Direct3DVertexBuffer9* vertexBuffer, int tag);
-	EQLIB_OBJECT static C2DPrimitiveManager* GetDebugLineBuffer();
 
 /*0x0000*/ //vftable
 /*0x0008*/ ID3D10Multithread*        pMultithread;

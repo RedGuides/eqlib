@@ -6486,9 +6486,6 @@ FUNCTION_AT_ADDRESS(int, CRender::EQG_CreateVertexBuffer(uint32_t, uint32_t, uin
 #ifdef CRender__EQG_ReleaseVertexBuffer_x
 FUNCTION_AT_ADDRESS(void, CRender::EQG_ReleaseVertexBuffer(Direct3DVertexBuffer9*, int), CRender__EQG_ReleaseVertexBuffer);
 #endif
-#ifdef CRender__GetDebugLineBuffer_x
-FUNCTION_AT_ADDRESS(C2DPrimitiveManager*, CRender::GetDebugLineBuffer(), CRender__GetDebugLineBuffer);
-#endif
 #ifdef CRenderStateCache__FlushToDevice_x
 FUNCTION_AT_ADDRESS(void, CRenderStateCache::FlushToDevice(), CRenderStateCache__FlushToDevice);
 #endif
@@ -6506,9 +6503,6 @@ FUNCTION_AT_ADDRESS(int, CRenderStateCache::SetTexture(uint32_t, Direct3DTexture
 #endif
 #ifdef C2DPrimitiveManager__InsertDeferredText_x
 FUNCTION_AT_ADDRESS(void, C2DPrimitiveManager::InsertDeferredText(CStringSpriteText*), C2DPrimitiveManager__InsertDeferredText);
-#endif
-#ifdef CCachedFont__DrawPageRun_x
-FUNCTION_AT_ADDRESS(void, CCachedFont::DrawPageRun(Direct3DVertexBuffer9*, int, int, int), CCachedFont__DrawPageRun);
 #endif
 #ifdef CFontManager__GetFont_x
 FUNCTION_AT_ADDRESS(CCachedFont*, CFontManager::GetFont(int), CFontManager__GetFont);

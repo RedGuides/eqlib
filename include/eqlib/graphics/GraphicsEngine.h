@@ -356,9 +356,18 @@ struct [[offsetcomments]] SDeviceInputEvent
 /*0x5e8*/
 };
 
+struct [[offsetcomments]] SItemPlacementStatsLine
+{
+/*0x00*/ char                      Label[0x32];
+/*0x32*/ char                      Value[0x32];
+/*0x64*/
+};
+SIZE_CHECK(SItemPlacementStatsLine, 0x64);
+
 struct [[offsetcomments]] SItemPlacementStatsDisplay
 {
-/*0x000*/ char unknown[0x81b];
+/*0x000*/ char                      Heading[0x4b];
+/*0x04b*/ SItemPlacementStatsLine   Lines[20];
 /*0x81b*/
 };
 SIZE_CHECK(SItemPlacementStatsDisplay, 0x81b);

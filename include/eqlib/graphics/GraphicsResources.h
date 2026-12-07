@@ -326,7 +326,6 @@ public:
 	virtual int DrawNameTagText(CTextObjectBase* textObject, const char* szText, const CXRect& rect, COLORREF color, FONT_D3DTLVERTEX* vbuffer, uint16_t flags, float z) const = 0;
 
 	EQLIB_OBJECT static CCachedFont* Get(int fontStyle);
-	EQLIB_OBJECT void DrawPageRun(Direct3DVertexBuffer9* vertexBuffer, int page, int glyphCount, int startVertex);
 
 /*0x008*/ HDC                     hDC;
 /*0x010*/ HFONT                   hFont;
