@@ -1284,6 +1284,93 @@ void HashTable<T, Key, ResizePolicy>::Reset()
 
 //----------------------------------------------------------------------------
 
+#pragma region ObjectHashTable<T>
+
+// Like HashTable, but each node holds its next pointer before the value: { key, next, value }.
+template <typename T, typename Key = int>
+class ObjectHashTable
+{
+public:
+	struct Node
+	{
+		Key   key;
+		Node* next;
+		T     value;
+	};
+
+	T* FindFirst(const Key& key) const
+	{
+		if (m_tableSize == 0)
+			return nullptr;
+
+		for (Node* node = m_table[static_cast<uint32_t>(key) % m_tableSize]; node; node = node->next)
+		{
+			if (node->key == key)
+				return &node->value;
+		}
+
+		return nullptr;
+	}
+
+	int GetTotalEntries() const { return m_entryCount; }
+
+	class Iterator
+	{
+	public:
+		using iterator_category = std::forward_iterator_tag;
+		using value_type = T;
+		using difference_type = std::ptrdiff_t;
+		using pointer = T*;
+		using reference = T&;
+
+		Iterator(const ObjectHashTable* container, int slot, Node* node)
+			: m_container(container), m_slot(slot), m_node(node) {}
+
+		T& operator*() const { return m_node->value; }
+		T* operator->() const { return &m_node->value; }
+
+		Iterator& operator++()
+		{
+			m_node = m_node->next;
+			while (!m_node && ++m_slot < m_container->m_tableSize)
+				m_node = m_container->m_table[m_slot];
+			return *this;
+		}
+
+		bool operator==(const Iterator& other) const { return m_node == other.m_node; }
+		bool operator!=(const Iterator& other) const { return m_node != other.m_node; }
+
+	private:
+		const ObjectHashTable* m_container;
+		int m_slot;
+		Node* m_node;
+	};
+
+	Iterator begin() const
+	{
+		for (int slot = 0; slot < m_tableSize; ++slot)
+		{
+			if (m_table[slot])
+				return Iterator(this, slot, m_table[slot]);
+		}
+
+		return end();
+	}
+
+	Iterator end() const { return Iterator(this, m_tableSize, nullptr); }
+
+private:
+/*0x00*/ Node** m_table = nullptr;
+/*0x08*/ int    m_tableSize = 0;
+/*0x0c*/ int    m_entryCount = 0;
+/*0x10*/ int    m_statUsedSlots = 0;
+/*0x18*/
+};
+
+#pragma endregion
+
+//----------------------------------------------------------------------------
+
 #pragma region VePointer<T>
 
 class VeBaseReferenceCount
