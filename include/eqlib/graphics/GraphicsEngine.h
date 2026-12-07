@@ -554,6 +554,8 @@ SIZE_CHECK(SPrim2D, SPrim2D_size);
 class [[offsetcomments]] C2DPrimitiveManager
 {
 public:
+	EQLIB_OBJECT void InsertDeferredText(CStringSpriteText* text);
+
 /*0x00*/ SPrim2D*                 prims;
 /*0x08*/ CDeferredTextNode*       deferredHead;
 /*0x10*/ CDeferredTextNode*       deferredTail;

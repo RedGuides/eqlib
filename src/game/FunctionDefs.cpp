@@ -3083,7 +3083,7 @@ FUNCTION_AT_ADDRESS(int, CharacterZoneClient::GetLastEffectSlot(bool), Character
 FUNCTION_AT_ADDRESS(bool, CharacterZoneClient::IsSpellTooPowerfull(EQ_Spell*, CharacterZoneClient*), CharacterZoneClient__IsSpellTooPowerfull);
 #endif
 #ifdef CharacterZoneClient__HitBySpell_x
-FUNCTION_AT_ADDRESS(void, CharacterZoneClient::HitBySpell(struct EQMissileHitinfo*), CharacterZoneClient__HitBySpell);
+FUNCTION_AT_ADDRESS(bool, CharacterZoneClient::HitBySpell(EQMissileHitinfo*, LaunchSpellData*, bool*, int, int), CharacterZoneClient__HitBySpell);
 #endif
 #ifdef CharacterZoneClient__EQSPA_Feign_Death_x
 FUNCTION_AT_ADDRESS(void, CharacterZoneClient::EQSPA_Feign_Death(int), CharacterZoneClient__EQSPA_Feign_Death);
@@ -3426,6 +3426,9 @@ FUNCTION_AT_ADDRESS(unsigned int, EQPlayer::ModifyAttackSpeed(unsigned int, int)
 #endif
 #ifdef PlayerZoneClient__DoAttack_x
 FUNCTION_AT_ADDRESS(bool, PlayerZoneClient::DoAttack(BYTE, BYTE, PlayerZoneClient*, bool, bool, bool), PlayerZoneClient__DoAttack);
+#endif
+#ifdef PlayerZoneClient__IWasHit_x
+FUNCTION_AT_ADDRESS(bool, PlayerZoneClient::IWasHit(EQMissileHitinfo*, bool*, LaunchSpellData*, int, int), PlayerZoneClient__IWasHit);
 #endif
 #ifdef EQPlayer__HandleAmmo_x
 FUNCTION_AT_ADDRESS(unsigned char, EQPlayer::HandleAmmo(), EQPlayer__HandleAmmo);
@@ -6471,6 +6474,53 @@ FUNCTION_AT_ADDRESS(bool, CXMLDataManager::IsDerivedFrom(int, int), CXMLDataMana
 
 #ifdef CXMLSOMDocumentBase__XMLRead_x
 FUNCTION_AT_ADDRESS(bool, CXMLSOMDocumentBase::XMLRead(const CXStr&, const CXStr&, const CXStr&), CXMLSOMDocumentBase__XMLRead);
+#endif
+
+//============================================================================
+// Function Addresses: EQGraphics
+//============================================================================
+
+#ifdef CRender__EQG_CreateVertexBuffer_x
+FUNCTION_AT_ADDRESS(int, CRender::EQG_CreateVertexBuffer(uint32_t, uint32_t, uint32_t, uint32_t, Direct3DVertexBuffer9**, void*, int), CRender__EQG_CreateVertexBuffer);
+#endif
+#ifdef CRender__EQG_ReleaseVertexBuffer_x
+FUNCTION_AT_ADDRESS(void, CRender::EQG_ReleaseVertexBuffer(Direct3DVertexBuffer9*, int), CRender__EQG_ReleaseVertexBuffer);
+#endif
+#ifdef CRender__GetDebugLineBuffer_x
+FUNCTION_AT_ADDRESS(C2DPrimitiveManager*, CRender::GetDebugLineBuffer(), CRender__GetDebugLineBuffer);
+#endif
+#ifdef CRenderStateCache__FlushToDevice_x
+FUNCTION_AT_ADDRESS(void, CRenderStateCache::FlushToDevice(), CRenderStateCache__FlushToDevice);
+#endif
+#ifdef CRenderStateCache__SetFVF_x
+FUNCTION_AT_ADDRESS(int, CRenderStateCache::SetFVF(uint32_t), CRenderStateCache__SetFVF);
+#endif
+#ifdef CRenderStateCache__SetIndices_x
+FUNCTION_AT_ADDRESS(int, CRenderStateCache::SetIndices(Direct3DIndexBuffer9*), CRenderStateCache__SetIndices);
+#endif
+#ifdef CRenderStateCache__SetStreamSource_x
+FUNCTION_AT_ADDRESS(int, CRenderStateCache::SetStreamSource(uint32_t, Direct3DVertexBuffer9*, uint32_t, uint32_t), CRenderStateCache__SetStreamSource);
+#endif
+#ifdef CRenderStateCache__SetTexture_x
+FUNCTION_AT_ADDRESS(int, CRenderStateCache::SetTexture(uint32_t, Direct3DTexture9*), CRenderStateCache__SetTexture);
+#endif
+#ifdef C2DPrimitiveManager__InsertDeferredText_x
+FUNCTION_AT_ADDRESS(void, C2DPrimitiveManager::InsertDeferredText(CStringSpriteText*), C2DPrimitiveManager__InsertDeferredText);
+#endif
+#ifdef CCachedFont__DrawPageRun_x
+FUNCTION_AT_ADDRESS(void, CCachedFont::DrawPageRun(Direct3DVertexBuffer9*, int, int, int), CCachedFont__DrawPageRun);
+#endif
+#ifdef CFontManager__GetFont_x
+FUNCTION_AT_ADDRESS(CCachedFont*, CFontManager::GetFont(int), CFontManager__GetFont);
+#endif
+#ifdef CParticleSystem__ProcessFrame_x
+FUNCTION_AT_ADDRESS(int, CParticleSystem::ProcessFrame(CCamera*), CParticleSystem__ProcessFrame);
+#endif
+#ifdef CParticlePoint__GetAlpha_x
+FUNCTION_AT_ADDRESS(float, CParticlePoint::GetAlpha() const, CParticlePoint__GetAlpha);
+#endif
+#ifdef CParticlePoint__GetParticleScaleFactor_x
+FUNCTION_AT_ADDRESS(float, CParticlePoint::GetParticleScaleFactor() const, CParticlePoint__GetParticleScaleFactor);
 #endif
 
 //----------------------------------------------------------------------------

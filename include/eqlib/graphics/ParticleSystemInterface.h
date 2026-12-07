@@ -24,6 +24,7 @@ namespace eqlib {
 
 //----------------------------------------------------------------------------
 class CActor;
+class CCamera;
 class CActorInterface;
 class CEmitterInterface;
 class CEQBone;
@@ -123,6 +124,9 @@ public:
 class [[offsetcomments]] CParticlePoint : public CParticlePointInterface
 {
 public:
+	EQLIB_OBJECT float GetAlpha() const;
+	EQLIB_OBJECT float GetParticleScaleFactor() const;
+
 /*0x00*/ // vftable
 /*0x08*/ CParticlePointDefinition* pDefinition;
 /*0x10*/ CMatrix44                 worldMatrix;
@@ -382,6 +386,8 @@ constexpr size_t CParticleSystem_size = 0x118; // @sizeof(CParticleSystem) :: 20
 class [[offsetcomments]] CParticleSystem : public CParticleSystemInterface
 {
 public:
+	EQLIB_OBJECT int ProcessFrame(CCamera* camera);
+
 /*0x000*/ // vftable
 /*0x008*/ int                     lastTickMs;
 /*0x00c*/ float                   nearClipSpells;

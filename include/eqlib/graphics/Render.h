@@ -33,6 +33,7 @@ namespace eqlib {
 class CBufferSet;
 class CEffect;
 class FullWindowRenderTargets;
+class C2DPrimitiveManager;
 class CLight;
 class CMaterial;
 class CMemoryPoolManager;
@@ -439,6 +440,12 @@ struct [[offsetcomments]] SRenderStateBlock
 class [[offsetcomments]] CRenderStateCache
 {
 public:
+	EQLIB_OBJECT void FlushToDevice();
+	EQLIB_OBJECT int SetFVF(uint32_t fvf);
+	EQLIB_OBJECT int SetIndices(Direct3DIndexBuffer9* indexBuffer);
+	EQLIB_OBJECT int SetStreamSource(uint32_t stream, Direct3DVertexBuffer9* vertexBuffer, uint32_t offset, uint32_t stride);
+	EQLIB_OBJECT int SetTexture(uint32_t stage, Direct3DTexture9* texture);
+
 /*0x0000*/ SRenderStateBlock         pending;
 /*0x10a8*/ SRenderStateBlock         applied;
 /*0x2150*/ SRenderStateBlock         snapshot;
@@ -475,6 +482,11 @@ class [[offsetcomments]] CRender : public CRenderInterface
 {
 public:
 	CRenderStateCache* GetStateCache() { return &stateCache; }
+
+	EQLIB_OBJECT int EQG_CreateVertexBuffer(uint32_t length, uint32_t usage, uint32_t fvf, uint32_t pool, Direct3DVertexBuffer9** vertexBuffer, void* sharedHandle, int tag);
+	EQLIB_OBJECT void EQG_ReleaseVertexBuffer(Direct3DVertexBuffer9* vertexBuffer, int tag);
+	EQLIB_OBJECT static C2DPrimitiveManager* GetDebugLineBuffer();
+
 /*0x0000*/ //vftable
 /*0x0008*/ ID3D10Multithread*        pMultithread;
 /*0x0010*/ SDevice                   aDevices[16];
