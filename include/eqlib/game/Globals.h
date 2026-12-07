@@ -481,7 +481,7 @@ EQLIB_VAR uintptr_t CPacketScrambler__ntoh;
 EQLIB_VAR uintptr_t CPageWnd__FlashTab;
 EQLIB_VAR uintptr_t CPageWnd__SetTabText;
 EQLIB_VAR uintptr_t CQuantityWnd__Open;
-EQLIB_VAR uintptr_t CRaceGenderInfoManager__GetActorTag;
+EQLIB_VAR uintptr_t CRaceGenderInfoManager__GetTagFromRaceGender;
 EQLIB_VAR uintptr_t CRaceGenderInfoManager__Instance;
 EQLIB_VAR uintptr_t CResolutionHandler__GetWindowedStyle;
 EQLIB_VAR uintptr_t CResolutionHandler__UpdateResolution;

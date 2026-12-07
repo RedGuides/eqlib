@@ -566,19 +566,27 @@ public:
 
 #endif
 
-// Model tag for each race and gender, loaded from racedata.txt.
-struct [[offsetcomments]] RaceTagEntry
+// One row of racedata.txt.
+struct [[offsetcomments]] CRaceGenderInfo
 {
-/*0x00*/ uint32_t      key;                // race + gender
-/*0x08*/ RaceTagEntry* next;
-/*0x10*/ char          tag[0x18];
-/*0x28*/ int           race;
-/*0x2c*/ int           gender;
-/*0x30*/ int           fallbackRaceID;
-/*0x34*/ uint32_t      flags;
-/*0x38*/
+	enum RaceFlags
+	{
+		Flag_None                     = 0x00,
+		Flag_IsBoat                   = 0x01,
+		Flag_IsZoneControlledBoat     = 0x02,
+		Flag_HasParentAnimations      = 0x04,
+		Flag_IsNewRace                = 0x08,
+		Flag_IsBoatCastingAllowed     = 0x10,
+		Flag_IsPlayerRace             = 0x20,
+	};
+
+/*0x00*/ char m_tag[0x18];
+/*0x18*/ int  m_race;
+/*0x1c*/ int  m_gender;
+/*0x20*/ int  m_fallbackRace;
+/*0x24*/ int  m_flags;
+/*0x28*/
 };
-SIZE_CHECK(RaceTagEntry, 0x38);
 
 class [[offsetcomments]] CRaceGenderInfoManager
 {
@@ -586,15 +594,11 @@ public:
 	EQLIB_OBJECT static CRaceGenderInfoManager& Instance();
 
 	// Copies the tag for race and gender into tag; HUM or HUF if there is none.
-	EQLIB_OBJECT void GetActorTag(char* tag, int race, int gender) const;
+	EQLIB_OBJECT void GetTagFromRaceGender(char* tag, EQRace race, int gender);
 
-/*0x00*/ RaceTagEntry** m_table;          // m_tableSize buckets, bucket is key % m_tableSize
-/*0x08*/ int            m_tableSize;
-/*0x0c*/ int            m_entryCount;
-/*0x10*/ int            m_usedSlots;
+/*0x00*/ ObjectHashTable<CRaceGenderInfo, uint32_t> m_raceGenderInfo; // key is race + gender
 /*0x18*/
 };
-SIZE_CHECK(CRaceGenderInfoManager, 0x18);
 
 EQLIB_OBJECT char* build_token_string_PARAM(char* pBuffer, int token,
 	const char* param0 = nullptr,
