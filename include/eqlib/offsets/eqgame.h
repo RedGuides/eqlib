@@ -870,6 +870,10 @@
 #define CGroupWnd__WndNotification_x                               0x140402100
 #define CGroupWnd__UpdateDisplay_x                                 0x140401290
 
+// CRaceGenderInfoManager
+#define CRaceGenderInfoManager__GetActorTag_x                      0x140276C60
+#define CRaceGenderInfoManager__Instance_x                         0x140276BE0
+
 // ItemBase
 #define ItemBase__IsLore_x                                         0x14068B1B0
 #define ItemBase__IsLoreEquipped_x                                 0x14068B240
@@ -883,10 +887,6 @@
 
 // RealEstateManagerClient
 #define RealEstateManagerClient__Instance_x                        0x140343960
-
-// RaceTagManager
-#define RaceTagManager__Instance_x                                 0x140276BE0 // called by the racedata.txt loader
-#define RaceTagManager__GetActorTag_x                              0x140276C60
 
 // FactionManagerClient
 #define FactionManagerClient__Instance_x                           0x140134A60

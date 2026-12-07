@@ -574,16 +574,16 @@ struct [[offsetcomments]] RaceTagEntry
 /*0x10*/ char          tag[0x18];
 /*0x28*/ int           race;
 /*0x2c*/ int           gender;
-/*0x30*/ int           Unknown0x30;
+/*0x30*/ int           fallbackRaceID;
 /*0x34*/ int           Unknown0x34;
 /*0x38*/
 };
 SIZE_CHECK(RaceTagEntry, 0x38);
 
-class [[offsetcomments]] RaceTagManager
+class [[offsetcomments]] CRaceGenderInfoManager
 {
 public:
-	EQLIB_OBJECT static RaceTagManager& Instance();
+	EQLIB_OBJECT static CRaceGenderInfoManager& Instance();
 
 	// Copies the tag for race and gender into tag; HUM or HUF if there is none.
 	EQLIB_OBJECT void GetActorTag(char* tag, int race, int gender) const;
@@ -594,7 +594,7 @@ public:
 /*0x10*/ int            m_usedSlots;
 /*0x18*/
 };
-SIZE_CHECK(RaceTagManager, 0x18);
+SIZE_CHECK(CRaceGenderInfoManager, 0x18);
 
 EQLIB_OBJECT char* build_token_string_PARAM(char* pBuffer, int token,
 	const char* param0 = nullptr,

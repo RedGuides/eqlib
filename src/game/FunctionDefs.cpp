@@ -371,6 +371,17 @@ FUNCTION_AT_ADDRESS(JournalNPC*, ConversationJournal::ReadNPC(_iobuf*), Conversa
 #endif
 
 //----------------------------------------------------------------------------
+// CRaceGenderInfoManager
+//----------------------------------------------------------------------------
+
+#ifdef CRaceGenderInfoManager__Instance_x
+FUNCTION_AT_ADDRESS(CRaceGenderInfoManager&, CRaceGenderInfoManager::Instance(), CRaceGenderInfoManager__Instance);
+#endif
+#ifdef CRaceGenderInfoManager__GetActorTag_x
+FUNCTION_AT_ADDRESS(void, CRaceGenderInfoManager::GetActorTag(char*, int, int) const, CRaceGenderInfoManager__GetActorTag);
+#endif
+
+//----------------------------------------------------------------------------
 // CRaid
 //----------------------------------------------------------------------------
 
@@ -1428,17 +1439,6 @@ FUNCTION_AT_ADDRESS(void, MusicManager::Enable(bool), MusicManager__Enable);
 
 #ifdef PlayerPointManager__GetAltCurrency_x
 FUNCTION_AT_ADDRESS(unsigned long, CPlayerPointManager::GetAltCurrency(unsigned long, unsigned long), PlayerPointManager__GetAltCurrency);
-#endif
-
-//----------------------------------------------------------------------------
-// RaceTagManager
-//----------------------------------------------------------------------------
-
-#ifdef RaceTagManager__Instance_x
-FUNCTION_AT_ADDRESS(RaceTagManager&, RaceTagManager::Instance(), RaceTagManager__Instance);
-#endif
-#ifdef RaceTagManager__GetActorTag_x
-FUNCTION_AT_ADDRESS(void, RaceTagManager::GetActorTag(char*, int, int) const, RaceTagManager__GetActorTag);
 #endif
 
 //----------------------------------------------------------------------------
