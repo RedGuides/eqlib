@@ -26,11 +26,11 @@ struct SWadFile;
 class CFastFileInterface
 {
 public:
-	virtual SWadFile* Init(const char*) = 0;
+	virtual SWadFile* Init(const char*, bool) = 0;
 	virtual void Finish(SWadFile*) = 0;
 	virtual SFastFile* Open(SWadFile*, const char*) = 0;
 	virtual bool Close(SFastFile*) = 0;
-	virtual bool Read(SFastFile*) = 0;
+	virtual bool Read(SFastFile*, void*, int) = 0;
 	virtual bool Seek(SFastFile*, int, int) = 0;
 	virtual int Tell(SFastFile*) = 0;
 	virtual int GetSize(SFastFile*) = 0;

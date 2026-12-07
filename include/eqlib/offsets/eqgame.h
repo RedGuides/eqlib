@@ -480,6 +480,7 @@
 #define MapViewMap__vftable_x                                      0x140A6B6E8
 #define MapViewMap__Clear_x                                        0x14047C510
 #define MapViewMap__SetZoom_x                                      0x1404829B0
+#define MapViewMap__PreCalcRenderValues_x                          0x140481AD0
 #define MapViewMap__HandleLButtonDown_x                            0x14047F4B0
 
 // CMerchantWnd

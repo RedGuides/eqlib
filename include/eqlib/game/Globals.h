@@ -665,6 +665,7 @@ EQLIB_VAR uintptr_t LootFiltersManager__RemoveItemLootFilter;
 EQLIB_VAR uintptr_t LootFiltersManager__SetItemLootFilter;
 EQLIB_VAR uintptr_t MapViewMap__Clear;
 EQLIB_VAR uintptr_t MapViewMap__SetZoom;
+EQLIB_VAR uintptr_t MapViewMap__PreCalcRenderValues;
 EQLIB_VAR uintptr_t MapViewMap__vftable;
 EQLIB_VAR uintptr_t MercenaryAlternateAdvancementManagerClient__BuyAbility;
 EQLIB_VAR uintptr_t MercenaryAlternateAdvancementManagerClient__Instance;

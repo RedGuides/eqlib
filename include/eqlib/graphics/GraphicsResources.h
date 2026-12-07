@@ -27,6 +27,7 @@ class CThreadLoader : public TListNode<CThreadLoader>
 public:
 	virtual bool ThreadLoad() = 0;
 	virtual EMemoryPoolManagerType GetMemoryPoolManagerType() const = 0;
+	virtual ~CThreadLoader() {}
 
 	bool m_isLoading = false;
 };
@@ -163,6 +164,7 @@ public:
 class CActorGroupDefinitionManagerInterface
 {
 public:
+	virtual ~CActorGroupDefinitionManagerInterface() {}
 	virtual uint32_t GetNumDefinitions() = 0;
 	virtual CActorGroupDefinitionInterface* GetDefinition(uint32_t index) = 0;
 };

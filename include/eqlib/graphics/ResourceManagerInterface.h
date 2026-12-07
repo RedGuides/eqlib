@@ -74,7 +74,7 @@ public:
 class CResourceManagerInterface : public CResourceManagerInterfaceBase
 {
 public:
-	virtual void SetActorCodeCallbacks() = 0; // TBD
+	virtual void SetActorCodeCallbacks(void* callback1, void* callback2) = 0;
 	virtual EStatus CreateLightDefinition(const char* szTag, EMemoryPoolManagerType memoryPoolManagerType, int frameCount,
 		float* intensity, COLOR* colorList, int currentFrame, int updateInterval, bool skipFrames,
 		CLightDefinitionInterface** ppLightDefinition) = 0;
@@ -98,11 +98,11 @@ public:
 	virtual EStatus GetBlitSpriteDefinition(const char* szTag, void** ppDefinition) = 0;
 	virtual void LoadGrassObjects(const char* filename, float distance, void** objects) = 0;
 	virtual void FreeGrassObjects() = 0;
-	virtual void Unknown0x118() = 0;       // References %s_EnvironmentFabricShader.txt
-	virtual void Unknown0x120() = 0;
-	virtual void Unknown0x128() = 0;       // References %s_EnvironmentEmissiveShader.txt
-	virtual void Unknown0x130() = 0;       // References %s_EnvironmentGodRaysShader.txt
-	virtual void Unknown0x138() = 0;       // References %s_EnvironmentOITShader.txt
+	virtual void LoadEnvironmentFabricShader(const char* zoneName, bool isFullPath) = 0;
+	virtual bool SaveEnvironmentFabricShader(const char* zoneName, bool isFullPath, bool append) = 0;
+	virtual void LoadEnvironmentEmissiveShader(const char* zoneName, bool isFullPath) = 0;
+	virtual void LoadEnvironmentGodRaysShader(const char* zoneName, bool isFullPath) = 0;
+	virtual void LoadEnvironmentOITShader(const char* zoneName, bool isFullPath) = 0;
 	virtual void InitFontManager() = 0;
 	virtual void DestroyFontManager() = 0;
 	virtual EStatus GetCachedFont(int fontStyle, CCachedFontInterface** ppCachedFont) = 0;
@@ -131,6 +131,10 @@ public:
 	virtual void ParseOnDemandResources(const char*) = 0;
 	virtual void GetMemoryPoolsUsageString(char*, int) = 0;
 	virtual void GetTextureUsageString(char*, int) const = 0;
+	virtual void* GetThreadLoaderLock() = 0;
+	virtual void AddThreadLoader(CThreadLoader* loader) = 0;
+	virtual bool RemoveThreadLoader(CThreadLoader* loader) = 0;
+	virtual ~CResourceManagerInterface() {}
 	virtual void LoadDirectory(const char*, EMemoryPoolManagerType, char**) = 0;
 	virtual void GetanimationList(const char*) = 0;
 	virtual void OnZoneOnDemandFlush(EMemoryPoolManagerType) = 0;
@@ -138,5 +142,46 @@ public:
 };
 
 //============================================================================
+
+//----------------------------------------------------------------------------
+
+struct [[offsetcomments]] MemoryManager
+{
+/*0x00*/ uint8_t                   Unknown_0x0[0x8];
+/*0x08*/ void*                     pOwner;
+/*0x10*/ uint8_t                   Unknown_0x10[0x18];
+/*0x28*/ int32_t                   TextureLoadsPerFrame;
+/*0x2c*/ int32_t                   AnimationLoadsPerFrame;
+/*0x30*/ int32_t                   BitmapsPerFrame;
+/*0x34*/ int32_t                   DownsamplesPerFrame;
+/*0x38*/ float                     DownsampleDistance1;
+/*0x3c*/ float                     DownsampleDistance1Sq;
+/*0x40*/ float                     DownsampleDistance2;
+/*0x44*/ float                     DownsampleDistance2Sq;
+/*0x48*/ int32_t                   UpsamplesPerFrame;
+/*0x4c*/ float                     UpsampleDistance;
+/*0x50*/ float                     UpsampleDistanceSq;
+/*0x54*/ float                     TimeoutNearDistance;
+/*0x58*/ float                     TimeoutNearDistanceSq;
+/*0x5c*/ int32_t                   TimeoutNearTime;
+/*0x60*/ float                     TimeoutFarDistance;
+/*0x64*/ float                     TimeoutFarDistanceSq;
+/*0x68*/ int32_t                   TimeoutFarTime;
+/*0x6c*/ int32_t                   MaxTextureQuality;
+/*0x70*/ int32_t                   MinTextureQuality;
+/*0x74*/ float                     TextureDistance1;
+/*0x78*/ float                     TextureDistance1Sq;
+/*0x7c*/ float                     TextureDistance2;
+/*0x80*/ float                     TextureDistance2Sq;
+/*0x84*/ int32_t                   MaxHighQualityTextureMem;
+/*0x88*/ int32_t                   DownsampleTextureMem;
+/*0x8c*/ int32_t                   TimeoutToForegroundCreate;
+/*0x90*/ int32_t                   EmergencyMemoryThresholdPct;
+/*0x94*/ float                     TimeoutSlope;
+/*0x98*/ float                     TimeoutIntercept;
+/*0x9c*/ uint8_t                   Unknown_0x9c[0xc];
+/*0xa8*/
+};
+SIZE_CHECK(MemoryManager, 0xa8);
 
 } // namespace eqlib
