@@ -25,7 +25,7 @@ namespace eqlib {
 class PlayerClient;
 class CParticleCloudInterface;
 
-constexpr size_t EQGroundItem_size = 0xA0; // @sizeof(EQGroundItem) :: 2026-12-03 (live) @ 0x14020C07A
+constexpr size_t EQGroundItem_size = 0xA0; // @sizeof(EQGroundItem) :: 2026-12-08 (test) @ 0x14020C0A0
 
 class [[offsetcomments]] EQGroundItem
 {
@@ -134,7 +134,7 @@ public:
 	static EQObject* top;
 };
 
-constexpr size_t EQSwitch_size = 0x108; // @sizeof(EQSwitch) :: 2026-12-03 (live) @ 0x140202DB0
+constexpr size_t EQSwitch_size = 0x108; // @sizeof(EQSwitch) :: 2026-12-08 (test) @ 0x140202DCA
 
 class [[offsetcomments]] EQSwitch : public CActorApplicationData
 {

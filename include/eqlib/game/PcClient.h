@@ -182,7 +182,7 @@ private:
 	void ClearRoles();
 };
 
-constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-12-03 (live) @ 0x1402F64DA
+constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-12-08 (test) @ 0x1402F6610
 
 class [[offsetcomments]] CGroupMember : public CGroupMemberBase
 {
@@ -1698,7 +1698,7 @@ public:
 	int GetDeityBitmask() const { return 1 << (GetDeityReal() - 1); }
 };
 
-constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-12-03 (live) @ 0x14029C18B
+constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-12-08 (test) @ 0x14029C38B
 
 class [[offsetcomments]] PcClient : public PcZoneClient
 {

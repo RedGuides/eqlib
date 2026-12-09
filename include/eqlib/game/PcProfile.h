@@ -341,7 +341,7 @@ struct PetObjectData;
 
 constexpr int MAX_LINKED_SPELL_TIMERS = 25;
 
-constexpr size_t PcProfile_size = 0x6EB8; // @sizeof(PcProfile) :: 2026-12-03 (live) @ 0x140690D54
+constexpr size_t PcProfile_size = 0x6EB8; // @sizeof(PcProfile) :: 2026-12-08 (test) @ 0x1406910E4
 
 class [[offsetcomments]] PcProfile : public BaseProfile
 {

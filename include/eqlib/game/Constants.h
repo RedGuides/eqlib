@@ -862,10 +862,9 @@ enum ePetCommandType
 	PCT_ToggleRegroup,
 	PCT_RegroupOn,
 	PCT_RegroupOff,
-	PCT_Swarm,
-	PCT_QSwarm,
+	PCT_Something,
+	PCT_Something2,
 	PCT_DoNothing
-	// more...
 };
 
 // Camera modes
