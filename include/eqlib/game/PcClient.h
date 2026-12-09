@@ -182,7 +182,7 @@ private:
 	void ClearRoles();
 };
 
-constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-11-19 (test) @ 0x1402F6561
+constexpr size_t CGroupMember_size = 0x68; // @sizeof(CGroupMember) :: 2026-12-03 (live) @ 0x1402F64DA
 
 class [[offsetcomments]] CGroupMember : public CGroupMemberBase
 {
@@ -910,92 +910,92 @@ struct UnknownCharacterStruct1
 /*0x28*/
 };
 
-class [[offsetcomments(0x2e40)]] CharacterBase : public IFreeToPlayInfo
+class [[offsetcomments(0x2f48)]] CharacterBase : public IFreeToPlayInfo
 {
 	// +0: vftable
 public:
-/*0x2e48*/ ProfileManager                        ProfileManager;
-/*0x2e98*/ PersonaEquipmentSetSet                PersonaEquipmentSets;
-/*0x2eb0*/ uint8_t                               languages[MAX_LANGUAGES];
-/*0x2ed0*/ float                                 X;
-/*0x2ed4*/ float                                 Y;
-/*0x2ed8*/ float                                 Z;
-/*0x2edc*/ float                                 Heading;
-/*0x2ee0*/ char                                  Name[EQ_MAX_NAME];
-/*0x2f20*/ char                                  Lastname[EQ_MAX_LASTNAME];
-/*0x2f40*/ char                                  Title[128];
-/*0x2fc0*/ char                                  VehicleName[64];
-/*0x3000*/ eCharacterStatus                      Status;
-/*0x3004*/ EQZoneIndex                           currentZoneId;
-/*0x3008*/ uint8_t                               standstate;
-/*0x300c*/ RaidData                              raidData;
-/*0x30e8*/ int64_t                               ExpansionFlags;
-/*0x30f0*/ bool                                  bSuperPKILL;
-/*0x30f1*/ bool                                  bUnclone;
-/*0x30f2*/ bool                                  bDead;
-/*0x30f4*/ int                                   LD_Timer;
-/*0x30f8*/ int                                   SpellInterruptCount;
-/*0x30fc*/ bool                                  bAutoSplit;
-/*0x30fd*/ bool                                  bTellsOff;
-/*0x30fe*/ bool                                  bGmInvis;
-/*0x3100*/ int                                   KillMe;
-/*0x3104*/ bool                                  CheaterLdFlag;                // likely this is int SoulMarkCount instead.
-/*0x3105*/ bool                                  NoRent;
-/*0x3106*/ bool                                  Corpse;
-/*0x3107*/ bool                                  ClientGmFlagSet;
-/*0x3108*/ int64_t                               BankSharedPlat;
-/*0x3110*/ int64_t                               BankPlat;
-/*0x3118*/ int64_t                               BankGold;
-/*0x3120*/ int64_t                               BankSilver;
-/*0x3128*/ int64_t                               BankCopper;
-/*0x3130*/ int64_t                               Platinum;
-/*0x3138*/ int64_t                               Gold;
-/*0x3140*/ int64_t                               Silver;
-/*0x3148*/ int64_t                               Copper;
-/*0x3150*/ int                                   STR;
-/*0x3154*/ int                                   STA;
-/*0x3158*/ int                                   CHA;
-/*0x315c*/ int                                   DEX;
-/*0x3160*/ int                                   INT;
-/*0x3164*/ int                                   AGI;
-/*0x3168*/ int                                   WIS;
-/*0x316c*/ int                                   LCK;
-/*0x3170*/ int                                   SavePoison;
-/*0x3174*/ int                                   SaveMagic;
-/*0x3178*/ int                                   SaveDisease;
-/*0x317c*/ int                                   SaveCorruption;
-/*0x3180*/ int                                   SaveFire;
-/*0x3184*/ int                                   SaveCold;
-/*0x3188*/ int                                   SavePhysical;
-/*0x318c*/ int                                   UncappedStr;
-/*0x3190*/ int                                   UncappedSta;
-/*0x3194*/ int                                   UncappedCha;
-/*0x3198*/ int                                   UncappedDex;
-/*0x319c*/ int                                   UncappedInt;
-/*0x31a0*/ int                                   UncappedAgi;
-/*0x31a4*/ int                                   UncappedWis;
-/*0x31a8*/ int                                   UncappedResistPoison;
-/*0x31ac*/ int                                   UncappedResistMagic;
-/*0x31b0*/ int                                   UncappedResistDisease;
-/*0x31b4*/ int                                   UncappedResistCorruption;
-/*0x31b8*/ int                                   UncappedResistFire;
-/*0x31bc*/ int                                   UncappedResistCold;
-/*0x31c0*/ int                                   UncappedResistPhysical;
-/*0x31c4*/ int                                   NoBuffStr;
-/*0x31c8*/ int                                   NoBuffSta;
-/*0x31cc*/ int                                   NoBuffCha;
-/*0x31d0*/ int                                   NoBuffDex;
-/*0x31d4*/ int                                   NoBuffInt;
-/*0x31d8*/ int                                   NoBuffAgi;
-/*0x31dc*/ int                                   NoBuffWis;
-/*0x31e0*/ int                                   NoBuffResistPoison;
-/*0x31e4*/ int                                   NoBuffResistMagic;
-/*0x31e8*/ int                                   NoBuffResistDisease;
-/*0x31ec*/ int                                   NoBuffResistCorruption;
-/*0x31f0*/ int                                   NoBuffResistFire;
-/*0x31f4*/ int                                   NoBuffResistCold;
-/*0x31f8*/ int                                   NoBuffResistPhysical;
-/*0x31fc*/
+/*0x2f50*/ ProfileManager                        ProfileManager;
+/*0x2fa0*/ PersonaEquipmentSetSet                PersonaEquipmentSets;
+/*0x2fb8*/ uint8_t                               languages[MAX_LANGUAGES];
+/*0x2fd8*/ float                                 X;
+/*0x2fdc*/ float                                 Y;
+/*0x2fe0*/ float                                 Z;
+/*0x2fe4*/ float                                 Heading;
+/*0x2fe8*/ char                                  Name[EQ_MAX_NAME];
+/*0x3028*/ char                                  Lastname[EQ_MAX_LASTNAME];
+/*0x3048*/ char                                  Title[128];
+/*0x30c8*/ char                                  VehicleName[64];
+/*0x3108*/ eCharacterStatus                      Status;
+/*0x310c*/ EQZoneIndex                           currentZoneId;
+/*0x3110*/ uint8_t                               standstate;
+/*0x3114*/ RaidData                              raidData;
+/*0x31f0*/ int64_t                               ExpansionFlags;
+/*0x31f8*/ bool                                  bSuperPKILL;
+/*0x31f9*/ bool                                  bUnclone;
+/*0x31fa*/ bool                                  bDead;
+/*0x31fc*/ int                                   LD_Timer;
+/*0x3200*/ int                                   SpellInterruptCount;
+/*0x3204*/ bool                                  bAutoSplit;
+/*0x3205*/ bool                                  bTellsOff;
+/*0x3206*/ bool                                  bGmInvis;
+/*0x3208*/ int                                   KillMe;
+/*0x320c*/ bool                                  CheaterLdFlag;                // likely this is int SoulMarkCount instead.
+/*0x320d*/ bool                                  NoRent;
+/*0x320e*/ bool                                  Corpse;
+/*0x320f*/ bool                                  ClientGmFlagSet;
+/*0x3210*/ int64_t                               BankSharedPlat;
+/*0x3218*/ int64_t                               BankPlat;
+/*0x3220*/ int64_t                               BankGold;
+/*0x3228*/ int64_t                               BankSilver;
+/*0x3230*/ int64_t                               BankCopper;
+/*0x3238*/ int64_t                               Platinum;
+/*0x3240*/ int64_t                               Gold;
+/*0x3248*/ int64_t                               Silver;
+/*0x3250*/ int64_t                               Copper;
+/*0x3258*/ int                                   STR;
+/*0x325c*/ int                                   STA;
+/*0x3260*/ int                                   CHA;
+/*0x3264*/ int                                   DEX;
+/*0x3268*/ int                                   INT;
+/*0x326c*/ int                                   AGI;
+/*0x3270*/ int                                   WIS;
+/*0x3274*/ int                                   LCK;
+/*0x3278*/ int                                   SavePoison;
+/*0x327c*/ int                                   SaveMagic;
+/*0x3280*/ int                                   SaveDisease;
+/*0x3284*/ int                                   SaveCorruption;
+/*0x3288*/ int                                   SaveFire;
+/*0x328c*/ int                                   SaveCold;
+/*0x3290*/ int                                   SavePhysical;
+/*0x3294*/ int                                   UncappedStr;
+/*0x3298*/ int                                   UncappedSta;
+/*0x329c*/ int                                   UncappedCha;
+/*0x32a0*/ int                                   UncappedDex;
+/*0x32a4*/ int                                   UncappedInt;
+/*0x32a8*/ int                                   UncappedAgi;
+/*0x32ac*/ int                                   UncappedWis;
+/*0x32b0*/ int                                   UncappedResistPoison;
+/*0x32b4*/ int                                   UncappedResistMagic;
+/*0x32b8*/ int                                   UncappedResistDisease;
+/*0x32bc*/ int                                   UncappedResistCorruption;
+/*0x32c0*/ int                                   UncappedResistFire;
+/*0x32c4*/ int                                   UncappedResistCold;
+/*0x32c8*/ int                                   UncappedResistPhysical;
+/*0x32cc*/ int                                   NoBuffStr;
+/*0x32d0*/ int                                   NoBuffSta;
+/*0x32d4*/ int                                   NoBuffCha;
+/*0x32d8*/ int                                   NoBuffDex;
+/*0x32dc*/ int                                   NoBuffInt;
+/*0x32e0*/ int                                   NoBuffAgi;
+/*0x32e4*/ int                                   NoBuffWis;
+/*0x32e8*/ int                                   NoBuffResistPoison;
+/*0x32ec*/ int                                   NoBuffResistMagic;
+/*0x32f0*/ int                                   NoBuffResistDisease;
+/*0x32f4*/ int                                   NoBuffResistCorruption;
+/*0x32f8*/ int                                   NoBuffResistFire;
+/*0x32fc*/ int                                   NoBuffResistCold;
+/*0x3300*/ int                                   NoBuffResistPhysical;
+/*0x3304*/
 
 	virtual void Copy(const CharacterBase& other) {}
 	virtual ~CharacterBase() {}
@@ -1096,7 +1096,7 @@ public:
 };
 
 // The starting offset is the size of PcBase
-class [[offsetcomments(0x2838)]] CharacterZoneClient : virtual public CharacterBase
+class [[offsetcomments(0x2880)]] CharacterZoneClient : virtual public CharacterBase
 {
 	virtual void vftableph() {}
 
@@ -1104,72 +1104,72 @@ class [[offsetcomments(0x2838)]] CharacterZoneClient : virtual public CharacterB
 	// +0x08: const PcClient::`vbtable'{for `CharacterZoneClient'}
 
 public:
-/*0x2848*/ PlayerClient*                         me;
-/*0x2850*/ bool                                  statDirtyFlag;
-/*0x2851*/ bool                                  zoningStatProcessing;
-/*0x2854*/ int                                   ArmorClassBonus;
-/*0x2858*/ int                                   CurrWeight;
-/*0x285c*/ int                                   LastHitPointSendPercent;
-/*0x2860*/ int                                   LastManaPointSendPercent;
-/*0x2864*/ int                                   LastEndurancePointSendPercent;
-/*0x2868*/ int                                   HPBonus;
-/*0x286c*/ int                                   ManaBonus;
-/*0x2870*/ int                                   EnduranceBonus;
-/*0x2874*/ int                                   EnduranceCostPerSecond;
-/*0x2878*/ int                                   CombatEffectsBonus;
-/*0x287c*/ int                                   ShieldingBonus;
-/*0x2880*/ int                                   SpellShieldBonus;
-/*0x2884*/ int                                   AvoidanceBonus;
-/*0x2888*/ int                                   AccuracyBonus;
-/*0x288c*/ int                                   StunResistBonus;
-/*0x2890*/ int                                   StrikeThroughBonus;
-/*0x2894*/ int                                   DoTShieldBonus;
-/*0x2898*/ int                                   DamageShieldMitigationBonus;
-/*0x289c*/ int                                   DamageShieldBonus;
-/*0x28a0*/ int                                   ItemSkillMinDamageMod[NUM_ITEM_SKILL_DMG_MOD];
-/*0x28c4*/ int                                   SkillMinDamageModBonus[NUM_ITEM_SKILL_DMG_MOD];
-/*0x28e8*/ int                                   HeroicSTRBonus;
-/*0x28ec*/ int                                   HeroicINTBonus;
-/*0x28f0*/ int                                   HeroicWISBonus;
-/*0x28f4*/ int                                   HeroicAGIBonus;
-/*0x28f8*/ int                                   HeroicDEXBonus;
-/*0x28fc*/ int                                   HeroicSTABonus;
-/*0x2900*/ int                                   HeroicCHABonus;
-/*0x2904*/ int                                   HealAmountBonus;
-/*0x2908*/ int                                   SpellDamageBonus;
-/*0x290c*/ int                                   ClairvoyanceBonus;
-/*0x2910*/ int                                   AttackBonus;
-/*0x2914*/ int                                   HPRegenBonus;
-/*0x2918*/ int                                   ManaRegenBonus;
-/*0x291c*/ int                                   EnduranceRegenBonus;
-/*0x2920*/ int                                   AttackSpeed;
-/*0x2924*/ int                                   NoBuffItemHitpointAdjustment;
-/*0x2928*/ int                                   NoBuffItemManaAdjustment;
-/*0x292c*/ int                                   NoBuffItemEnduranceAdjustment;
-/*0x2930*/ int                                   NoBuffItemBaseChanceProc;
-/*0x2934*/ int                                   NoBuffItemMinDamageMod;
-/*0x2938*/ int                                   NoBuffItemInnateSpellRune;
-/*0x293c*/ int                                   NoBuffItemAvoidance;
-/*0x2940*/ int                                   NoBuffItemToHit;
-/*0x2944*/ int                                   NoBuffItemResistStunChance;
-/*0x2948*/ int                                   NoBuffItemDotShieldingEffect;
-/*0x294c*/ int                                   NoBuffItemStrikeThroughChance;
-/*0x2950*/ int                                   NoBuffItemAttack;
-/*0x2954*/ int                                   NoBuffItemHitPointRegen;
-/*0x2958*/ int                                   NoBuffItemManaRegen;
-/*0x295c*/ int                                   NoBuffItemEnduranceRegen;
-/*0x2960*/ int                                   NoBuffItemDamageShield;
-/*0x2964*/ int                                   NoBuffItemDamageShieldMitigation;
-/*0x2968*/ bool                                  bUnknown0x2968;
-/*0x296c*/ int                                   NoBuffItemHaste;
-/*0x2970*/ int                                   NoBuffItemSkillMinDamageMod[NUM_ITEM_SKILL_DMG_MOD];
-/*0x2994*/ bool                                  bOutputHpRegen;
-/*0x2995*/ bool                                  bInvulnerable;
-/*0x2996*/ bool                                  bOnAVehicle;
-/*0x2998*/ SpellCache                            spellCache;
-/*0x2a28*/ HashListSet<int, 128>                 DoomEffectsBySlot;
-/*0x2e48*/ uint32_t                              LastHitEval;
-/*0x2e4c*/
+/*0x2890*/ PlayerClient*                         me;
+/*0x2898*/ bool                                  statDirtyFlag;
+/*0x2899*/ bool                                  zoningStatProcessing;
+/*0x289c*/ int                                   ArmorClassBonus;
+/*0x28a0*/ int                                   CurrWeight;
+/*0x28a4*/ int                                   LastHitPointSendPercent;
+/*0x28a8*/ int                                   LastManaPointSendPercent;
+/*0x28ac*/ int                                   LastEndurancePointSendPercent;
+/*0x28b0*/ int                                   HPBonus;
+/*0x28b4*/ int                                   ManaBonus;
+/*0x28b8*/ int                                   EnduranceBonus;
+/*0x28bc*/ int                                   EnduranceCostPerSecond;
+/*0x28c0*/ int                                   CombatEffectsBonus;
+/*0x28c4*/ int                                   ShieldingBonus;
+/*0x28c8*/ int                                   SpellShieldBonus;
+/*0x28cc*/ int                                   AvoidanceBonus;
+/*0x28d0*/ int                                   AccuracyBonus;
+/*0x28d4*/ int                                   StunResistBonus;
+/*0x28d8*/ int                                   StrikeThroughBonus;
+/*0x28dc*/ int                                   DoTShieldBonus;
+/*0x28e0*/ int                                   DamageShieldMitigationBonus;
+/*0x28e4*/ int                                   DamageShieldBonus;
+/*0x28e8*/ int                                   ItemSkillMinDamageMod[NUM_ITEM_SKILL_DMG_MOD];
+/*0x290c*/ int                                   SkillMinDamageModBonus[NUM_ITEM_SKILL_DMG_MOD];
+/*0x2930*/ int                                   HeroicSTRBonus;
+/*0x2934*/ int                                   HeroicINTBonus;
+/*0x2938*/ int                                   HeroicWISBonus;
+/*0x293c*/ int                                   HeroicAGIBonus;
+/*0x2940*/ int                                   HeroicDEXBonus;
+/*0x2944*/ int                                   HeroicSTABonus;
+/*0x2948*/ int                                   HeroicCHABonus;
+/*0x294c*/ int                                   HealAmountBonus;
+/*0x2950*/ int                                   SpellDamageBonus;
+/*0x2954*/ int                                   ClairvoyanceBonus;
+/*0x2958*/ int                                   AttackBonus;
+/*0x295c*/ int                                   HPRegenBonus;
+/*0x2960*/ int                                   ManaRegenBonus;
+/*0x2964*/ int                                   EnduranceRegenBonus;
+/*0x2968*/ int                                   AttackSpeed;
+/*0x296c*/ int                                   NoBuffItemHitpointAdjustment;
+/*0x2970*/ int                                   NoBuffItemManaAdjustment;
+/*0x2974*/ int                                   NoBuffItemEnduranceAdjustment;
+/*0x2978*/ int                                   NoBuffItemBaseChanceProc;
+/*0x297c*/ int                                   NoBuffItemMinDamageMod;
+/*0x2980*/ int                                   NoBuffItemInnateSpellRune;
+/*0x2984*/ int                                   NoBuffItemAvoidance;
+/*0x2988*/ int                                   NoBuffItemToHit;
+/*0x298c*/ int                                   NoBuffItemResistStunChance;
+/*0x2990*/ int                                   NoBuffItemDotShieldingEffect;
+/*0x2994*/ int                                   NoBuffItemStrikeThroughChance;
+/*0x2998*/ int                                   NoBuffItemAttack;
+/*0x299c*/ int                                   NoBuffItemHitPointRegen;
+/*0x29a0*/ int                                   NoBuffItemManaRegen;
+/*0x29a4*/ int                                   NoBuffItemEnduranceRegen;
+/*0x29a8*/ int                                   NoBuffItemDamageShield;
+/*0x29ac*/ int                                   NoBuffItemDamageShieldMitigation;
+/*0x29b0*/ bool                                  bUnknown0x2968;
+/*0x29b4*/ int                                   NoBuffItemHaste;
+/*0x29b8*/ int                                   NoBuffItemSkillMinDamageMod[NUM_ITEM_SKILL_DMG_MOD];
+/*0x29dc*/ bool                                  bOutputHpRegen;
+/*0x29dd*/ bool                                  bInvulnerable;
+/*0x29de*/ bool                                  bOnAVehicle;
+/*0x29e0*/ SpellCache                            spellCache;
+/*0x2a70*/ HashListSet<int, 128>                 DoomEffectsBySlot;
+/*0x2e90*/ uint32_t                              LastHitEval;
+/*0x2e94*/
 
 	//EQLIB_OBJECT CharacterZoneClient();
 
@@ -1523,9 +1523,9 @@ public:
 /*0x2369*/ bool                                  bCanRequestFamiliarNameChange;
 /*0x2370*/ CXStr                                 OverrideMercName[EQ_MAX_MERCENARIES];
 /*0x23c8*/ bool                                  bCanRequestMercNameChange;
-/*0x23cc*/ uint32_t                              LegacyExperienceBonus; // 2384
+/*0x23cc*/ uint32_t                              LegacyExperienceBonus;
 /*0x23d0*/ LockedItemData                        LockedItemData;
-/*0x2408*/ PendingRewardList                     PendingRewards; // 23c0 (+38)
+/*0x2408*/ PendingRewardList                     PendingRewards;
 /*0x2450*/ uint8_t                               WaitingRewards[0x20]; // type is unknown
 /*0x2470*/ uint32_t                              DowntimeReductionTime;
 /*0x2478*/ uint64_t                              DowntimeTimerStart;
@@ -1541,14 +1541,14 @@ public:
 /*0x24f0*/ CXStr                                 DragonHoardBuffer;               // DragonHoardInstanceData
 /*0x24f8*/ SoeUtil::String                       EquipmentSetsBuffer;             // EquipmentSetsData
 /*0x2510*/ CXStr                                 TradeskillDepotBuffer;           // PersonalTradeskillDepotInstanceData
-/*0x2518*/ CXStr                                 CollectionDepotBuffer;
-/*0x2520*/ bool                                  DragonHoardPopulated; // 24d0
+/*0x2518*/ CXStr                                 CollectionDepotBuffer;           // CollectionDepotInstanceData
+/*0x2520*/ bool                                  DragonHoardPopulated;
 /*0x2524*/ uint32_t                              DragonHoardCapacity;
 /*0x2528*/ uint32_t                              TradeskillDepotCapacity;
 /*0x252c*/ uint32_t                              TradeskillDepotPopulated;
 /*0x2530*/ uint32_t                              CollectionDepotCapacity;
 /*0x2534*/ bool                                  CollectionDepotPopulated;
-/*0x2538*/ uint32_t                              AltStorageTimestamp;
+/*0x2538*/ uint32_t                              AltStorageTimestamp;             // AltStorageTimestamp
 /*0x253c*/ ELockoutCharacterReason               LockoutCharacterReason;
 /*0x2540*/ HashTable<ProgressionExperience>      ProgressionExp;
 /*0x2558*/ CXStr                                 ArchivedStorageBuffer;           // ArchiveStorageInstanceData
@@ -1624,6 +1624,8 @@ public:
 
 	int GetTradeskillDepotCapacity() const { return TradeskillDepotCapacity; }
 	bool GetTradeskillDepotPopulated() const { return TradeskillDepotPopulated != 0; }
+	int GetCollectionDepotCapacity() const { return CollectionDepotCapacity; }
+	bool GetCollectionDepotPopulated() const { return CollectionDepotPopulated; }
 
 	ALT_MEMBER_GETTER(int, GoodPointsAvailable, RadiantCrystals);
 	ALT_MEMBER_GETTER(int, EvilPointsAvailable, EbonCrystals);
@@ -1658,16 +1660,16 @@ public:
 
 class [[offsetcomments]] PcZoneClient : public PcBase, public CharacterZoneClient, public DebugText
 {
-/*0x2dd0*/ // vftable
+/*0x2e98*/ // vftable
 public:
-/*0x2e58*/ uint32_t                              Flags[3];
-/*0x2e64*/ uint32_t                              TransfersReceived;
-/*0x2e68*/ int                                   LastLanguageSpoken;
-/*0x2e6c*/ int                                   CurPowerSourceDrain;
-/*0x2e70*/ EQList<AlchemyBonusSkillData*>        AlchemyBaseSkillBonusList;  // Actually a SoeUtil::List
-/*0x2e90*/ uint32_t                              MomentumBalance;
-/*0x2e94*/ uint32_t                              LoyaltyRewardBalance;
-/*0x2e98*/
+/*0x2ea0*/ uint32_t                              Flags[3];
+/*0x2eac*/ uint32_t                              TransfersReceived;
+/*0x2eb0*/ int                                   LastLanguageSpoken;
+/*0x2eb4*/ int                                   CurPowerSourceDrain;
+/*0x2eb8*/ EQList<AlchemyBonusSkillData*>        AlchemyBaseSkillBonusList;  // Actually a SoeUtil::List
+/*0x2ed8*/ uint32_t                              MomentumBalance;
+/*0x2edc*/ uint32_t                              LoyaltyRewardBalance;
+/*0x2ee0*/
 
 	// Verified
 	EQLIB_OBJECT void DestroyHeldItemOrMoney();
@@ -1696,7 +1698,7 @@ public:
 	int GetDeityBitmask() const { return 1 << (GetDeityReal() - 1); }
 };
 
-constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-11-19 (test) @ 0x14029C32B
+constexpr size_t PcClient_size = 0x3308; // @sizeof(PcClient) :: 2026-12-03 (live) @ 0x14029C18B
 
 class [[offsetcomments]] PcClient : public PcZoneClient
 {

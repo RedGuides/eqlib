@@ -264,7 +264,7 @@ namespace eqmain {
 // CXWnd
 //============================================================================
 
-constexpr size_t CXWnd_size = 0x280; // @sizeof(CXWnd, eqmain) :: 2026-11-19 (test) @ 0x1800D98FB
+constexpr size_t CXWnd_size = 0x260; // @sizeof(CXWnd, eqmain) :: 2026-12-03 (live) @ 0x1800D92AB
 constexpr size_t CXWnd_vftable_size = 0x2D0;
 
 class [[offsetcomments]] CXWnd
@@ -670,113 +670,112 @@ public:
 	};
 
 // @start: CXWnd Members
-/*0x030*/ int                TopOffset;
-/*0x034*/ uint8_t            BackgroundDrawType;
-/*0x038*/ CTextObjectInterface* pTipTextObject;
-/*0x040*/ bool               bHCenterTooltip;
-/*0x048*/ ControllerBase*    pController;
-/*0x050*/ uint32_t           TransitionStartTick;
-/*0x054*/ bool               bClickThrough;
-/*0x058*/ int                HScrollPos;
-/*0x05c*/ bool               Enabled;
-/*0x060*/ CXWnd*             FocusProxy;
-/*0x068*/ uint8_t            TargetAlpha;
-/*0x069*/ bool               bMaximizable;
-/*0x06a*/ bool               bClipToParent;
-/*0x06b*/ bool               bClickThroughMenuItemStatus;
-/*0x06c*/ uint32_t           LastTimeMouseOver;
-/*0x070*/ CXSize             MinClientSize;
-/*0x078*/ uint32_t           XMLIndex;
-/*0x07c*/ bool               Faded;
-/*0x080*/ CLayoutStrategy*   pLayoutStrategy;
-/*0x088*/ bool               bBottomAnchoredToTop;
-/*0x089*/ bool               bScreenClipRectChanged;
-/*0x090*/ int64_t            Data;
-/*0x098*/ bool               bCaptureTitle;
-/*0x099*/ bool               bEscapableLocked;
-/*0x0a0*/ CStaticTintedBlendAnimationTemplate* TitlePiece;
-/*0x0a8*/ uint8_t            FadeToAlpha;
-/*0x0ac*/ uint32_t           BGType;
-/*0x0b0*/ int                ZLayer;
-/*0x0b4*/ bool               bRightAnchoredToLeft;
-/*0x0b8*/ CXRect             OldLocation;
-/*0x0c8*/ bool               bClientRectChanged;
-/*0x0cc*/ CXRect             TransitionRect;
-/*0x0e0*/ CXStr              XMLToolTip;
-/*0x0e8*/ bool               bClientClipRectChanged;
-/*0x0e9*/ bool               Locked;
-/*0x0f0*/ CTextureAnimation* IconTextureAnim;
-/*0x0f8*/ uint32_t           BlinkFadeDuration;
-/*0x0fc*/ bool               bAction;
-/*0x100*/ int                DeleteCount;
-/*0x104*/ bool               bMarkedForDelete;
-/*0x108*/ CXRect             Location;
-/*0x118*/ int                LeftOffset;
-/*0x11c*/ COLORREF           CRNormal;
-/*0x120*/ uint32_t           TransitionDuration;
-/*0x124*/ bool               dShow;
-/*0x128*/ CXRect             IconRect;
-/*0x138*/ bool               bIsTransitioning;
-/*0x13c*/ CXRect             ClipRectClient;
-/*0x150*/ CStaticTintedBlendAnimationTemplate* TitlePiece2;
-/*0x158*/ bool               bFullyScreenClipped;
-/*0x15c*/ int                ParentAndContextMenuArrayIndex;
-/*0x160*/ uint8_t                              Unknown_0x160[0x8];
-/*0x168*/ CXWnd*             ParentWindow;
-/*0x170*/ bool               bEnableShowBorder;
-/*0x171*/ bool               Unlockable;
-/*0x174*/ uint32_t           WindowStyle;
-/*0x178*/ bool               Fades;
-/*0x17c*/ uint32_t           FadeDuration;
-/*0x180*/ bool               ValidCXWnd;
-/*0x188*/ CXWndDrawTemplate* DrawTemplate;
-/*0x190*/ int                Transition;
-/*0x194*/ CXSize             MaxClientSize;
-/*0x19c*/ uint8_t            FadeAlpha;
-/*0x1a0*/ int                BottomOffset;
-/*0x1a4*/ bool               bNeedsSaving;
-/*0x1a8*/ COLORREF           DisabledBackground;
-/*0x1ac*/ uint32_t           LastBlinkFadeRefreshTime;
-/*0x1b0*/ int                BlinkDuration;
-/*0x1b4*/ uint32_t           BlinkFadeFreq;
-/*0x1b8*/ CXStr              WindowText;
-/*0x1c0*/ int                BlinkState;
-/*0x1c4*/ int                VScrollPos;
-/*0x1c8*/ uint8_t            Alpha;
-/*0x1c9*/ uint8_t            StartAlpha;
-/*0x1ca*/ bool               bTiled;
-/*0x1cb*/ bool               MouseOver;
-/*0x1cc*/ bool               bIsParentOrContextMenuWindow;
-/*0x1d0*/ uint32_t           BlinkFadeStartTime;
-/*0x1d4*/ CXRect             ClientRect;
-/*0x1e4*/ bool               bKeepOnScreen;
-/*0x1e8*/ ArrayClass2<uint32_t> RuntimeTypes;
-/*0x208*/ bool               bLeftAnchoredToLeft;
-/*0x20c*/ COLORREF           BGColor;
-/*0x210*/ bool               bMaximized;
-/*0x211*/ bool               bTopAnchoredToTop;
-/*0x214*/ int                RightOffset;
-/*0x218*/ int                managerArrayIndex;
-/*0x21c*/ bool               bShowBorder;
-/*0x220*/ uint32_t           FadeDelay;
-/*0x224*/ CXRect             ClipRectScreen;
-/*0x234*/ uint8_t            bResizableMask;
-/*0x235*/ bool               bUseInLayoutVertical;
-/*0x236*/ bool               bClickThroughToBackground;
-/*0x237*/ bool               bEscapable;
-/*0x238*/ bool               bActive;
-/*0x240*/ CXStr              Tooltip;
-/*0x248*/ bool               Minimized;
-/*0x249*/ bool               bShowClickThroughMenuItem;
-/*0x24c*/ int                BlinkStartTimer;
-/*0x250*/ int                HScrollMax;
-/*0x254*/ bool               bUseInLayoutHorizontal;
-/*0x258*/ int                VScrollMax;
-/*0x260*/ CTextObjectInterface* pTextObject;
-/*0x268*/ CXStr              DataStr;
-/*0x270*/ bool               bBringToTopWhenClicked;
-/*0x278*/ CTextureFont*      pFont;
-/*0x280*/
+/*0x030*/ ArrayClass2<uint32_t> RuntimeTypes;
+/*0x050*/ bool               bRightAnchoredToLeft;
+/*0x051*/ bool               bScreenClipRectChanged;
+/*0x054*/ uint32_t           WindowStyle;
+/*0x058*/ bool               bKeepOnScreen;
+/*0x059*/ uint8_t            FadeAlpha;
+/*0x060*/ CStaticTintedBlendAnimationTemplate* TitlePiece;
+/*0x068*/ uint32_t           XMLIndex;
+/*0x06c*/ CXSize             MaxClientSize;
+/*0x074*/ bool               MouseOver;
+/*0x078*/ uint32_t           TransitionStartTick;
+/*0x07c*/ uint32_t           BGType;
+/*0x080*/ CXStr              XMLToolTip;
+/*0x088*/ bool               ValidCXWnd;
+/*0x089*/ bool               bEscapableLocked;
+/*0x08a*/ bool               bEscapable;
+/*0x090*/ CStaticTintedBlendAnimationTemplate* TitlePiece2;
+/*0x098*/ CXStr              WindowText;
+/*0x0a0*/ COLORREF           BGColor;
+/*0x0a4*/ CXRect             ClientRect;
+/*0x0b8*/ ControllerBase*    pController;
+/*0x0c0*/ int                DeleteCount;
+/*0x0c4*/ uint32_t           BlinkFadeStartTime;
+/*0x0c8*/ CXStr              DataStr;
+/*0x0d0*/ int                LeftOffset;
+/*0x0d4*/ uint32_t           FadeDelay;
+/*0x0d8*/ int                TopOffset;
+/*0x0dc*/ bool               bActive;
+/*0x0dd*/ bool               bTiled;
+/*0x0e0*/ int                HScrollPos;
+/*0x0e4*/ bool               Locked;
+/*0x0e8*/ int                BlinkDuration;
+/*0x0ec*/ CXRect             ClipRectScreen;
+/*0x0fc*/ bool               bFullyScreenClipped;
+/*0x0fd*/ bool               bEnableShowBorder;
+/*0x0fe*/ bool               bTopAnchoredToTop;
+/*0x0ff*/ bool               bShowClickThroughMenuItem;
+/*0x100*/ bool               bMaximized;
+/*0x108*/ CTextObjectInterface* pTipTextObject;
+/*0x110*/ uint32_t           BlinkFadeDuration;
+/*0x118*/ CXWnd*             FocusProxy;
+/*0x120*/ bool               Unlockable;
+/*0x124*/ int                HScrollMax;
+/*0x128*/ CTextObjectInterface* pTextObject;
+/*0x130*/ int                ParentAndContextMenuArrayIndex;
+/*0x134*/ bool               bCaptureTitle;
+/*0x138*/ uint32_t           TransitionDuration;
+/*0x140*/ CXWnd*             ParentWindow;
+/*0x148*/ uint32_t           BackgroundDrawType;
+/*0x14c*/ bool               bClickThroughMenuItemStatus;
+/*0x150*/ CXRect             OldLocation;
+/*0x160*/ int                managerArrayIndex;
+/*0x168*/ CXStr              Tooltip;
+/*0x170*/ bool               bUseInLayoutHorizontal;
+/*0x178*/ CTextureFont*      pFont;
+/*0x180*/ CXRect             ClipRectClient;
+/*0x190*/ uint8_t            FadeToAlpha;
+/*0x191*/ bool               bHCenterTooltip;
+/*0x194*/ CXRect             IconRect;
+/*0x1a4*/ bool               Faded;
+/*0x1a5*/ bool               bClientRectChanged;
+/*0x1a8*/ COLORREF           CRNormal;
+/*0x1b0*/ CLayoutStrategy*   pLayoutStrategy;
+/*0x1b8*/ int                ZLayer;
+/*0x1bc*/ int                VScrollMax;
+/*0x1c0*/ int                Transition;
+/*0x1c4*/ uint8_t            Alpha;
+/*0x1c5*/ bool               bIsTransitioning;
+/*0x1c6*/ bool               bClientClipRectChanged;
+/*0x1c7*/ bool               bBringToTopWhenClicked;
+/*0x1c8*/ CXRect             Location;
+/*0x1d8*/ bool               bShowBorder;
+/*0x1d9*/ bool               bLeftAnchoredToLeft;
+/*0x1e0*/ int64_t            Data;
+/*0x1e8*/ uint32_t           LastTimeMouseOver;
+/*0x1ec*/ uint8_t            bResizableMask;
+/*0x1ed*/ bool               bClickThroughToBackground;
+/*0x1f0*/ int                BlinkStartTimer;
+/*0x1f4*/ COLORREF           DisabledBackground;
+/*0x1f8*/ bool               Enabled;
+/*0x1f9*/ uint8_t            StartAlpha;
+/*0x1fa*/ bool               bAction;
+/*0x1fc*/ int                VScrollPos;
+/*0x200*/ bool               bIsParentOrContextMenuWindow;
+/*0x201*/ bool               bUseInLayoutVertical;
+/*0x204*/ int                BlinkState;
+/*0x208*/ bool               bNeedsSaving;
+/*0x20c*/ uint32_t           LastBlinkFadeRefreshTime;
+/*0x210*/ bool               Fades;
+/*0x211*/ bool               bMaximizable;
+/*0x214*/ int                BottomOffset;
+/*0x218*/ bool               bMarkedForDelete;
+/*0x219*/ bool               Minimized;
+/*0x21a*/ bool               bClipToParent;
+/*0x21b*/ bool               bBottomAnchoredToTop;
+/*0x21c*/ CXRect             TransitionRect;
+/*0x230*/ CTextureAnimation* IconTextureAnim;
+/*0x238*/ uint8_t            TargetAlpha;
+/*0x240*/ CXWndDrawTemplate* DrawTemplate;
+/*0x248*/ uint32_t           BlinkFadeFreq;
+/*0x24c*/ bool               dShow;
+/*0x24d*/ bool               bClickThrough;
+/*0x250*/ CXSize             MinClientSize;
+/*0x258*/ uint32_t           FadeDuration;
+/*0x25c*/ int                RightOffset;
+/*0x260*/
 
 // @end: CXWnd Members
 };
@@ -793,33 +792,33 @@ public:
 class [[offsetcomments]] CEditBaseWnd : public CXWnd
 {
 public:
-/*0x288*/ eTextAlign   eAlign = eta_Left;
-/*0x28c*/ int          StartPos = 0;
-/*0x290*/ int          EndPos = 0;
-/*0x294*/ int          MaxChars = -1;
-/*0x298*/ int          MaxBytesUTF8 = -1;
-/*0x298*/ CXStr        InputText;
-/*0x2a0*/ int          TagPrintableStarts[EDITWND_MAX_TAGS];
-/*0x2c8*/ int          TagPrintableEnds[EDITWND_MAX_TAGS];
-/*0x2f0*/ int          TagOriginalStarts[EDITWND_MAX_TAGS];
-/*0x318*/ int          TagOriginalEnds[EDITWND_MAX_TAGS];
-/*0x340*/ int          TagDynamicSize[EDITWND_MAX_TAGS];
-/*0x368*/ int          TagCodes[EDITWND_MAX_TAGS];
-/*0x390*/ CXStr        TagStrings[EDITWND_MAX_TAGS];
-/*0x3e0*/ int          TagCount;
-/*0x3e4*/ uint32_t     EditStyle;
-/*0x3e8*/
+/*0x260*/ eTextAlign   eAlign = eta_Left;
+/*0x264*/ int          StartPos = 0;
+/*0x268*/ int          EndPos = 0;
+/*0x26c*/ int          MaxChars = -1;
+/*0x270*/ int          MaxBytesUTF8 = -1;
+/*0x278*/ CXStr        InputText;
+/*0x280*/ int          TagPrintableStarts[EDITWND_MAX_TAGS];
+/*0x2a8*/ int          TagPrintableEnds[EDITWND_MAX_TAGS];
+/*0x2d0*/ int          TagOriginalStarts[EDITWND_MAX_TAGS];
+/*0x2f8*/ int          TagOriginalEnds[EDITWND_MAX_TAGS];
+/*0x320*/ int          TagDynamicSize[EDITWND_MAX_TAGS];
+/*0x348*/ int          TagCodes[EDITWND_MAX_TAGS];
+/*0x370*/ CXStr        TagStrings[EDITWND_MAX_TAGS];
+/*0x3c0*/ int          TagCount;
+/*0x3c4*/ uint32_t     EditStyle;
+/*0x3c8*/
 };
 
 class [[offsetcomments]] CListWnd : public CXWnd
 {
 public:
-/*0x280*/ int                 Unknown0x1f0;
-/*0x288*/ ArrayClass<SListWndLine> ItemsArray;
-/*0x2a0*/ ArrayClass<SListWndColumn> Columns;
-/*0x2b8*/ int                 CurSel;
-/*0x2bc*/ int                 CurCol;
-/*0x2c0*/
+/*0x260*/ int                 Unknown0x1f0;
+/*0x268*/ ArrayClass<SListWndLine> ItemsArray;
+/*0x280*/ ArrayClass<SListWndColumn> Columns;
+/*0x298*/ int                 CurSel;
+/*0x29c*/ int                 CurCol;
+/*0x2a0*/
 	CXStr GetItemText(int row, int col)
 	{
 		if (row < 0 || row >= ItemsArray.Count)

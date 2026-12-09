@@ -725,7 +725,7 @@ public:
 /*0x1d8*/
 };
 
-constexpr size_t EQWorldData_size = 0x1F88; // @sizeof(EQWorldData) :: 2026-11-19 (test) @ 0x14027B641
+constexpr size_t EQWorldData_size = 0x1F88; // @sizeof(EQWorldData) :: 2026-12-03 (live) @ 0x14027B4D1
 
 class [[offsetcomments]] EQWorldData
 {
@@ -1229,7 +1229,7 @@ using SKILL = EQ_Skill;
 using PSKILL = EQ_Skill*;
 
 
-constexpr size_t SkillManager_size = 0x399C80; // @sizeof(SkillManager) :: 2026-11-19 (test) @ 0x14027B781
+constexpr size_t SkillManager_size = 0x399C80; // @sizeof(SkillManager) :: 2026-12-03 (live) @ 0x14027B611
 
 class [[offsetcomments]] SkillManager
 {

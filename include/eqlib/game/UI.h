@@ -288,18 +288,17 @@ public:
 // CRadioGroup
 //============================================================================
 
-class [[offsetcomments]] CRadioGroup
+class [[offsetcomments]] CRadioGroup : public eqstd::enable_shared_from_this<CRadioGroup>
 {
 public:
 	EQLIB_OBJECT CRadioGroup(CXStr name = {});
-	EQLIB_OBJECT virtual ~CRadioGroup();
+	EQLIB_OBJECT ~CRadioGroup();
 
 	CButtonWnd* GetButton(int index) const
 	{
 		return index >= 0 && index < Buttons.GetLength() ? Buttons[index] : nullptr;
 	}
 
-/*0x08*/ uint64_t                 Unknown;
 /*0x10*/ CXStr                    Name;
 /*0x18*/ ArrayClass<CButtonWnd*>  Buttons;
 /*0x30*/ int                      CurSel = -1;
@@ -320,7 +319,7 @@ enum EButtonStyle : uint32_t
 	ButtonStyle_NoBorder = 0x40000,
 };
 
-constexpr size_t CButtonWnd_size = 0x370; // @sizeof(CButtonWnd) :: 2026-11-19 (test) @ 0x14060EFD0
+constexpr size_t CButtonWnd_size = 0x350; // @sizeof(CButtonWnd) :: 2026-12-03 (live) @ 0x14060EAA0
 
 class [[offsetcomments]] CButtonWnd : public CXWnd
 {
@@ -379,34 +378,37 @@ public:
 	void SetDecalTint(COLORREF cr) { DecalTint = cr; }
 	void SetDecalTint(mq::MQColor color) { DecalTint = color.ToARGB(); }
 
+	eqstd::shared_ptr<CRadioGroup> GetRadioGroup() const { return pRadioGroup.lock(); }
+	__declspec(property(get = GetRadioGroup)) eqstd::shared_ptr<CRadioGroup> pGroup;
+
 	//----------------------------------------------------------------------------
 	// data members
-/*0x288*/ int                   MouseButtonState;
-/*0x28c*/ bool                  bPicture;
-/*0x290*/ eqstd::shared_ptr<CRadioGroup> pGroup;
-/*0x2a0*/ bool                  Checked;
-/*0x2a1*/ bool                  bMouseOverLastFrame;
-/*0x2a4*/ CXPoint               DecalOffset;
-/*0x2ac*/ CXSize                DecalSize;
-/*0x2b4*/ COLORREF              DecalTint;                // Color
-/*0x2b8*/ CXRect                TextOffsets;
-/*0x2c8*/ int                   TextModeBits;
-/*0x2cc*/ COLORREF              Mouseover;
-/*0x2d0*/ COLORREF              Pressed;
-/*0x2d4*/ COLORREF              Disabled;
-/*0x2d8*/ unsigned int          CoolDownBeginTime;
-/*0x2dc*/ unsigned int          CoolDownDuration;
-/*0x2e0*/ CXStr                 Indicator;
-/*0x2e8*/ unsigned int          IndicatorVal;
-/*0x2f0*/ CTextObjectInterface* pIndicatorTextObject;
-/*0x2f8*/ unsigned int          Unknown0x248;
-/*0x300*/ CButtonDrawTemplate   DrawTemplate;
-/*0x368*/ bool                  bAllowButtonClickThrough;
-/*0x369*/ bool                  bCoolDownDoDelayedStart;
-/*0x36a*/ bool                  bIsCheckbox;
-/*0x36b*/ bool                  bIsDrawLasso;
-/*0x36c*/ EButtonStyle          ButtonStyle;
-/*0x370*/
+/*0x268*/ int                   MouseButtonState;
+/*0x26c*/ bool                  bPicture;
+/*0x270*/ eqstd::weak_ptr<CRadioGroup> pRadioGroup;
+/*0x280*/ bool                  Checked;
+/*0x281*/ bool                  bMouseOverLastFrame;
+/*0x284*/ CXPoint               DecalOffset;
+/*0x28c*/ CXSize                DecalSize;
+/*0x294*/ COLORREF              DecalTint;                // Color
+/*0x298*/ CXRect                TextOffsets;
+/*0x2a8*/ int                   TextModeBits;
+/*0x2ac*/ COLORREF              Mouseover;
+/*0x2b0*/ COLORREF              Pressed;
+/*0x2b4*/ COLORREF              Disabled;
+/*0x2b8*/ unsigned int          CoolDownBeginTime;
+/*0x2bc*/ unsigned int          CoolDownDuration;
+/*0x2c0*/ CXStr                 Indicator;
+/*0x2c8*/ unsigned int          IndicatorVal;
+/*0x2d0*/ CTextObjectInterface* pIndicatorTextObject;
+/*0x2d8*/ unsigned int          Unknown0x248;
+/*0x2e0*/ CButtonDrawTemplate   DrawTemplate;
+/*0x348*/ bool                  bAllowButtonClickThrough;
+/*0x349*/ bool                  bCoolDownDoDelayedStart;
+/*0x34a*/ bool                  bIsCheckbox;
+/*0x34b*/ bool                  bIsDrawLasso;
+/*0x34c*/ EButtonStyle          ButtonStyle;
+/*0x350*/
 
 	ALT_MEMBER_ALIAS(bool, Checked, bChecked);
 
@@ -1362,6 +1364,14 @@ enum ESTMLParseState
 	STML_PARSE_STATE_HEAD,
 };
 
+struct [[offsetcomments]] SPlayerLinkNotification
+{
+/*0x00*/ const char*        PlayerName;
+/*0x08*/ CXPoint            Point;
+/*0x10*/
+};
+
+constexpr size_t CStmlWnd_size = 0x360; // @sizeof(CStmlWnd) :: 2026-12-03 (live) @ 0x1406106B5
 
 class [[offsetcomments]] CStmlWnd : public CXWnd
 {
@@ -1440,37 +1450,35 @@ public:
 	//----------------------------------------------------------------------------
 	// data members
 
-	// todo: verify
-/*0x288*/ CXStr                        STMLText;
-/*0x290*/ CircularArrayClass2<STextLine> TextLines;
-/*0x2c0*/ int32_t                      TextTotalHeight;
-/*0x2c4*/ int32_t                      TextTotalWidth;
-/*0x2c8*/ int32_t                      Unknown0x224;
-/*0x2d0*/ ArrayClass2<SLinkInfo>       Links;
-/*0x2f0*/ ArrayClass<STable>           Tables;
-/*0x308*/ bool                         bReparseNow;
-/*0x309*/ bool                         bResized;
-/*0x30a*/ bool                         bAlignCenter;
-/*0x30c*/ int                          LineSpacingAdjust;
-/*0x310*/ int32_t                      CapturedLinkID;
-/*0x314*/ int32_t                      MousedOverLinkID;
-/*0x318*/ COLORREF                     BackGroundColor;
-/*0x31c*/ COLORREF                     TextColor;
-/*0x320*/ COLORREF                     LinkColor;
-/*0x324*/ COLORREF                     VLinkColor;
-/*0x328*/ COLORREF                     ALinkColor;
-/*0x32c*/ COLORREF                     MLinkColor;
-/*0x330*/ ESTMLParseState              CurrentParseState;
-/*0x338*/ ArrayClass2<SHistoryElement> HistoryArray;
-/*0x358*/ int32_t                      HistoryIndex;
-/*0x360*/ CStmlReport*                 pStmlReport;
-/*0x368*/ int                          MaxLines;
-/*0x36c*/ int                          PlayerContextMenuIndex;
-/*0x370*/ int                          Unknown0x2ac;
-/*0x374*/ int                          Unknown0x2b0;
-/*0x378*/ int                          Unknown0x2b4;
-/*0x37c*/
+/*0x268*/ CXStr                        STMLText;
+/*0x270*/ CircularArrayClass2<STextLine> TextLines;
+/*0x2a0*/ int32_t                      TextTotalHeight;
+/*0x2a4*/ int32_t                      TextTotalWidth;
+/*0x2a8*/ int32_t                      TextContentHeight;
+/*0x2b0*/ ArrayClass2<SLinkInfo>       Links;
+/*0x2d0*/ ArrayClass<STable>           Tables;
+/*0x2e8*/ bool                         bReparseNow;
+/*0x2e9*/ bool                         bResized;
+/*0x2ea*/ bool                         bAlignCenter;
+/*0x2ec*/ int                          LineSpacingAdjust;
+/*0x2f0*/ int32_t                      CapturedLinkID;
+/*0x2f4*/ int32_t                      MousedOverLinkID;
+/*0x2f8*/ COLORREF                     BackGroundColor;
+/*0x2fc*/ COLORREF                     TextColor;
+/*0x300*/ COLORREF                     LinkColor;
+/*0x304*/ COLORREF                     VLinkColor;
+/*0x308*/ COLORREF                     ALinkColor;
+/*0x30c*/ COLORREF                     MLinkColor;
+/*0x310*/ ESTMLParseState              CurrentParseState;
+/*0x318*/ ArrayClass2<SHistoryElement> HistoryArray;
+/*0x338*/ int32_t                      HistoryIndex;
+/*0x340*/ CStmlReport*                 pStmlReport;
+/*0x348*/ int                          MaxLines;
+/*0x350*/ SPlayerLinkNotification      PlayerLinkNotification; // payload for XWM_RAIDINVITE_LINK
+/*0x360*/
 };
+
+SIZE_CHECK(CStmlWnd, CStmlWnd_size);
 
 //============================================================================
 // CTabWnd
@@ -1763,7 +1771,7 @@ enum eAdvLootStatus
 	eAdvLootStatusFreeGrab,
 };
 
-constexpr size_t AdvancedLootItem_size = 0xB0; // @sizeof(AdvancedLootItem) :: 2026-11-19 (test) @ 0x1400A942D
+constexpr size_t AdvancedLootItem_size = 0xB0; // @sizeof(AdvancedLootItem) :: 2026-12-03 (live) @ 0x1400A941D
 
 struct [[offsetcomments]] AdvancedLootItem
 {
@@ -1967,7 +1975,7 @@ public:
 // CBankWnd
 //============================================================================
 
-constexpr size_t CBankWnd_size = 0x2430; // @sizeof(CBankWnd) :: 2026-11-19 (test) @ 0x1401A7A18
+constexpr size_t CBankWnd_size = 0x2410; // @sizeof(CBankWnd) :: 2026-12-03 (live) @ 0x1401A7858
 
 class [[offsetcomments]] CBankWnd : public CGFScreenWnd, public WndEventHandler
 {
@@ -1980,19 +1988,19 @@ public:
 private:
 	// If New UI is enabled, these members will not be initialized, and the components will be used instead.
 	// Use the accessors below instead of directly accessing the member variables.
-/*0x03e8*/ CButtonWnd*            m_moneyButtons[5];                           // including shared plat
-/*0x0410*/ CLabel*                m_bankerNameLabel;
-/*0x0418*/ CInvSlotWnd*           m_invSlotWindows[NUM_BANK_SLOTS];
-/*0x04d8*/ CLabel*                m_sharedBankLabel;
-/*0x04e0*/ CInvSlotWnd*           m_sharedSlotWindows[NUM_SHAREDBANK_SLOTS];
-/*0x0520*/ CButtonWnd*            m_doneButton;                                // DoneButton
-/*0x0528*/ CButtonWnd*            m_changeButton;                              // ChangeButton
-/*0x0530*/ CButtonWnd*            m_autoButton;                                // AutoButton
-/*0x0538*/ CButtonWnd*            m_altStorageButton;                          // AltStorageButton
-/*0x0540*/ CButtonWnd*            m_findItemButton;                            // FindItemButton
-/*0x0548*/ CButtonWnd*            m_dragonHoardButton;                         // DragonHoard
-/*0x0550*/ CButtonWnd*            m_tradeskillDepotButton;                     // TradeskillDepot
-/*0x0558*/ CButtonWnd*            m_collectionDepotButton;                     // CollectionDepot
+/*0x03c8*/ CButtonWnd*            m_moneyButtons[5];                           // including shared plat
+/*0x03f0*/ CLabel*                m_bankerNameLabel;
+/*0x03f8*/ CInvSlotWnd*           m_invSlotWindows[NUM_BANK_SLOTS];
+/*0x04b8*/ CLabel*                m_sharedBankLabel;
+/*0x04c0*/ CInvSlotWnd*           m_sharedSlotWindows[NUM_SHAREDBANK_SLOTS];
+/*0x0500*/ CButtonWnd*            m_doneButton;                                // DoneButton
+/*0x0508*/ CButtonWnd*            m_changeButton;                              // ChangeButton
+/*0x0510*/ CButtonWnd*            m_autoButton;                                // AutoButton
+/*0x0518*/ CButtonWnd*            m_altStorageButton;                          // AltStorageButton
+/*0x0520*/ CButtonWnd*            m_findItemButton;                            // FindItemButton
+/*0x0528*/ CButtonWnd*            m_dragonHoardButton;                         // DragonHoard
+/*0x0530*/ CButtonWnd*            m_tradeskillDepotButton;                     // TradeskillDepot
+/*0x0538*/ CButtonWnd*            m_collectionDepotButton;                     // CollectionDepot
 
 public:
 	// CButtonWnd* MoneyButtons[5];
@@ -2062,22 +2070,21 @@ public:
 	CButtonWnd* _get_collectionDepotButton() { return GetNewUIEngineWindow(m_collectionDepotButton, collectionDepotButtonComponent); }
 	__declspec(property(get = _get_collectionDepotButton)) CButtonWnd* CollectionDepotButton;
 
-/*0x0560*/ UIButtonComponent      doneButtonComponent;                         // BNK_DoneButton
-/*0x0608*/ UIButtonComponent      changeButtonComponent;                       // BNK_ChangeButton
-/*0x06b0*/ UIButtonComponent      autoButtonComponent;                         // BNK_AutoButton
-/*0x0758*/ UIButtonComponent      altStorageButtonComponent;                   // BNK_AltStorageButton
-/*0x0800*/ UIButtonComponent      findItemButtonComponent;                     // BNK_FindItemButton
-/*0x08a8*/ UIButtonComponent      dragonHoardButtonComponent;                  // BNK_DragonHoard
-/*0x0950*/ UIButtonComponent      tradeskillDepotButtonComponent;              // BNK_TradeskillDepot
-/*0x09f8*/ UIButtonComponent      collectionDepotButtonComponent;              // BNK_CollectionDepot
-/*0x0aa0*/ UIButtonComponent      moneyButtonComponents[5];                    // BNK_Money%d / BNK_SharedMoney%d
-/*0x0de8*/ UIInvSlotComponent     invSlotComponents[NUM_BANK_SLOTS];           // BNK_BankSlot%d
-/*0x1da8*/ UIInvSlotComponent     sharedSlotComponents[NUM_SHAREDBANK_SLOTS];  // BNK_SharedBankSlot%d
-/*0x22e8*/ UILabelComponent       sharedBankLabelComponent;                    // BNK_SharedBankLabel
-/*0x2388*/ UILabelComponent       bankerNameComponent;                         // BNK_BankerName
-/*0x2428*/ int                    BankSize;
-/*0x242c*/ int                    SharedBankSize;
-/*0x2430*/
+/*0x0540*/ UIButtonComponent      doneButtonComponent;                         // BNK_DoneButton
+/*0x05e8*/ UIButtonComponent      changeButtonComponent;                       // BNK_ChangeButton
+/*0x0690*/ UIButtonComponent      autoButtonComponent;                         // BNK_AutoButton
+/*0x0738*/ UIButtonComponent      altStorageButtonComponent;                   // BNK_AltStorageButton
+/*0x07e0*/ UIButtonComponent      findItemButtonComponent;                     // BNK_FindItemButton
+/*0x0888*/ UIButtonComponent      dragonHoardButtonComponent;                  // BNK_DragonHoard
+/*0x0930*/ UIButtonComponent      tradeskillDepotButtonComponent;              // BNK_TradeskillDepot
+/*0x09d8*/ UIButtonComponent      collectionDepotButtonComponent;              // BNK_CollectionDepot
+/*0x0a80*/ UIButtonComponent      moneyButtonComponents[5];                    // BNK_Money%d / BNK_SharedMoney%d
+/*0x0dc8*/ UIInvSlotComponent     invSlotComponents[NUM_BANK_SLOTS];           // BNK_BankSlot%d
+/*0x1d88*/ UIInvSlotComponent     sharedSlotComponents[NUM_SHAREDBANK_SLOTS];  // BNK_SharedBankSlot%d
+/*0x22c8*/ UILabelComponent       sharedBankLabelComponent;                    // BNK_SharedBankLabel
+/*0x2368*/ UILabelComponent       bankerNameComponent;                         // BNK_BankerName
+/*0x2408*/ int                    BankSize;
+/*0x240c*/
 
 	CBankWnd(CXWnd*, CXStr);
 	virtual ~CBankWnd();
@@ -2462,7 +2469,7 @@ enum BuffWindowType
 	BuffWindowShortDuration,
 };
 
-constexpr size_t CBuffWindow_size = 0x370; // @sizeof(CBuffWindow) :: 2026-11-19 (test) @ 0x1401A74B3
+constexpr size_t CBuffWindow_size = 0x350; // @sizeof(CBuffWindow) :: 2026-12-03 (live) @ 0x1401A72F3
 
 class [[offsetcomments]] CBuffWindow : public CSidlScreenWnd, public WndEventHandler
 {
@@ -2965,6 +2972,38 @@ public:
 };
 
 //============================================================================
+// CCollectionDepotWnd
+//============================================================================
+
+constexpr size_t CCollectionDepotWnd_size = 0x3A0; // @sizeof(CCollectionDepotWnd) :: 2026-12-03 (live) @ 0x1401A9726
+
+class [[offsetcomments]] CCollectionDepotWnd : public CSidlScreenWnd, public WndEventHandler
+{
+public:
+/*0x2d8*/ CListWnd*                      pItemList;                  // CD_Item_List
+/*0x2e0*/ CButtonWnd*                    pInspectButton;             // CD_Inspect_Button
+/*0x2e8*/ CLabel*                        pSelectedItemLabel;         // CD_Selected_Item_Label
+/*0x2f0*/ CLabel*                        pNoDataLabel;               // CD_NoDataLabel
+/*0x2f8*/ CXWnd*                         pScreenHideList;            // CD_ScreenHideList
+/*0x300*/ CButtonWnd*                    pSelectedItemSlot;          // CD_Selected_Item_Slot
+/*0x308*/ CButtonWnd*                    pWithdrawButton;            // CD_Withdraw_Button
+/*0x310*/ CButtonWnd*                    pExitButton;                // CD_Exit_Button
+/*0x318*/ CLabel*                        pItemCountNumber;           // CD_Item_Count_Number
+/*0x320*/ CEditWnd*                      pSearchItemInput;           // CD_SearchItem_Input
+/*0x328*/ CButtonWnd*                    pSearchItemButton;          // CD_SearchItem_Button
+/*0x330*/ CButtonWnd*                    pWithdrawUncollectedButton; // CD_Withdraw_Uncollected_Button
+/*0x338*/ SoeUtil::HashMap<int, ItemPtr> Items;
+/*0x370*/ bool                           bNeedsUpdate;
+/*0x378*/ ItemPtr                        pSelectedItem;
+/*0x388*/ uint32_t                       SelectedItemID;
+/*0x390*/ uint64_t                       lastUpdateTime;
+/*0x398*/ bool                           bUnknown5;
+/*0x39c*/
+};
+
+SIZE_CHECK(CCollectionDepotWnd, CCollectionDepotWnd_size);
+
+//============================================================================
 // CColorPickerWnd
 //============================================================================
 
@@ -3195,7 +3234,7 @@ inline namespace deprecated {
 
 constexpr int MAX_CONTAINERS = 45;
 
-constexpr size_t CContainerMgr_size = 0x1B0; // @sizeof(CContainerMgr) :: 2026-11-19 (test) @ 0x1401A64AE
+constexpr size_t CContainerMgr_size = 0x1B0; // @sizeof(CContainerMgr) :: 2026-12-03 (live) @ 0x1401A62EE
 
 class [[offsetcomments]] CContainerMgr
 {
@@ -3373,7 +3412,7 @@ enum ECursorAttachmentType
 	eCursorAttachment_EquipmentKeyRingLink,
 };
 
-constexpr size_t CCursorAttachment_size = 0x668; // @sizeof(CCursorAttachment) :: 2026-11-19 (test) @ 0x1401A684C
+constexpr size_t CCursorAttachment_size = 0x648; // @sizeof(CCursorAttachment) :: 2026-12-03 (live) @ 0x1401A668C
 
 class [[offsetcomments]] CCursorAttachment : public CGFScreenWnd, public WndEventHandler
 {
@@ -3573,7 +3612,7 @@ SIZE_CHECK(CCollectionDepotWnd, CCollectionDepotWnd_size);
 // CFindItemWnd
 //============================================================================
 
-constexpr size_t CFindItemWnd_size = 0x430; // @sizeof(CFindItemWnd) :: 2026-11-19 (test) @ 0x1401A7E3C
+constexpr size_t CFindItemWnd_size = 0x410; // @sizeof(CFindItemWnd) :: 2026-12-03 (live) @ 0x1401A7C7C
 
 class [[offsetcomments]] CFindItemWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -3606,41 +3645,41 @@ public:
 		return ItemGlobalIndex();
 	}
 
-/*0x2f4*/ bool                Unknown0;
-/*0x2f5*/ bool                Unknown1;
-/*0x2f8*/ uint32_t            Unknown2;
-/*0x2fc*/ uint32_t            Timestamp;
-/*0x300*/ uint32_t            Counter;
-/*0x308*/ ItemContainer       Container;
-/*0x330*/ HashTable<ItemRecord, int> Items;
-/*0x348*/ HashTable<SoeUtil::String, int> ItemNames;     // just a guess, likely inaccurate.
-/*0x360*/ CStaticAnimationTemplate* FIW_ClassAnim;
-/*0x368*/ CSidlScreenWnd*     FIW_CharacterView;
-/*0x370*/ CListWnd*           FIW_ItemList;
-/*0x378*/ CButtonWnd*         FIW_QueryButton;
-/*0x380*/ CButtonWnd*         FIW_RequestItemButton;
-/*0x388*/ CButtonWnd*         FIW_RequestPreviewButton;
-/*0x390*/ CButtonWnd*         FIW_Default;
-/*0x398*/ CButtonWnd*         FIW_GrabButton;
-/*0x3a0*/ CButtonWnd*         FIW_HighlightButton;
-/*0x3a8*/ CButtonWnd*         FIW_DestroyItem;
-/*0x3b0*/ CButtonWnd*         FIW_SearchDepotButton;
-/*0x3b8*/ CButtonWnd*         FIW_SearchCollectionDepotButton;
-/*0x3c0*/ CButtonWnd*         FIW_AutoUnlock;
-/*0x3c8*/ CComboWnd*          FIW_ItemLocationCombobox;
-/*0x3d0*/ CComboWnd*          FIW_ItemSlotCombobox;
-/*0x3d8*/ CComboWnd*          FIW_StatSlotCombobox;
-/*0x3e0*/ CComboWnd*          FIW_RaceSlotCombobox;
-/*0x3e8*/ CComboWnd*          FIW_ClassSlotCombobox;
-/*0x3f0*/ CComboWnd*          FIW_ItemTypeCombobox;
-/*0x3f8*/ CComboWnd*          FIW_ItemPrestigeCombobox;
-/*0x400*/ CComboWnd*          FIW_ItemAugmentCombobox;
-/*0x408*/ CComboWnd*          FIW_ItemExpansionCombobox;
-/*0x410*/ CEditWnd*           FIW_ItemNameInput;
-/*0x418*/ CEditWnd*           FIW_MaxLevelInput;
-/*0x420*/ CEditWnd*           FIW_MinLevelInput;
-/*0x428*/ CLabelWnd*          FIW_DragonHoardLabel;
-/*0x430*/
+/*0x2d4*/ bool                Unknown0;
+/*0x2d5*/ bool                Unknown1;
+/*0x2d8*/ uint32_t            Unknown2;
+/*0x2dc*/ uint32_t            Timestamp;
+/*0x2e0*/ uint32_t            Counter;
+/*0x2e8*/ ItemContainer       Container;
+/*0x310*/ HashTable<ItemRecord, int> Items;
+/*0x328*/ HashTable<SoeUtil::String, int> ItemNames;     // just a guess, likely inaccurate.
+/*0x340*/ CStaticAnimationTemplate* FIW_ClassAnim;
+/*0x348*/ CSidlScreenWnd*     FIW_CharacterView;
+/*0x350*/ CListWnd*           FIW_ItemList;
+/*0x358*/ CButtonWnd*         FIW_QueryButton;
+/*0x360*/ CButtonWnd*         FIW_RequestItemButton;
+/*0x368*/ CButtonWnd*         FIW_RequestPreviewButton;
+/*0x370*/ CButtonWnd*         FIW_Default;
+/*0x378*/ CButtonWnd*         FIW_GrabButton;
+/*0x380*/ CButtonWnd*         FIW_HighlightButton;
+/*0x388*/ CButtonWnd*         FIW_DestroyItem;
+/*0x390*/ CButtonWnd*         FIW_SearchDepotButton;
+/*0x398*/ CButtonWnd*         FIW_SearchCollectionDepotButton;
+/*0x3a0*/ CButtonWnd*         FIW_AutoUnlock;
+/*0x3a8*/ CComboWnd*          FIW_ItemLocationCombobox;
+/*0x3b0*/ CComboWnd*          FIW_ItemSlotCombobox;
+/*0x3b8*/ CComboWnd*          FIW_StatSlotCombobox;
+/*0x3c0*/ CComboWnd*          FIW_RaceSlotCombobox;
+/*0x3c8*/ CComboWnd*          FIW_ClassSlotCombobox;
+/*0x3d0*/ CComboWnd*          FIW_ItemTypeCombobox;
+/*0x3d8*/ CComboWnd*          FIW_ItemPrestigeCombobox;
+/*0x3e0*/ CComboWnd*          FIW_ItemAugmentCombobox;
+/*0x3e8*/ CComboWnd*          FIW_ItemExpansionCombobox;
+/*0x3f0*/ CEditWnd*           FIW_ItemNameInput;
+/*0x3f8*/ CEditWnd*           FIW_MaxLevelInput;
+/*0x400*/ CEditWnd*           FIW_MinLevelInput;
+/*0x408*/ CLabelWnd*          FIW_DragonHoardLabel;
+/*0x410*/
 };
 
 SIZE_CHECK(CFindItemWnd, CFindItemWnd_size);
@@ -3661,7 +3700,7 @@ enum FindLocationType {
 };
 EQLIB_API const char* FindLocationTypeToString(FindLocationType type);
 
-constexpr size_t CFindLocationWnd_size = 0x7E0; // @sizeof(CFindLocationWnd) :: 2026-11-19 (test) @ 0x1401A85F3
+constexpr size_t CFindLocationWnd_size = 0x7C0; // @sizeof(CFindLocationWnd) :: 2026-12-03 (live) @ 0x1401A8433
 
 class [[offsetcomments]] CFindLocationWnd : public CGFScreenWnd
 {
@@ -3875,7 +3914,7 @@ public:
 // CGiveWnd
 //============================================================================
 
-constexpr size_t CGiveWnd_size = 0xB70; // @sizeof(CGiveWnd) :: 2026-11-19 (test) @ 0x1401A80AC
+constexpr size_t CGiveWnd_size = 0xB50; // @sizeof(CGiveWnd) :: 2026-12-03 (live) @ 0x1401A7EEC
 
 class [[offsetcomments]] CGiveWnd : public CGFScreenWnd, public PopDialogHandler, public WndEventHandler
 {
@@ -4064,7 +4103,7 @@ public:
 // CGroupWnd
 //============================================================================
 
-constexpr size_t CGroupWnd_size = 0x4748; // @sizeof(CGroupWnd) :: 2026-11-19 (test) @ 0x1401A6FCB
+constexpr size_t CGroupWnd_size = 0x4728; // @sizeof(CGroupWnd) :: 2026-12-03 (live) @ 0x1401A6E0B
 
 class [[offsetcomments]] CGroupWnd : public CGFScreenWnd
 {
@@ -4224,7 +4263,7 @@ SIZE_CHECK(CGroupWnd, CGroupWnd_size);
 // CGuildMgmtWnd
 //============================================================================
 
-constexpr size_t GuildMember_size = 0x3B8; // @sizeof(GuildMember) :: 2026-11-19 (test) @ 0x1400D05F6
+constexpr size_t GuildMember_size = 0x3B8; // @sizeof(GuildMember) :: 2026-12-03 (live) @ 0x1400D0676
 
 struct [[offsetcomments]] GuildMemberBase
 {
@@ -4677,7 +4716,7 @@ inline namespace deprecated {
 
 class CInvSlotWnd;
 
-constexpr size_t CInvSlot_size = 0x28; // @sizeof(CInvSlot) :: 2026-11-19 (test) @ 0x140433CC1
+constexpr size_t CInvSlot_size = 0x28; // @sizeof(CInvSlot) :: 2026-12-03 (live) @ 0x140433901
 
 class [[offsetcomments]] CInvSlot
 {
@@ -4724,7 +4763,7 @@ SIZE_CHECK(CInvSlot, CInvSlot_size);
 
 constexpr int MAX_INV_SLOTS = 4000;  // CInvSlotMgr::CreateInvSlot
 
-constexpr size_t CInvSlotMgr_size = 0x7DC8; // @sizeof(CInvSlotMgr) :: 2026-11-19 (test) @ 0x1401A63F1
+constexpr size_t CInvSlotMgr_size = 0x7DC8; // @sizeof(CInvSlotMgr) :: 2026-12-03 (live) @ 0x1401A6231
 
 class [[offsetcomments]] CInvSlotMgr
 {
@@ -4770,7 +4809,7 @@ SIZE_CHECK(CInvSlotMgr, CInvSlotMgr_size);
 
 //----------------------------------------------------------------------------
 
-constexpr size_t CInvSlotWnd_size = 0x488; // @sizeof(CInvSlotWnd) :: 2026-11-19 (test) @ 0x14052359C
+constexpr size_t CInvSlotWnd_size = 0x468; // @sizeof(CInvSlotWnd) :: 2026-12-03 (live) @ 0x140523009
 
 class [[offsetcomments]] CInvSlotWnd : public CButtonWnd
 {
@@ -4851,7 +4890,7 @@ enum ItemDisplayFlags
 	FROM_BARTER_SEARCH = 0x00000010
 };
 
-constexpr size_t CItemDisplayWnd_size = 0xAD0; // @sizeof(CItemDisplayWnd) :: 2026-11-19 (test) @ 0x140455994
+constexpr size_t CItemDisplayWnd_size = 0xAB0; // @sizeof(CItemDisplayWnd) :: 2026-12-03 (live) @ 0x1404554C4
 
 class [[offsetcomments]] CItemDisplayWnd : public CSidlScreenWnd
 {
@@ -5032,7 +5071,7 @@ public:
 // CKeyRingWnd
 //============================================================================
 
-constexpr size_t CKeyRingWnd_size = 0x4C8; // @sizeof(CKeyRingWnd) :: 2026-11-19 (test) @ 0x1401A79CB
+constexpr size_t CKeyRingWnd_size = 0x4A8; // @sizeof(CKeyRingWnd) :: 2026-12-03 (live) @ 0x1401A780B
 
 class [[offsetcomments]] CKeyRingWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5158,7 +5197,7 @@ public:
 
 struct loot_msg;
 
-constexpr size_t CLootWnd_size = 0xCE0; // @sizeof(CLootWnd) :: 2026-11-19 (test) @ 0x1401A7B6A
+constexpr size_t CLootWnd_size = 0xCC0; // @sizeof(CLootWnd) :: 2026-12-03 (live) @ 0x1401A79AA
 
 class [[offsetcomments]] CLootWnd : public CSidlScreenWnd, public PopDialogHandler, public WndEventHandler
 {
@@ -5375,7 +5414,7 @@ public:
 	static VirtualFunctionTable* sm_vftable;
 };
 
-constexpr size_t CMapViewWnd_size = 0x898; // @sizeof(CMapViewWnd) :: 2026-11-19 (test) @ 0x1401A732D
+constexpr size_t CMapViewWnd_size = 0x858; // @sizeof(CMapViewWnd) :: 2026-12-03 (live) @ 0x1401A716D
 
 class [[offsetcomments]] CMapViewWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5588,7 +5627,7 @@ enum MerchantPages
 
 constexpr int MAX_ITEM_MULTISELECT = 25;
 
-constexpr size_t CMerchantWnd_size = 0xA30; // @sizeof(CMerchantWnd) :: 2026-11-19 (test) @ 0x1401A7CB6
+constexpr size_t CMerchantWnd_size = 0xA10; // @sizeof(CMerchantWnd) :: 2026-12-03 (live) @ 0x1401A7AF6
 
 class [[offsetcomments]] CMerchantWnd : public CSidlScreenWnd, public WndEventHandler, PopDialogHandler
 {
@@ -5808,7 +5847,7 @@ public:
 
 constexpr const int MAX_PET_BUTTONS = 14;
 
-constexpr size_t CPetInfoWnd_size = 0x3F0; // @sizeof(CPetInfoWnd) :: 2026-11-19 (test) @ 0x1401A6DF3
+constexpr size_t CPetInfoWnd_size = 0x3D0; // @sizeof(CPetInfoWnd) :: 2026-12-03 (live) @ 0x1401A6C33
 
 class [[offsetcomments]] CPetInfoWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -5947,7 +5986,7 @@ enum ECombatState
 };
 
 
-constexpr size_t CPlayerWnd_size = 0x428; // @sizeof(CPlayerWnd) :: 2026-11-19 (test) @ 0x1401A77F9
+constexpr size_t CPlayerWnd_size = 0x408; // @sizeof(CPlayerWnd) :: 2026-12-03 (live) @ 0x1401A7639
 
 class [[offsetcomments]] CPlayerWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -6348,7 +6387,7 @@ enum ESpellDisplayType
 	SpellDisplayType_TargetBuff,
 };
 
-constexpr size_t CSpellDisplayWnd_size = 0x3D8; // @sizeof(CSpellDisplayWnd) :: 2026-11-19 (test) @ 0x14053003E
+constexpr size_t CSpellDisplayWnd_size = 0x3B8; // @sizeof(CSpellDisplayWnd) :: 2026-12-03 (live) @ 0x14052FABE
 
 class [[offsetcomments]] CSpellDisplayWnd : public CSidlScreenWnd
 {
@@ -6449,7 +6488,7 @@ public:
 // CTargetWnd
 //============================================================================
 
-constexpr size_t CTargetWnd_size = 0x3E8; // @sizeof(CTargetWnd) :: 2026-11-19 (test) @ 0x1401A7602
+constexpr size_t CTargetWnd_size = 0x3C8; // @sizeof(CTargetWnd) :: 2026-12-03 (live) @ 0x1401A7442
 
 class [[offsetcomments]] CTargetWnd : public CSidlScreenWnd, public WndEventHandler
 {
@@ -6756,7 +6795,7 @@ public:
 // CTradeWnd
 //============================================================================
 
-constexpr size_t CTradeWnd_size = 0x1778; // @sizeof(CTradeWnd) :: 2026-11-19 (test) @ 0x1401A7D52
+constexpr size_t CTradeWnd_size = 0x1758; // @sizeof(CTradeWnd) :: 2026-12-03 (live) @ 0x1401A7B92
 
 class [[offsetcomments]] CTradeWnd : public CGFScreenWnd, public WndEventHandler
 {
@@ -7023,7 +7062,7 @@ public:
 
 using ZonePathArray = ArrayClass<ZonePathData>;
 
-constexpr size_t ZoneGuideManagerClient_size = 0xFC00; // @sizeof(ZoneGuideManagerClient) :: 2026-11-19 (test) @ 0x140368C5F
+constexpr size_t ZoneGuideManagerClient_size = 0xFC00; // @sizeof(ZoneGuideManagerClient) :: 2026-12-03 (live) @ 0x140368A3F
 
 class [[offsetcomments]] ZoneGuideManagerClient : public ZoneGuideManagerBase
 {
@@ -7038,7 +7077,7 @@ public:
 /*0xfbf9*/ bool              includeBindZoneInPath;
 /*0xfbfa*/ bool              autoFindActivePath;
 /*0xfbfb*/ bool              findActivePath;
-/*0xfc00*/
+/*0xfbfc*/
 
 	EQLIB_OBJECT static ZoneGuideManagerClient& Instance();
 };

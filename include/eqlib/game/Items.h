@@ -84,6 +84,7 @@ enum ItemContainerInstance
 	eItemContainerTradeskillDepot                = 43,
 	eItemContainerGuildDepot                     = 44,
 	eItemContainerPersonaEquip                   = 45,
+	eItemContainerCollectionDepot                = 46,
 
 	eNumItemContainers,
 };
@@ -803,7 +804,7 @@ public:
 	}
 };
 
-constexpr size_t ItemDefinition_size = 0x6A8; // @sizeof(ItemDefinition) :: 2026-11-19 (test) @ 0x140230534
+constexpr size_t ItemDefinition_size = 0x6A8; // @sizeof(ItemDefinition) :: 2026-12-03 (live) @ 0x1402303C4
 
 class [[offsetcomments]] ItemDefinition
 {
@@ -1074,43 +1075,44 @@ class [[offsetcomments]] ItemBase : public IChildItemContainer
 {
 public:
 // @start: ItemBase Members
-/*0x008*/ int64_t               DontKnow;
-/*0x010*/ unsigned int          LastCastTime;
-/*0x018*/ ItemDefinition*       ItemDef;
-/*0x020*/ bool                  bCopied;
-/*0x028*/ int64_t               MerchantSlot;
-/*0x030*/ int                   ArmorType;
-/*0x034*/ bool                  bCollected;
-/*0x038*/ ItemEvolutionDataPtr  pEvolutionData;
-/*0x048*/ unsigned int          Tint;
-/*0x04c*/ int                   ActorTag1;
+/*0x008*/ bool                  bItemNeedsUpdate;
+/*0x00c*/ unsigned int          NewArmorID;
+/*0x010*/ int                   StackCount;
+/*0x014*/ ItemGlobalIndex       GlobalIndex;
+/*0x020*/ int                   ActorTag1;
+/*0x024*/ int                   NoDropFlag;
+/*0x028*/ int                   MerchantQuantity;
+/*0x02c*/ int                   Luck;
+/*0x030*/ int                   Open;
+/*0x034*/ int                   Charges;
+/*0x038*/ int                   ID;
+/*0x040*/ int64_t               Price;
+/*0x048*/ ItemDefinition*       ItemDef;
 /*0x050*/ bool                  bRankDisabled;
-/*0x058*/ int64_t               Price;
-/*0x060*/ int                   StackCount;
-/*0x064*/ int                   Power;
-/*0x068*/ unsigned int          NewArmorID;
-/*0x06c*/ int                   OrnamentationIcon;
-/*0x070*/ int                   Luck;
-/*0x078*/ ItemContainer         Contents;
-/*0x0a0*/ ItemGlobalIndex       GlobalIndex;
-/*0x0b0*/ SoeUtil::String       SaveString;
-/*0x0c8*/ int                   Open;
-/*0x0cc*/ EqItemGuid            ItemGUID;
-/*0x0e0*/ unsigned int          RespawnTime;
-/*0x0e4*/ int                   AugFlag;
-/*0x0e8*/ int                   MerchantQuantity;
-/*0x0ec*/ bool                  bItemNeedsUpdate;
-/*0x0f0*/ int                   NoteStatus;
-/*0x0f4*/ unsigned int          ItemHash;
-/*0x0f8*/ int                   Charges;
-/*0x0fc*/ int                   ID;
+/*0x054*/ unsigned int          Tint;
+/*0x058*/ SoeUtil::String       SaveString;
+/*0x070*/ int                   ArmorType;
+/*0x074*/ int                   NoteStatus;
+/*0x078*/ int                   OrnamentationIcon;
+/*0x080*/ int64_t               DontKnow;
+/*0x088*/ int                   Power;
+/*0x08c*/ int                   ScriptIndex;
+/*0x090*/ ItemEvolutionDataPtr  pEvolutionData;
+/*0x0a0*/ EqItemGuid            ItemGUID;
+/*0x0b8*/ int64_t               MerchantSlot;
+/*0x0c0*/ unsigned int          ItemHash;
+/*0x0c4*/ unsigned int          RespawnTime;
+/*0x0c8*/ int                   RealEstateID;
+/*0x0cc*/ int                   AugFlag;
+/*0x0d0*/ bool                  bDisableAugTexture;
+/*0x0d4*/ int                   ActorTag2;
+/*0x0d8*/ ItemContainer         Contents;
 /*0x100*/ bool                  bConvertable;
-/*0x104*/ int                   RealEstateID;
-/*0x108*/ int                   NoDropFlag;
-/*0x10c*/ bool                  bDisableAugTexture;
-/*0x110*/ int                   ScriptIndex;
-/*0x114*/ int                   ActorTag2;
-/*0x118*/
+/*0x101*/ bool                  bCopied;
+/*0x104*/ unsigned int          LastCastTime;
+/*0x108*/ bool                  bCollected;
+/*0x10c*/
+
 // @end: ItemBase Members
 
 	EQLIB_OBJECT ItemBase();
@@ -1257,7 +1259,7 @@ public:
 };
 SIZE_CHECK(ItemBase, ItemBase_size);
 
-constexpr size_t ItemClient_size = 0x130; // @sizeof(ItemClient) :: 2026-11-19 (test) @ 0x1401F7279
+constexpr size_t ItemClient_size = 0x128; // @sizeof(ItemClient) :: 2026-12-03 (live) @ 0x1401F7129
 
 class [[offsetcomments]] ItemClient : public ItemBase
 {
@@ -1271,9 +1273,9 @@ public:
 
 	EQLIB_OBJECT static ItemPtr Create() { return eqstd::make_shared<ItemClient>(); }
 
-/*0x118*/ ItemDefinitionPtr SharedItemDef;
-/*0x128*/ CXStr             ClientString;
-/*0x130*/
+/*0x110*/ ItemDefinitionPtr SharedItemDef;
+/*0x120*/ CXStr             ClientString;
+/*0x128*/
 };
 
 SIZE_CHECK(ItemClient, ItemClient_size);

@@ -882,6 +882,7 @@ enum eSpellTargetType : uint8_t
 	TargetType_PetOwner = 47,               // cast on pet's owner
 	TargetType_AreaDetrimental = 50,        // targets enemies of caster
 	TargetType_TargetBeneficial = 52,
+	TargetType_SingleEnemyOrTargetsTarget = 55, // Single Enemy (or Target's Target)
 };
 
 enum eSpellStringType
@@ -908,7 +909,7 @@ struct [[offsetcomments]] SpellAffectData
 using SPELLCALCINFO = SpellAffectData;
 using PSPELLCALCINFO = SPELLCALCINFO*;
 
-constexpr size_t EQ_Spell_size = 0x218; // @sizeof(EQ_Spell) :: 2026-11-19 (test) @ 0x1401EE577
+constexpr size_t EQ_Spell_size = 0x218; // @sizeof(EQ_Spell) :: 2026-12-03 (live) @ 0x1401EE427
 
 class [[offsetcomments]] EQ_Spell
 {
@@ -1321,7 +1322,7 @@ public:
 
 using SpellHashMap = SoeUtil::HashMap<int, EQ_Spell>;
 
-constexpr size_t ClientSpellManager_size = 0x22C0; // @sizeof(ClientSpellManager) :: 2026-11-19 (test) @ 0x140286B10
+constexpr size_t ClientSpellManager_size = 0x22C0; // @sizeof(ClientSpellManager) :: 2026-12-03 (live) @ 0x1402869A0
 
 class [[offsetcomments]] ClientSpellManager : public SpellManager
 {

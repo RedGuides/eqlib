@@ -35,7 +35,7 @@ struct AltAbilityEffectData
 	int slot;
 };
 
-constexpr size_t CAltAbilityData_size = 0xE0; // @sizeof(CAltAbilityData) :: 2026-11-19 (test) @ 0x14022AC2D
+constexpr size_t CAltAbilityData_size = 0xE0; // @sizeof(CAltAbilityData) :: 2026-12-03 (live) @ 0x14022AABD
 
 class [[offsetcomments]] CAltAbilityData
 {
