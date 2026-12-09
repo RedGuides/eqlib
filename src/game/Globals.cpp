@@ -819,6 +819,7 @@ INITIALIZE_EQGAME_OFFSET(CPacketScrambler__ntoh);
 INITIALIZE_EQGAME_OFFSET(CPageWnd__FlashTab);
 INITIALIZE_EQGAME_OFFSET(CPageWnd__SetTabText);
 INITIALIZE_EQGAME_OFFSET(CQuantityWnd__Open);
+INITIALIZE_EQGAME_OFFSET(CRaceGenderInfoManager__FindRaceGenderInfo);
 INITIALIZE_EQGAME_OFFSET(CRaceGenderInfoManager__GetTagFromRaceGender);
 INITIALIZE_EQGAME_OFFSET(CRaceGenderInfoManager__Instance);
 INITIALIZE_EQGAME_OFFSET(CResolutionHandler__GetWindowedStyle);

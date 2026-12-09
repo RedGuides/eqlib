@@ -567,8 +567,9 @@ public:
 #endif
 
 // One row of racedata.txt.
-struct [[offsetcomments]] CRaceGenderInfo
+class [[offsetcomments]] CRaceGenderInfo
 {
+public:
 	enum RaceFlags
 	{
 		Flag_None                     = 0x00,
@@ -591,12 +592,17 @@ struct [[offsetcomments]] CRaceGenderInfo
 class [[offsetcomments]] CRaceGenderInfoManager
 {
 public:
+	using RaceGenderInfoTable = ObjectHashTable<CRaceGenderInfo, uint32_t>;
+
 	EQLIB_OBJECT static CRaceGenderInfoManager& Instance();
+
+	// Keys are not unique, so this also compares race and gender. Null if there is no entry.
+	EQLIB_OBJECT RaceGenderInfoTable::Node* FindRaceGenderInfo(EQRace race, int gender);
 
 	// Copies the tag for race and gender into tag; HUM or HUF if there is none.
 	EQLIB_OBJECT void GetTagFromRaceGender(char* tag, EQRace race, int gender);
 
-/*0x00*/ ObjectHashTable<CRaceGenderInfo, uint32_t> m_raceGenderInfo; // key is race + gender
+/*0x00*/ RaceGenderInfoTable m_raceGenderInfo; // key is race + gender
 /*0x18*/
 };
 

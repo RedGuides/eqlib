@@ -1312,6 +1312,20 @@ public:
 		return nullptr;
 	}
 
+	T* FindNext(const T* previousResult) const
+	{
+		const Node* previous = reinterpret_cast<const Node*>(
+			reinterpret_cast<const uint8_t*>(previousResult) - offsetof(Node, value));
+
+		for (Node* node = previous->next; node; node = node->next)
+		{
+			if (node->key == previous->key)
+				return &node->value;
+		}
+
+		return nullptr;
+	}
+
 	int GetTotalEntries() const { return m_entryCount; }
 
 	class Iterator

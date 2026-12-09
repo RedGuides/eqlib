@@ -377,6 +377,9 @@ FUNCTION_AT_ADDRESS(JournalNPC*, ConversationJournal::ReadNPC(_iobuf*), Conversa
 #ifdef CRaceGenderInfoManager__Instance_x
 FUNCTION_AT_ADDRESS(CRaceGenderInfoManager&, CRaceGenderInfoManager::Instance(), CRaceGenderInfoManager__Instance);
 #endif
+#ifdef CRaceGenderInfoManager__FindRaceGenderInfo_x
+FUNCTION_AT_ADDRESS(CRaceGenderInfoManager::RaceGenderInfoTable::Node*, CRaceGenderInfoManager::FindRaceGenderInfo(EQRace, int), CRaceGenderInfoManager__FindRaceGenderInfo);
+#endif
 #ifdef CRaceGenderInfoManager__GetTagFromRaceGender_x
 FUNCTION_AT_ADDRESS(void, CRaceGenderInfoManager::GetTagFromRaceGender(char*, EQRace, int), CRaceGenderInfoManager__GetTagFromRaceGender);
 #endif
