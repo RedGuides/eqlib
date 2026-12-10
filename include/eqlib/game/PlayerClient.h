@@ -625,7 +625,8 @@ public:
 /*0x0fd0*/ ActorClient        mActorClient;
 /*0x11e0*/ PlayerAnimationBase* pAnimation;
 /*0x11e8*/ float              MeleeRadius;                        // used by GetMeleeRange
-/*0x11ec*/ unsigned int       CollisionCounter;
+/*0x11ec*/ float              MeleeRadiusScale;
+/*0x11f0*/ unsigned int       CollisionCounter;
 /*0x11f0*/ float              CachedFloorLocationY;
 /*0x11f4*/ float              CachedFloorLocationX;
 /*0x11f8*/ float              CachedFloorLocationZ;
