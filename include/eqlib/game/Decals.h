@@ -84,7 +84,7 @@ public:
 /*0xb0*/ uint32_t         LastUpdateTime;      // GetTickCount
 /*0xb4*/ uint32_t         ElapsedTime;
 /*0xb8*/ float            SizeOverride;        // ring size; 0 = use the target's size
-/*0xc0*/
+/*0xbc*/
 };
 
 SIZE_CHECK(CTargetIndicatorSettings, CTargetIndicatorSettings_size);
@@ -185,7 +185,7 @@ public:
 /*0x10*/ CThickLineInterface*      pThickLine;
 /*0x18*/ CTargetIndicatorSettings* pSettings;
 /*0x20*/ float                     Unknown0x20;         // 0.5
-/*0x28*/
+/*0x24*/
 };
 
 SIZE_CHECK(CDecalInstance, CDecalInstance_size);
