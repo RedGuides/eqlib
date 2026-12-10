@@ -109,6 +109,7 @@ public:
 /*0x108*/ bool                  m_canReclaim;
 /*0x10c*/
 	EQLIB_OBJECT static CEQGBitmap* GetFirstBitmap();
+	EQLIB_OBJECT int LoadD3DTexture(bool now);
 
 	CEQGBitmap* GetNextBitmap() { return TListNode<CEQGBitmap>::GetNext(); }
 	const CEQGBitmap* GetNextBitmap() const { return TListNode<CEQGBitmap>::GetNext(); }
