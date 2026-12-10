@@ -870,6 +870,11 @@
 #define CGroupWnd__WndNotification_x                               0x140402100
 #define CGroupWnd__UpdateDisplay_x                                 0x140401290
 
+// CRaceGenderInfoManager
+#define CRaceGenderInfoManager__FindRaceGenderInfo_x               0x1402767A0
+#define CRaceGenderInfoManager__GetTagFromRaceGender_x             0x140276C60
+#define CRaceGenderInfoManager__Instance_x                         0x140276BE0
+
 // ItemBase
 #define ItemBase__IsLore_x                                         0x14068B1B0
 #define ItemBase__IsLoreEquipped_x                                 0x14068B240
