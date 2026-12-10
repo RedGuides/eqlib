@@ -616,6 +616,7 @@ INITIALIZE_EQGAME_OFFSET(CCursorAttachment__AttachToCursor);
 INITIALIZE_EQGAME_OFFSET(CCursorAttachment__IsOkToActivate);
 INITIALIZE_EQGAME_OFFSET(CCursorAttachment__RemoveAttachment);
 INITIALIZE_EQGAME_OFFSET(CDBStr__GetString);
+INITIALIZE_EQGAME_OFFSET(CDecalManager__Instance);
 INITIALIZE_EQGAME_OFFSET(CDisplay__cameraType);
 INITIALIZE_EQGAME_OFFSET(CDisplay__CleanGameUI);
 INITIALIZE_EQGAME_OFFSET(CDisplay__GetClickedActor);

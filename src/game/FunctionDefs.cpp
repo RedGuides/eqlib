@@ -208,6 +208,14 @@ FUNCTION_AT_ADDRESS(const char*, CDBStr::GetString(int, eDatabaseStringType type
 #endif
 
 //----------------------------------------------------------------------------
+// CDecalManager
+//----------------------------------------------------------------------------
+
+#ifdef CDecalManager__Instance_x
+FUNCTION_AT_ADDRESS(CDecalManager&, CDecalManager::Instance(), CDecalManager__Instance);
+#endif
+
+//----------------------------------------------------------------------------
 // CDistillerInfo
 //----------------------------------------------------------------------------
 

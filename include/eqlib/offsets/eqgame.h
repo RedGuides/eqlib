@@ -906,6 +906,9 @@
 // CTargetManager
 #define CTargetManager__Get_x                                      0x1403560A0
 
+// CDecalManager
+#define CDecalManager__Instance_x                                  0x140146A30
+
 // KeyCombo
 #define KeyCombo__GetTextDescription_x                             0x1405F37C0
 

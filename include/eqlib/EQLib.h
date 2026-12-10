@@ -72,6 +72,7 @@
 #include "eqlib/game/TaskSystem.h"
 
 // misc components
+#include "eqlib/game/Decals.h"
 #include "eqlib/game/Display.h"
 #include "eqlib/game/ItemLinks.h"
 #include "eqlib/game/KeyCombo.h"
@@ -83,6 +84,7 @@
 #include "eqlib/graphics/ParticleSystemInterface.h"
 #include "eqlib/graphics/ResourceManagerInterface.h"
 #include "eqlib/graphics/Render.h"
+#include "eqlib/graphics/ThickLine.h"
 
 // add private include
 #if __has_include("../../../private/EQLib-private.h")

@@ -316,8 +316,14 @@
     <ClInclude Include="include\eqlib\graphics\ResourceManagerInterface.h">
       <Filter>Header Files\eqlib\graphics</Filter>
     </ClInclude>
+    <ClInclude Include="include\eqlib\game\Decals.h">
+      <Filter>Header Files\eqlib\game</Filter>
+    </ClInclude>
     <ClInclude Include="include\eqlib\game\Display.h">
       <Filter>Header Files\eqlib\game</Filter>
+    </ClInclude>
+    <ClInclude Include="include\eqlib\graphics\ThickLine.h">
+      <Filter>Header Files\eqlib\graphics</Filter>
     </ClInclude>
     <ClInclude Include="include\eqlib\graphics\TerrainSystemInterface.h">
       <Filter>Header Files\eqlib\graphics</Filter>

@@ -1280,54 +1280,6 @@ struct [[offsetcomments]] tp_coords
 /*0x20*/
 };
 
-
-class CTargetIndicatorSettings;
-
-struct [[offsetcomments]] CTargetIndicator
-{
-	FORCE_SYMBOLS;
-
-	enum Markers
-	{
-		AssistMarker = 0,
-		FirstMarker = 1,
-		LastMarker = FirstMarker + 2,
-		MarkerCount
-	};
-
-	enum ETargetType
-	{
-		eTrivialCon,
-		eVeryEasyCon,
-		eEasyCon,
-		eFairlyEasyCon,
-		eFairMatchCon,
-		eDifficultCon,
-		eDeadlyCon,
-		eFreeTarget,
-		eFreeTargetInvalid,
-	};
-
-/*0x00*/ bool                      bVisible;
-/*0x01*/ bool                      bSettingsLoaded;
-/*0x08*/ PlayerClient*             lasttarget;
-/*0x10*/ PlayerClient*             MarkedTarget[MarkerCount];
-/*0x30*/ bool                      IndicatorHidden;                // if this is 1 our mouse is over another window and not on the main one - shouldnt cast when this is 1
-/*0x31*/ bool                      CanActivate;                    // if 0 the indicator is red if 1 its green, i.e. it can be activated.
-/*0x38*/ CTargetIndicatorSettings* TargetIndicatorSettings;
-/*0x40*/ CTargetIndicatorSettings* MarkerIndicatorSettings;
-/*0x48*/ ETargetType               IndicatorType;
-/*0x4c*/ float                     SegmentLength;
-/*0x50*/ float                     ControlSegmentLength;
-/*0x58*/ CThickLineInterface*      pTargetThickLine;
-/*0x60*/ CThickLineInterface*      pFreeTargetThickLine;
-/*0x68*/ CThickLineInterface*      pMarkerThickLine[MarkerCount];
-/*0x88*/
-};
-
-using TARGETINDICATOR DEPRECATE("Use CTargetIndicator instead of TARGETINDICATOR") = CTargetIndicator;
-using PTARGETINDICATOR DEPRECATE("Use CTargetIndicator* instead of PTARGETINDICATOR") = CTargetIndicator*;
-
 struct [[offsetcomments]] STargetData
 {
 	FORCE_SYMBOLS;

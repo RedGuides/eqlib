@@ -234,6 +234,7 @@
     <ClInclude Include="include\eqlib\game\Containers.h" />
     <ClInclude Include="include\eqlib\game\CXStr.h" />
     <ClInclude Include="include\eqlib\game\CXWnd.h" />
+    <ClInclude Include="include\eqlib\game\Decals.h" />
     <ClInclude Include="include\eqlib\game\Display.h" />
     <ClInclude Include="include\eqlib\game\EQClasses.h" />
     <ClInclude Include="include\eqlib\game\EQData.h" />
@@ -282,6 +283,7 @@
     <ClInclude Include="include\eqlib\graphics\SceneGraphInterface.h" />
     <ClInclude Include="include\eqlib\graphics\SkyInterface.h" />
     <ClInclude Include="include\eqlib\graphics\TerrainSystemInterface.h" />
+    <ClInclude Include="include\eqlib\graphics\ThickLine.h" />
     <ClInclude Include="include\eqlib\Init.h" />
     <ClInclude Include="include\eqlib\MemoryPatcher.h" />
     <ClInclude Include="include\eqlib\Offsets.h" />

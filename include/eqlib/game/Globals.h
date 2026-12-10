@@ -276,6 +276,7 @@ EQLIB_VAR uintptr_t CCursorAttachment__AttachToCursor;
 EQLIB_VAR uintptr_t CCursorAttachment__IsOkToActivate;
 EQLIB_VAR uintptr_t CCursorAttachment__RemoveAttachment;
 EQLIB_VAR uintptr_t CDBStr__GetString;
+EQLIB_VAR uintptr_t CDecalManager__Instance;
 EQLIB_VAR uintptr_t CDisplay__cameraType;
 EQLIB_VAR uintptr_t CDisplay__CleanGameUI;
 EQLIB_VAR uintptr_t CDisplay__GetClickedActor;
