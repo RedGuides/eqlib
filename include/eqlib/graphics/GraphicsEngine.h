@@ -15,6 +15,7 @@
 #pragma once
 
 #include "eqlib/Common.h"
+#include "eqlib/SizeChecks.h"
 
 #include "eqlib/game/ForwardDecls.h"
 #include "eqlib/game/Color.h"
@@ -170,34 +171,83 @@ public:
 	uint32_t collisionGroupMask = 0xffffffff;
 };
 
-class CCollisionInfoBase
+class [[offsetcomments]] CCollisionInfoBase
 {
 public:
-	CVector3 start;
-	CVector3 end;
-	CVector3 direction;
-	CVector3 normalized;
-	float lengthInverse;
-	float collisionTime;
-	CVector3 surfaceNormal;
-	CVector3 skitterDirection;
-	float skitterDist;
-	bool collided;
-	bool abortTesting;
-	CActorInterfaceBase* currentActor;
-	CXStr currentActorName;
-	bool transparentIgnored;
-	bool passableBlocking;
-	bool terrainCollisionsEnabled;
-	CCollisionGroupMask enabledCollisionGroups;
-	bool backfaceCollisionsIgnored;
-	uint32_t terrainFaceIndex;
-	uint32_t terrainVertexOffset;
+	virtual void TestTriangle() = 0;
+	virtual ~CCollisionInfoBase() {}
+	virtual int ShouldTestCurrentActor() = 0;
+	virtual bool Unknown0x18() = 0;
+	virtual bool Unknown0x20() = 0;
+	virtual bool IgnoreVerticalFaces() = 0;
+	virtual int OnActorHit(float time) = 0;
+	virtual int OnTerrainHit(float time) = 0;
+	virtual bool IsValid() = 0;
+
+/*0x08*/ CVector3 start;
+/*0x14*/ CVector3 end;
+/*0x20*/ CVector3 direction;
+/*0x2c*/ CVector3 normalized;
+/*0x38*/ float lengthInverse;
+/*0x3c*/ float collisionTime;
+/*0x40*/ CVector3 surfaceNormal;
+/*0x4c*/ CVector3 skitterDirection;
+/*0x58*/ float skitterDist;
+/*0x5c*/ bool collided;
+/*0x5d*/ bool abortTesting;
+/*0x60*/ CActorInterfaceBase* currentActor;
+/*0x68*/ CXStr currentActorName;
+/*0x70*/ bool transparentIgnored;
+/*0x71*/ bool passableBlocking;
+/*0x72*/ bool terrainCollisionsEnabled;
+/*0x74*/ CCollisionGroupMask enabledCollisionGroups;
+/*0x78*/ bool backfaceCollisionsIgnored;
+/*0x7c*/ uint32_t terrainFaceIndex;
+/*0x80*/ uint32_t terrainVertexOffset;
+/*0x84*/
 };
 
-class CCollisionInfoLineSegment : public CCollisionInfoBase
+SIZE_CHECK(CCollisionInfoBase, 0x88);
+
+class [[offsetcomments]] CCollisionInfoLineSegment : public CCollisionInfoBase
 {
 public:
+/*0x88*/ CVector3 segmentOrigin;
+/*0x94*/ CVector3 segmentDirection;
+/*0xa0*/ bool Unknown0xa0;
+/*0xa4*/
+};
+
+SIZE_CHECK(CCollisionInfoLineSegment, 0xa8);
+
+class [[offsetcomments]] CCollisionInfoRay : public CCollisionInfoBase
+{
+public:
+/*0x88*/ CVector3 rayOrigin;
+/*0x94*/ CVector3 rayDirection;
+/*0xa0*/ bool Unknown0xa0;
+/*0xa4*/
+};
+
+SIZE_CHECK(CCollisionInfoRay, 0xa8);
+
+class [[offsetcomments]] CCollisionInfoSphere : public CCollisionInfoBase
+{
+public:
+/*0x88*/ float radius;
+/*0x8c*/ CVector3 center;
+/*0x98*/ float radiusSquared;
+/*0x9c*/ float radiusInverse;
+/*0xa0*/
+};
+
+SIZE_CHECK(CCollisionInfoSphere, 0xa0);
+
+class [[offsetcomments]] CCollisionInfoActor : public CCollisionInfoSphere
+{
+public:
+/*0xa0*/ CActorInterfaceBase* actor;
+/*0xa8*/
 };
 
 class CCollisionInterface
@@ -237,16 +287,16 @@ public:
 /*0x48*/ virtual bool GetDebugDraw(EDebugDrawMode) = 0;
 /*0x50*/ virtual void DebugSetActorModelDisplay(EDebugActorNode) = 0;
 /*0x58*/ virtual EDebugActorNode DebugGetActorModelDisplay() = 0;
-/*0x60*/ virtual void Unknown0x60() = 0;
-/*0x68*/ virtual void Unknown0x68() = 0;
-/*0x70*/ virtual void Unknown0x70() = 0;
-/*0x78*/ virtual void Unknown0x78() = 0;
-/*0x80*/ virtual void Unknown0x80() = 0;
-/*0x88*/ virtual void Unknown0x88() = 0;
-/*0x90*/ virtual void Unknown0x90() = 0;
-/*0x98*/ virtual void Unknown0x98() = 0;
-/*0xa0*/ virtual void Unknown0xa0() = 0;
-/*0xa8*/ virtual void Unknown0xa8() = 0;
+/*0x60*/ virtual void SetActorTreeDebugHeightAbsolute(bool) = 0;
+/*0x68*/ virtual void SetActorTreeDebugHeight(float) = 0;
+/*0x70*/ virtual float GetActorTreeDebugHeight() = 0;
+/*0x78*/ virtual void SetDebugDrawRadius(float) = 0;
+/*0x80*/ virtual float GetDebugDrawRadius() = 0;
+/*0x88*/ virtual bool GetTerrainCollisionsEnabled() = 0;
+/*0x90*/ virtual bool GetActorCollisionsEnabled() = 0;
+/*0x98*/ virtual void SetTerrainCollisionsEnabled(bool) = 0;
+/*0xa0*/ virtual void SetActorCollisionsEnabled(bool) = 0;
+/*0xa8*/ virtual void ResetStatistics() = 0;
 /*0xb0*/ virtual uint32_t GetStatistic(int) = 0;
 /*0xb8*/ virtual const char* GetStatisticName(int) = 0;
 /*0xc0*/ virtual ~CCollisionInterface() {}
@@ -306,11 +356,21 @@ struct [[offsetcomments]] SDeviceInputEvent
 /*0x5e8*/
 };
 
-// size: 0x818
-struct SItemPlacementStatsDisplay
+struct [[offsetcomments]] SItemPlacementStatsLine
 {
-	char unknown[0x818]; // fixme x64
+/*0x00*/ char                      Label[0x32];
+/*0x32*/ char                      Value[0x32];
+/*0x64*/
 };
+SIZE_CHECK(SItemPlacementStatsLine, 0x64);
+
+struct [[offsetcomments]] SItemPlacementStatsDisplay
+{
+/*0x000*/ char                      Heading[0x4b];
+/*0x04b*/ SItemPlacementStatsLine   Lines[20];
+/*0x81b*/
+};
+SIZE_CHECK(SItemPlacementStatsDisplay, 0x81b);
 
 class CBatchNode;
 class CSubsetNode;
@@ -342,8 +402,24 @@ public:
 	virtual CXStr& GetText() = 0;
 
 	virtual void SetParameters(int fontStyle, const CXRect& rect, const CXRect& clipRect, COLORREF color, uint16_t flags, int offset) = 0;
-	virtual void SetParameters(int fontStyle, int x, int y, int width, int height, const CXRect& clipRect, COLORREF color, uint16_t flags, int offset) = 0;
+	virtual void SetParameters(int fontStyle, int x, int y, int width, const CXRect& clipRect, COLORREF color, uint16_t flags, int offset) = 0;
 };
+
+constexpr size_t CTextPageRun_size = 0x18; // @sizeof(CTextPageRun) :: 2026-12-03 (live) @ 0x180102DE9
+
+struct [[offsetcomments]] CTextPageRun
+{
+/*0x00*/ bool                     bActive;
+/*0x04*/ uint32_t                 page;
+/*0x08*/ int                      glyphCount;
+/*0x10*/ CTextPageRun*            pNext;
+/*0x18*/
+};
+SIZE_CHECK(CTextPageRun, CTextPageRun_size);
+
+constexpr size_t CTextObjectBase_size = 0x50; // @sizeof(CTextObjectBase) :: 2026-12-03 (live) @ 0x180102D89
+
+struct FONT_D3DTLVERTEX;
 
 class [[offsetcomments]] CTextObjectBase : public CTextObjectInterface
 {
@@ -357,6 +433,13 @@ public:
 			m_dirty = true;
 		}
 	}
+	void SetParameters(int fontStyle, const CXRect& rect, const CXRect& clipRect, COLORREF color, uint16_t flags, int offset) override {}
+	void SetParameters(int fontStyle, int x, int y, int width, const CXRect& clipRect, COLORREF color, uint16_t flags, int offset) override {}
+
+	virtual ~CTextObjectBase() {}
+	virtual void PrepareVB() = 0;
+	virtual void Render() = 0;
+	virtual void BuildGlyphs(FONT_D3DTLVERTEX* vertices) {}
 
 	COLORREF GetColor() const { return m_color;  }
 	const CXRect& GetRect() const { return m_rect; }
@@ -372,8 +455,12 @@ public:
 /*0x40*/ bool                     m_dirty;
 /*0x41*/ bool                     m_render;
 /*0x44*/ int                      m_maxLength;
-/*0x48*/
+/*0x48*/ CTextPageRun*            m_pageRuns;
+/*0x50*/
 };
+SIZE_CHECK(CTextObjectBase, CTextObjectBase_size);
+
+constexpr size_t CTextObject_size = 0x68; // @sizeof(CTextObject) :: 2026-12-03 (live) @ 0x1800820B6
 
 class [[offsetcomments]] CTextObject : public CTextObjectBase
 {
@@ -382,10 +469,131 @@ public:
 	uint16_t GetFlags() const { return m_flags; }
 
 private:
-/*0x48*/ CXRect                   m_clipRect;
-/*0x58*/ uint16_t                 m_flags;
-/*0x5c*/ int                      m_offset;
-/*0x60*/
+/*0x50*/ CXRect                   m_clipRect;
+/*0x60*/ uint16_t                 m_flags;
+/*0x64*/ int                      m_offset;
+/*0x68*/
+};
+SIZE_CHECK(CTextObject, CTextObject_size);
+
+struct [[offsetcomments]] CDeferredTextNode
+{
+/*0x00*/ CDeferredTextNode*       pPrev;
+/*0x08*/ CDeferredTextNode*       pNext;
+/*0x10*/ void*                    pOwnerList;
+/*0x18*/ CTextObjectBase*         pText;
+/*0x20*/
+};
+
+constexpr size_t CStringSpriteText_size = 0x78; // @sizeof(CStringSpriteText) :: 2026-12-03 (live) @ 0x1800F8AE9
+
+class [[offsetcomments]] CStringSpriteText : public CTextObjectBase
+{
+public:
+/*0x50*/ float                    m_z;
+/*0x54*/ float                    m_distance;
+/*0x58*/ CDeferredTextNode        m_deferred;
+/*0x78*/
+};
+
+SIZE_CHECK(CStringSpriteText, CStringSpriteText_size);
+
+class [[offsetcomments]] CStringSpriteBase
+{
+public:
+	virtual ~CStringSpriteBase() {}
+
+	CStringSpriteText* GetText() { return reinterpret_cast<CStringSpriteText*>(textStorage); }
+
+/*0x00*/ // vftable
+/*0x08*/ uint8_t                  textStorage[0x78];
+/*0x80*/ uint8_t                  tintB;
+/*0x81*/ uint8_t                  tintG;
+/*0x82*/ uint8_t                  tintR;
+/*0x84*/ int                      textWidth;
+/*0x88*/ int                      fontHeight;
+/*0x8c*/ float                    heightOffset;
+/*0x90*/ float                    scale;
+/*0x94*/ float                    sizeFactor;
+/*0x98*/ CVector3                 anchor;
+/*0xa4*/ float                    maxDistance;
+/*0xa8*/ float                    maxDistanceSq;
+/*0xac*/ float                    nearFade;
+/*0xb0*/ float                    fadeBand;
+/*0xb4*/ float                    minAlpha;
+/*0xb8*/
+};
+
+SIZE_CHECK(CStringSpriteBase, 0xb8);
+
+class [[offsetcomments]] CStringSprite : public CStringSpriteBase
+{
+public:
+/*0xb8*/ void*                    pAnchorBone;
+/*0xc0*/
+};
+
+SIZE_CHECK(CStringSprite, 0xc0);
+
+enum E2DPrimitiveType : uint32_t
+{
+	Prim2D_Line = 1,
+	Prim2D_ColoredQuad = 2,
+	Prim2D_TexturedQuad = 3,
+	Prim2D_TintBlend = 4,
+	Prim2D_OpaqueQuad = 5,
+	Prim2D_CachedText = 7,
+};
+
+constexpr size_t SPrim2D_size = 0x28; // @sizeof(SPrim2D) :: 2026-12-03 (live) @ 0x1800F79B7
+
+struct [[offsetcomments]] SPrim2D
+{
+/*0x00*/ uint32_t                 type;
+/*0x04*/ int                      count;
+/*0x08*/ int                      startVertex;
+/*0x10*/ void*                    texture;
+/*0x18*/ void*                    texture2;
+/*0x20*/ int                      arg;
+/*0x28*/
+};
+
+SIZE_CHECK(SPrim2D, SPrim2D_size);
+
+class [[offsetcomments]] C2DPrimitiveManager
+{
+public:
+	EQLIB_OBJECT void InsertDeferredText(CStringSpriteText* text);
+
+/*0x00*/ SPrim2D*                 prims;
+/*0x08*/ CDeferredTextNode*       deferredHead;
+/*0x10*/ CDeferredTextNode*       deferredTail;
+/*0x18*/ int                      primCapacity;
+/*0x1c*/ int                      primCount;
+/*0x20*/ int                      linesMax;
+/*0x24*/ int                      linesCount;
+/*0x28*/ int                      coloredMax;
+/*0x2c*/ int                      coloredCount;
+/*0x30*/ int                      texturedMax;
+/*0x34*/ int                      texturedCount;
+/*0x38*/ int                      textMax;
+/*0x3c*/ int                      textCount;
+/*0x40*/ int                      deferredCount;
+/*0x48*/ IDirect3DIndexBuffer9*   pQuadIndices;
+/*0x50*/ int                      quadIndexCount;
+/*0x58*/ IDirect3DVertexBuffer9*  pTexturedVB;
+/*0x60*/ uint8_t*                 pTexturedLockBase;
+/*0x68*/ uint8_t*                 pTexturedWrite;
+/*0x70*/ bool                     bTexturedLocked;
+/*0x74*/ int                      texturedVertMax;
+/*0x78*/ int                      texturedVertCount;
+/*0x80*/ IDirect3DVertexBuffer9*  pColoredVB;
+/*0x88*/ uint8_t*                 pColoredLockBase;
+/*0x90*/ uint8_t*                 pColoredWrite;
+/*0x98*/ bool                     bColoredLocked;
+/*0x9c*/ int                      coloredVertMax;
+/*0xa0*/ int                      coloredVertCount;
+/*0xa8*/
 };
 
 //============================================================================
@@ -420,17 +628,37 @@ public:
 // ActorTagManager
 //============================================================================
 
-struct ActorTagInfo
+struct [[offsetcomments]] ActorTagInfo
 {
-	uint32_t actorTagID;
-	uint32_t type;
-	int skill;
+/*0x00*/ uint32_t actorTagID;
+/*0x04*/ uint32_t type;
+/*0x08*/ CVector3* pVector1;
+/*0x10*/ CVector3* pVector2;
+/*0x18*/
 };
 
-class ActorTagManager
+SIZE_CHECK(ActorTagInfo, 0x18);
+
+struct [[offsetcomments]] ActorTagNode
+{
+/*0x00*/ uint32_t actorTagID;
+/*0x08*/ ActorTagInfo* pInfo;
+/*0x10*/ ActorTagNode* pNext;
+/*0x18*/
+};
+
+class [[offsetcomments]] ActorTagManager
 {
 public:
 	ActorTagInfo* GetInfo(uint32_t actorTagID);
+
+/*0x00*/ ActorTagNode** ppBuckets;
+/*0x08*/ uint32_t bucketCount;
+/*0x0c*/ uint32_t entryCount;
+/*0x10*/ uint32_t usedBucketCount;
+/*0x14*/ uint8_t  Unknown0x14[0x4];
+/*0x18*/ bool bLoaded;
+/*0x20*/
 };
 
 //============================================================================
@@ -438,21 +666,28 @@ public:
 class CGameFaceRenderInterface
 {
 public:
-/*0x00*/ virtual ~CGameFaceRenderInterface() = 0;
-/*0x08*/
-/*0x10*/
-/*0x18*/ virtual void Unknown0x18() = 0;  // Called from CRender::InitRenderSystem      ----|
-/*0x20*/ virtual void Unknown0x20() = 0;  // Called from CRender::ReleaseRenderSystem       | 
-/*0x28*/ virtual void Unknown0x28() = 0;  // Called from CRender::InitRenderSystem     <----|
-/*0x30*/ virtual void Unknown0x30() = 0;  // Called from CRender::UpdateDisplay
-/*0x38*/
-/*0x40*/
-/*0x48*/
-/*0x50*/
-/*0x58*/
-/*0x60*/
-/*0x68*/ virtual void Unknown0x68() = 0;  // Called from ObjectPreviewView::CleanUp, ObjectPreviewView::OnResetDevice
-/*0x70*/
+/*0x00*/ virtual ~CGameFaceRenderInterface() {}
+/*0x08*/ virtual void Initialize(void*, void* renderContext) = 0;
+/*0x10*/ virtual void ReleaseRenderTargets() = 0;
+/*0x18*/ virtual void CreateRenderTargets() = 0;
+/*0x20*/ virtual void Render() = 0;
+/*0x28*/ virtual void* GetBackend() = 0;
+/*0x30*/ virtual void SetSize(uint32_t width, uint32_t height) = 0;
+/*0x38*/ virtual uint32_t GetWidth() = 0;
+/*0x40*/ virtual uint32_t GetHeight() = 0;
+/*0x48*/ virtual void* GetColorTargetView() = 0;
+/*0x50*/ virtual void* GetDepthStencilView() = 0;
+/*0x58*/ virtual void SetListener(void* listener) = 0;
+/*0x60*/ virtual void* GetListener() = 0;
+/*0x68*/ virtual void* WrapUserTexture(void* texture) = 0;
+/*0x70*/ virtual void* CreateTexture(const void* desc, const void* data) = 0;
+/*0x78*/ virtual void DestroyTexture(void* handle) = 0;
+/*0x80*/ virtual uint32_t GetTextureWidth(void* handle) = 0;
+/*0x88*/ virtual uint32_t GetTextureHeight(void* handle) = 0;
+/*0x90*/ virtual void* Unknown0x90(void*) = 0;
+/*0x98*/ virtual void UpdateUserTexture(void* handle, void* texture) = 0;
+/*0xa0*/ virtual void RequestClear() = 0;
+/*0xa8*/
 };
 
 namespace dx9backend
@@ -466,17 +701,25 @@ namespace dx9backend
 // ?g_pGameFaceRender@@3PEAVCGameFaceRender@@EA
 
 // size: 0xB0
-class CGameFaceRender : public CGameFaceRenderInterface
+class [[offsetcomments]] CGameFaceRender : public CGameFaceRenderInterface
 {
 public:
 /*0x00*/ // vftable
 /*0x08*/ IDirect3DDevice9*       pD3DDevice;
 /*0x10*/ HWND                    hWnd;
 /*0x18*/ dx9backend::Dx9Backend* dx8backend;
-/*0x20*/ uint8_t                 Fill[0xB0 - 0x20];
-/*0x*/
-/*0xB0*/
+/*0x20*/ void*                   pDepthStencilTarget;
+/*0x28*/ uint8_t                 userTextures[0x40];
+/*0x68*/ void*                   Unknown0x68;
+/*0x70*/ void*                   pBackend;
+/*0x78*/ void*                   pListener;
+/*0x80*/ uint32_t                width;
+/*0x84*/ uint32_t                height;
+/*0x88*/ bool                    bClearPending;
+/*0x90*/
 };
+
+SIZE_CHECK(CGameFaceRender, 0x90);
 
 // 180029D40 CGameFaceRender__UpdateDisplay 
 

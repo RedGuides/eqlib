@@ -663,7 +663,7 @@ public:
 	EQLIB_OBJECT bool CanIHit(const PlayerZoneClient*, int);
 	EQLIB_OBJECT bool IsFlyer();
 	EQLIB_OBJECT bool IsInvisible(PlayerZoneClient*, bool = false);
-	EQLIB_OBJECT bool IWasHit(EQMissileHitinfo*, LaunchSpellData*, int = 0);
+	EQLIB_OBJECT bool IWasHit(EQMissileHitinfo*, bool*, LaunchSpellData*, int = 0, int = 0);
 	EQLIB_OBJECT bool UpdatePlayerActor();
 	EQLIB_OBJECT float GetDefaultHeight(int race, unsigned char);
 	EQLIB_OBJECT float GetPlayerFloorHeight(float, float, float, unsigned char);

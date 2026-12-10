@@ -16,7 +16,6 @@
 
 namespace eqlib {
 
-class CAnimationInterface;
 
 enum EAnimationMode
 {
@@ -24,6 +23,15 @@ enum EAnimationMode
 	eAnimModeOnce,
 	eAnimModeBounce,
 	eAnimModeRepeat
+};
+
+class CAnimationInterface
+{
+public:
+	virtual float GetDuration() = 0;
+	virtual const char* GetTag() const = 0;
+	virtual int GetNumTracks() = 0;
+	virtual void EnsureLoaded() = 0;
 };
 
 } // namespace

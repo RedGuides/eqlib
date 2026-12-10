@@ -25,6 +25,7 @@ struct COLOR;
 class CLightDefinitionInterface
 {
 public:
+	virtual ~CLightDefinitionInterface() {}
 	virtual char* GetTag() = 0;
 	virtual int GetUpdateInterval() = 0;
 	virtual void SetUpdateInterval(int) = 0;

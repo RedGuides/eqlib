@@ -367,6 +367,7 @@
 #define CEverQuest__IssuePetCommand_x                              0x140294C40
 #define CEverQuest__ReportSuccessfulHeal_x                         0x1402A0EF0
 #define CEverQuest__ReportSuccessfulHit_x                          0x1402A1D00
+#define CEverQuest__StartCasting_x                                 0x1402ACF90
 
 // CGaugeWnd
 #define CGaugeWnd__Draw_x                                          0x1403F2AC0
@@ -480,7 +481,10 @@
 #define MapViewMap__vftable_x                                      0x140A6B6E8
 #define MapViewMap__Clear_x                                        0x14047C510
 #define MapViewMap__SetZoom_x                                      0x1404829B0
+#define MapViewMap__PreCalcRenderValues_x                          0x140481AD0
 #define MapViewMap__HandleLButtonDown_x                            0x14047F4B0
+#define pinstCurrentMapLine_x                                      0x140F63CA8
+#define pinstMapPanning_x                                          0x140F63C4E
 
 // CMerchantWnd
 #define CMerchantWnd__DisplayBuyOrSellPrice_x                      0x1404A5660  // CMerchantWnd__PurchasePageHandler__DisplayBuyOrSellPrice
@@ -710,6 +714,7 @@
 #define PlayerZoneClient__ChangeHeight_x                           0x14032AED0
 #define PlayerZoneClient__DoAttack_x                               0x14032BBE0
 #define PlayerZoneClient__GetLevel_x                               0x14032F300
+#define PlayerZoneClient__IWasHit_x                                0x14032FEE0
 #define PlayerZoneClient__IsValidTeleport_x                        0x140274750
 #define PlayerZoneClient__LegalPlayerRace_x                        0x1401AC970
 

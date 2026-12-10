@@ -27,6 +27,7 @@ class CThreadLoader : public TListNode<CThreadLoader>
 public:
 	virtual bool ThreadLoad() = 0;
 	virtual EMemoryPoolManagerType GetMemoryPoolManagerType() const = 0;
+	virtual ~CThreadLoader() {}
 
 	bool m_isLoading = false;
 };
@@ -163,6 +164,7 @@ public:
 class CActorGroupDefinitionManagerInterface
 {
 public:
+	virtual ~CActorGroupDefinitionManagerInterface() {}
 	virtual uint32_t GetNumDefinitions() = 0;
 	virtual CActorGroupDefinitionInterface* GetDefinition(uint32_t index) = 0;
 };
@@ -390,6 +392,8 @@ class [[offsetcomments]] CFontManager
 {
 public:
 	virtual ~CFontManager() {}
+
+	EQLIB_OBJECT CCachedFont* GetFont(int fontStyle);
 
 /*0x08*/ HDC                      hDC;
 /*0x10*/ HDC                      hSrcDC;

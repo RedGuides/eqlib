@@ -734,7 +734,7 @@ public:
 /*0x2e8*/ CTextObjectInterface* pTextObject;
 /*0x2f0*/ CXStr        NextDrawStr;
 /*0x2f8*/ bool         bSmooth;
-/*0x2fc*/ int          TargetVal;
+/*0x2fc*/ float        TargetVal;
 /*0x300*/ bool         bUseTargetVal;
 /*0x304*/
 };
@@ -1264,7 +1264,11 @@ public:
 /*0x2d0*/ CTextureAnimation*       ptaBackground;
 /*0x2d8*/ CTextureAnimation*       ptaEndCapLeft;
 /*0x2e0*/ CTextureAnimation*       ptaEndCapRight;
-/*0x2e8*/
+/*0x2e8*/ int                      Value;
+/*0x2ec*/ int                      TrackLength;
+/*0x2f0*/ int                      NumTicks;
+/*0x2f4*/ int                      ThumbOffset;
+/*0x2f8*/
 	// more ...
 };
 
@@ -1331,6 +1335,27 @@ struct [[offsetcomments]] STextLine
 /*0x1c*/ int                yTop;
 /*0x20*/ int32_t            IndexStart;
 /*0x24*/
+};
+
+struct [[offsetcomments]] STableCell
+{
+/*0x00*/ CircularArrayClass2<STextLine> Lines;
+/*0x30*/ CXRect             Rect;
+/*0x40*/
+};
+
+struct [[offsetcomments]] STable
+{
+/*0x00*/ ArrayClass2<ArrayClass2<STableCell>> Rows;
+/*0x20*/ CXStr              Caption;
+/*0x28*/ int                Width;
+/*0x2c*/ int                CellSpacing;
+/*0x30*/ int                CellPadding;
+/*0x34*/ COLORREF           BGColor;
+/*0x38*/ int                Align;
+/*0x3c*/ int                Border;
+/*0x40*/ CXStr              Summary;
+/*0x48*/
 };
 
 struct [[offsetcomments]] SLinkInfo
@@ -1816,6 +1841,7 @@ public:
 	virtual void ClearCorpses();
 	virtual void AddPlayerToList(CGroupMemberBase*);
 	virtual void AddPlayerToList(const RaidMember*);
+	virtual void Unknown0x3c8(void*, bool) {}
 	virtual void ResetComboBox();
 	virtual bool ConstructChange();
 	virtual void AddPlayerAccess(uint32_t id);
@@ -3022,22 +3048,25 @@ public:
 // CCompassWnd
 //============================================================================
 
-// Size: 0x30 @ 0x575119 2021-05-14 (live)
+using CompassShowLineFn = bool (*)(void*);
+using CompassLocationFn = void (*)(float*, float*, float*);
+
+// Size: 0x40 @ 0x1403d3be0 2026-10-19 (live)
 struct [[offsetcomments]] CompassLineSource
 {
-/*0x00*/ uint32_t     Red;
-/*0x04*/ uint32_t     Green;
-/*0x08*/ uint32_t     Blue;
-/*0x0c*/ float        Y;
-/*0x10*/ float        X;
-/*0x14*/ float        Z;
-/*0x18*/ bool         ShowLine;
-/*0x1c*/ DWORD        Unknown0x1C;
-/*0x20*/ DWORD        Unknown0x20;
-/*0x24*/ DWORD        Unknown0x24;
-/*0x28*/ DWORD        Unknown0x28;
-/*0x2c*/ DWORD        Unknown0x2C;
-/*0x30*/
+/*0x00*/ uint32_t           Red;
+/*0x04*/ uint32_t           Green;
+/*0x08*/ uint32_t           Blue;
+/*0x0c*/ float              Y;
+/*0x10*/ float              X;
+/*0x14*/ float              Z;
+/*0x18*/ bool               ShowLine;
+/*0x1c*/ int                OffsetX;
+/*0x20*/ bool               InView;
+/*0x28*/ CompassShowLineFn  ShowLineCallback;
+/*0x30*/ void*              ShowLineContext;
+/*0x38*/ CompassLocationFn  LocationCallback;
+/*0x40*/
 };
 
 inline namespace deprecated {
@@ -3071,9 +3100,9 @@ public:
 /*0x2f0*/ int                           timestamp;
 /*0x2f8*/ double                        speed;
 /*0x300*/ int                           timer;
-/*0x304*/ CompassLineSource             lineAdventure;
-/*0x338*/ ArrayClass<CompassLineSource*> lineData;
-/*0x350*/
+/*0x308*/ CompassLineSource             lineAdventure;
+/*0x348*/ ArrayClass<CompassLineSource*> lineData;
+/*0x360*/
 };
 
 inline namespace deprecated {
@@ -3458,9 +3487,31 @@ public:
 // CExtendedTargetWnd
 //============================================================================
 
-class CExtendedTargetWnd : public CSidlScreenWnd
+class [[offsetcomments]] CExtendedTargetWnd : public CSidlScreenWnd, public PopDialogHandler, public WndEventHandler
 {
 public:
+/*0x2e0*/ CGaugeWnd*         pHPGauge[MAX_EXTENDED_TARGET_SIZE];          // ETW_Gauge%d
+/*0x398*/ CGaugeWnd*         pManaGauge[MAX_EXTENDED_TARGET_SIZE];        // ETW_ManaGauge%d
+/*0x450*/ CGaugeWnd*         pEnduranceGauge[MAX_EXTENDED_TARGET_SIZE];   // ETW_STAGauge%d
+/*0x508*/ CLabel*            pHPLabel[MAX_EXTENDED_TARGET_SIZE];          // ETW_HPLabel%d
+/*0x5c0*/ CLabel*            pHPPercLabel[MAX_EXTENDED_TARGET_SIZE];      // ETW_HPPercLabel%d
+/*0x678*/ COLORREF           HPGaugeColor[MAX_EXTENDED_TARGET_SIZE];
+/*0x6d8*/ CButtonWnd*        pRoleBtn[MAX_EXTENDED_TARGET_SIZE];          // ETW_Role%d
+/*0x790*/ CLabel*            pAggroPctLbl[MAX_EXTENDED_TARGET_SIZE];      // ETW_AggroPct%d
+/*0x848*/ int                LastUpdateTimer;
+/*0x84c*/ int                ExtendedTargetCount;
+/*0x850*/ CContextMenu*      pMenu;
+/*0x858*/ CContextMenu*      pSubMenu[3];
+/*0x870*/ CContextMenu*      pSubMenuParent;
+/*0x878*/ bool               bShowManaBars;
+/*0x879*/ bool               bShowEnduranceBars;
+/*0x87a*/ bool               bShowAggroPct;
+/*0x87c*/ int                MenuItemId[30];
+/*0x8f4*/ uint32_t           Unused0x8f4;
+/*0x8f8*/ int                SelectedIndex;
+/*0x900*/ CPopDialogWnd*     pCurrentPop;
+/*0x908*/ CTextureAnimation* pRoleIconAnim[MAX_EXTENDED_TARGET_SIZE];
+/*0x9c0*/
 };
 
 //============================================================================
@@ -3741,7 +3792,7 @@ public:
 	EQLIB_OBJECT void UpdateButtons();
 	EQLIB_OBJECT void UpdateFileList();
 
-	EQLIB_OBJECT int Open(CXWnd* pWnd, int flags);
+	EQLIB_OBJECT virtual int Open(CXWnd* pWnd, int flags);
 
 /*0x2d4*/ int             Unknown0x24c;
 /*0x2d8*/ CXWnd*          pWndCaller;
@@ -4743,6 +4794,8 @@ public:
 	virtual int HandleRButtonUpAfterHeld(const CXPoint&, uint32_t) override;
 	virtual int WndNotification(CXWnd*, uint32_t, void*) override;
 	virtual void SetAttributesFromSidl(CParamScreenPiece*) override;
+	EQLIB_OBJECT virtual void SetCooldownProgress(uint32_t remaining, uint32_t total);
+	EQLIB_OBJECT virtual void UpdateItemCooldown(uint32_t remaining, uint32_t total, const ItemGlobalIndex& location);
 
 	EQLIB_OBJECT void SetInvSlot(CInvSlot*);
 
@@ -5214,6 +5267,13 @@ struct [[offsetcomments]] MapViewLine
 /*0x30*/
 };
 
+struct [[offsetcomments]] MapViewLineNode
+{
+/*0x00*/ MapViewLineNode* pNext;
+/*0x08*/ MapViewLine*     pLine;
+/*0x10*/
+};
+
 // If you see: 'eqlib::MAPLINE': redefinition; different basic types
 // Then make sure to change your code to use MapViewLine instead of MAPLINE;
 using MAPLINE DEPRECATE("Use MapViewLine instead of MAPLINE") = MapViewLine;
@@ -5262,7 +5322,7 @@ public:
 	//EQLIB_OBJECT void JoinLinesAtIntersect(bool);
 	//EQLIB_OBJECT void Load(char*);
 	//EQLIB_OBJECT void MoveLabel(MapViewLabel*, float, float, float);
-	//EQLIB_OBJECT void PreCalcRenderValues();
+	EQLIB_OBJECT void PreCalcRenderValues();
 	//EQLIB_OBJECT void RecalcLabelExtents(MapViewLabel*);
 	//EQLIB_OBJECT void RemoveLabel(MapViewLabel*);
 	//EQLIB_OBJECT void RemoveLabel();
@@ -5300,7 +5360,7 @@ public:
 /*0x334*/ bool               failedFindActive;
 /*0x338*/ CVector3           failedFindPoint;
 /*0x344*/ int                failedFindType;
-/*0x348*/ MapViewLine*       markedLines;
+/*0x348*/ MapViewLineNode*   markedLines;
 /*0x350*/ MapViewLabel*      markedLabel;
 /*0x358*/ MapViewLabel*      selectedLabel;
 /*0x360*/ int                layerFilter;              // bitmask of active layers
@@ -5938,6 +5998,7 @@ public:
 /*0x380*/ CLabel*            pAggroPctSecondaryLbl;             // PW_AggroPctSecondaryLabel
 /*0x388*/ CLabel*            pAggroNameSecondaryLbl;            // PW_AggroNameSecondaryLabel
 /*0x390*/ bool               bDrawAutoAttackRect;
+/*0x391*/ bool               bDrawAutoRangeAttackRect;
 /*0x394*/ int                LastUpdateTimer;
 /*0x398*/ int                LastFrameTimer;
 /*0x3a0*/ CStaticAnimationTemplate* pAttackIndicatorAnimTop;    // A_AttackIndicatorAnimTop

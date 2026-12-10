@@ -69,10 +69,11 @@ public:
 	virtual ~CSceneGraphInterfaceBase();
 
 	virtual EStatus CreateActorInstance(CActorDefinitionInterface*, CVector3*, CVector3*, ECollisionVolumeType,
-		float, float, float, bool, bool, bool, bool, CActorInterfaceBase**, const CCollisionGroup&) = 0;
+		float, float, float, bool, bool, bool, bool, CActorInterfaceBase**, const CCollisionGroup&, int, bool) = 0;
 	virtual EStatus DestroyActor(CActorInterfaceBase* pActor) = 0;
 	virtual CActorInterfaceBase* GetActorBaseInstance(const char* name) = 0;
 	virtual CActorInterfaceBase* GetActorBaseInstanceByName(const char* name) = 0;
+	virtual CActorInterfaceBase* GetActorBaseInstanceByDefinitionTag(const char* name) = 0;
 	virtual CActorInterfaceBase* GetFirstActor() = 0;
 	virtual CActorInterfaceBase* GetNextActor(CActorInterfaceBase* pActor) = 0;
 	virtual uint32_t GetEnvironment(float x, float y, float z, uint32_t) = 0;
@@ -99,7 +100,7 @@ class CSceneGraphInterface : public CSceneGraphInterfaceBase
 {
 public:
 	virtual EStatus CreateActorInstance(CActorDefinitionInterface*, CVector3*, CVector3*, ECollisionVolumeType,
-		float, float, float, bool, bool, bool, bool, CActorInterface**, const CCollisionGroup&) = 0;
+		float, float, float, bool, bool, bool, bool, CActorInterface**, const CCollisionGroup&, int, bool) = 0;
 	virtual EStatus CreateDuplicateActorInstance(CActorInterface*, CActorInterface**, bool) = 0;
 	virtual EStatus DestroyActor(CActorInterface*) = 0;
 	virtual CActorInterface* GetACtorInstance(const char*) = 0;
@@ -107,16 +108,16 @@ public:
 	virtual EStatus CreateDirectionalLightInstance(CLightDefinitionInterface*, CVector3*, CLightInterface**) = 0;
 	virtual EStatus CreateParticleCloudInstance(CParticleCloudDefinitionInterface*, CVector3*, CParticleCloudInterface**,
 		CParticleCloudInterface*, CParticleCloudInterface*) = 0;
-	virtual EStatus CreateParticleCloudInstance(const char*, const char*, SParticleCloudDefData*, CParticleCloudInterface**,
+	virtual EStatus CreateParticleCloudInstance(const char*, const char*, SParticleCloudDefData*, CVector3*, CParticleCloudInterface**,
 		CParticleCloudInterface*, CParticleCloudInterface*) = 0;
-	virtual EStatus CreateEnvironmentParticleCloudInstance(int, CVector3*, CParticleCloudInterface**,
+	virtual EStatus CreateEnvironmentParticleCloudInstance(int, CVector3*, int, CParticleCloudInterface**,
 		CParticleCloudInterface*, CParticleCloudInterface*, bool) = 0;
 	virtual EStatus DestroyLightInstance(CLightInterface*) = 0;
 	virtual EStatus DestroyParticleCloudInstance(CParticleCloudInterface*) = 0;
 	virtual void CreateCamera(CCameraInterface**) = 0;
 	virtual void ReleaseCamera(CCameraInterface*) = 0;
 	virtual void SetSky(CSkyInterface*) = 0;
-	virtual void GetNearestPlayersInView(CVector3&, float, EActorType, VALIDATIONCALLBACKPTR, RANGECALLBACKPTR,
+	virtual void GetNearestPlayersInView(CVector3&, float, EActorType, int, VALIDATIONCALLBACKPTR, RANGECALLBACKPTR,
 		RANGECALLBACKPTR, GENERICCOLLISIONPTR) = 0;
 	virtual void UpdateVisibleActorList(CVector3&, float, EActorType) = 0;
 	virtual void ProcessVisibleActorList(VALIDATIONCALLBACKPTR) = 0;
@@ -150,6 +151,12 @@ public:
 	virtual int ClearandFlagAreasAt(CVector3*) = 0;
 	virtual bool AreaAPVOptimizationsOn() const = 0;
 	virtual void SetAreaPortalOptimizations(bool) = 0;
+	virtual void Unknown0x238() = 0;
+	virtual const RGB& GetGlobalAmbientFloat() = 0;
+	virtual const RGB& GetGlobalBounceFloat() = 0;
+	virtual const RGB& GetVisionAmbientFloat() = 0;
+	virtual const RGB& GetConstantAmbientFloat() = 0;
+	virtual bool IsDynamicLod() const = 0;
 };
 
 //============================================================================

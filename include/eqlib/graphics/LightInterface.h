@@ -38,6 +38,7 @@ public:
 	virtual void SetPrimaryPlayerTorchFlag(bool) = 0;
 	virtual EStatus Move(CVector3*) = 0;
 	virtual void GetPosition(CVector3*) = 0;
+	virtual ~CLightInterface() {}
 };
 
 //============================================================================
