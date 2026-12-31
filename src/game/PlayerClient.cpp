@@ -46,12 +46,12 @@ PlayerClient* PlayerClient::GetEncounterLockOwner() const
 		return nullptr;
 	}
 
-	PlayerHashTable& hashtable = pSpawnManager->m_hashTable;
-	for (PlayerHashTable::Node* node = hashtable.m_table[LockID % hashtable.TABLE_SIZE]; node; node = node->m_next)
+	// The hash table can have the player's corpse instead of the player.
+	for (PlayerClient* pSpawn = pSpawnManager->FirstSpawn; pSpawn; pSpawn = pSpawn->GetNext())
 	{
-		if (node->m_hashKey == LockID)
+		if (pSpawn->HashKey == LockID && pSpawn->Type != SPAWN_CORPSE)
 		{
-			return node->m_value;
+			return pSpawn;
 		}
 	}
 
