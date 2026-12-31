@@ -193,6 +193,7 @@ public:
 /*0x01e8*/ virtual void EnableEcosystemAudit(bool) = 0;
 /*0x01ec*/ virtual bool EcosystemAuditEnabled() = 0;
 /*0x01f0*/ virtual void SaveZoneParameters(const char*, const char*, SEQZoneParameters*) = 0;
+/*0x01f4*/ virtual ~CTerrainSystemInterface() {}
 };
 
 //============================================================================

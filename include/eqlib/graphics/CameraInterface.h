@@ -17,6 +17,7 @@
 #include "eqlib/game/MathTypes.h"
 #include "eqlib/game/PlayerClient.h"
 #include "eqlib/graphics/GraphicsEngine.h"
+#include "eqlib/SizeChecks.h"
 
 #include "glm/vec2.hpp"
 #include "glm/vec3.hpp"
@@ -33,6 +34,7 @@ class CCamera;
 class CCameraInterface
 {
 public:
+	virtual ~CCameraInterface() {}
 	virtual CCamera* AsCamera() = 0;
 	virtual void SetNearClipPlane(float) = 0;
 	virtual float GetNearClipPlane() = 0;
@@ -42,7 +44,7 @@ public:
 	virtual float GetActorFarClipPlane() = 0;
 	virtual void SetShadowFarClipPlane(float) = 0;
 	virtual void SetZoneObjectFarClipPlane(float) = 0;
-	virtual void SetViewAngles(float, float) = 0;
+	virtual void SetViewAngles(float, float, float) = 0;
 	virtual void SetRenderWindow(RECT*) = 0;
 	virtual float GetRenderBufferWidth() = 0;
 	virtual float GetRenderBufferHeight() = 0;
@@ -70,8 +72,9 @@ public:
 };
 
 //----------------------------------------------------------------------------
+constexpr size_t CCamera_size = 0xD8; // @sizeof(CCamera) :: 2026-12-03 (live) @ 0x18009BB15
 
-class CCamera : public CCameraInterface
+class [[offsetcomments]] CCamera : public CCameraInterface
 {
 public:
 /*0x008*/ float halfViewAngle;
@@ -98,13 +101,14 @@ public:
 /*0x094*/ glm::vec3 worldToImageYAxisCotAspect;
 /*0x0a0*/ glm::vec3 normMultiplier;
 /*0x0ac*/ glm::vec2 eyeInvMultiplier;
-/*0x0b8*/ glm::vec3 orientation;
-/*0x0c4*/ glm::vec3 position;
-/*0x0d0*/ uint32_t renderWidth;
-/*0x0d4*/ uint32_t renderHeight;
-/*0x0d8*/ uint32_t associatedActor;
-/*0x0dc*/
+/*0x0b4*/ glm::vec3 orientation;
+/*0x0c0*/ glm::vec3 position;
+/*0x0cc*/ uint32_t renderWidth;
+/*0x0d0*/ uint32_t renderHeight;
+/*0x0d4*/ uint32_t associatedActor;
+/*0x0d8*/
 };
+SIZE_CHECK(CCamera, CCamera_size);
 
 //============================================================================
 

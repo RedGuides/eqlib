@@ -1350,7 +1350,7 @@ public:
 	EQLIB_OBJECT void eqspa_locate_corpse();
 	EQLIB_OBJECT void eqspa_movement_rate(int);
 	EQLIB_OBJECT void HandleSpecialPCAffects(int);
-	EQLIB_OBJECT void HitBySpell(EQMissileHitinfo*);
+	EQLIB_OBJECT bool HitBySpell(EQMissileHitinfo*, LaunchSpellData*, bool*, int, int);
 	EQLIB_OBJECT void IAmDead(EQMissileHitinfo*, int);
 	EQLIB_OBJECT void InitInnates(unsigned int, unsigned int);
 	EQLIB_OBJECT void InitMyLanguages();

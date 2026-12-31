@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "eqlib/SizeChecks.h"
 #include "eqlib/game/MathTypes.h"
 #include "eqlib/graphics/GraphicsEngine.h"
 
@@ -25,15 +26,42 @@ namespace eqlib {
 class CMathInterface
 {
 public:
-	virtual float Sin(float) = 0;
-	virtual float Cos(float) = 0;
-	virtual float FastSin(float) = 0;
-	virtual float FastCos(float) = 0;
+	virtual ~CMathInterface() {}
+	virtual float Sin(float angle512) = 0;
+	virtual float Cos(float angle512) = 0;
+	virtual float FastSin(float angle512) = 0;
+	virtual float FastCos(float angle512) = 0;
 	virtual float Sqrt(float) = 0;
 	virtual float InvSqrt(float) = 0;
-	virtual float AngleArcTan(float) = 0;
-	virtual void CalculateRotationCoefficients(float, float, float, float*) = 0;
+	virtual float AngleArcTan(float y, float x, int* exact) = 0;
+	virtual void CalculateRotationCoefficients(float, float, float, float* matrix3x3) = 0;
 };
+
+//----------------------------------------------------------------------------
+struct [[offsetcomments]] SArcTanNode
+{
+/*0x00*/ float                   tangent;
+/*0x04*/ float                   cotangent;
+/*0x08*/ SArcTanNode*            pLess;
+/*0x10*/ SArcTanNode*            pGreater;
+/*0x18*/
+};
+
+//----------------------------------------------------------------------------
+constexpr size_t CMath_size = 0x1C08; // @sizeof(CMath) :: 2026-12-03 (live) @ 0x180019F05
+
+class [[offsetcomments]] CMath : public CMathInterface
+{
+public:
+	SArcTanNode* GetArcTanRoot() { return &arcTanNodes[64]; }
+
+/*0x0000*/ // vftable
+/*0x0008*/ float                   cosTable[512];
+/*0x0808*/ float                   sinTable[512];
+/*0x1008*/ SArcTanNode             arcTanNodes[128];
+/*0x1c08*/
+};
+SIZE_CHECK(CMath, CMath_size);
 
 //============================================================================
 
