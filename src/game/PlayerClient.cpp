@@ -41,27 +41,29 @@ const char* PlayerClient::GetRaceString() const
 
 PlayerClient* PlayerClient::GetEncounterLockOwner() const
 {
-	if (LockID == 0 || !pSpawnManager)
-	{
+	if (LockID == 0 || (LockID >> 48) != 0 || !pSpawnManager)
 		return nullptr;
+
+	const PlayerHashTable& hashtable = pSpawnManager->m_hashTable;
+	if (hashtable.m_count != 0)
+	{
+		for (PlayerHashTable::Node* node = hashtable.m_table[LockID % hashtable.TABLE_SIZE]; node; node = node->m_hashNext)
+		{
+			if (node->m_hashKey == LockID)
+			{
+				if (node->m_value && node->m_value->Type < SPAWN_CORPSE)
+					return node->m_value;
+				break;
+			}
+		}
 	}
 
-	PlayerHashTable& hashtable = pSpawnManager->m_hashTable;
-	for (PlayerHashTable::Node* node = hashtable.m_table[LockID % hashtable.TABLE_SIZE]; node; node = node->m_hashNext)
+	// A player and their corpses share a HashKey, and the table only keeps the last one added.
+	// The client gives up here, but the live player may still be in the spawn list.
+	for (PlayerClient* pSpawn = pSpawnManager->FirstSpawn; pSpawn; pSpawn = pSpawn->GetNext())
 	{
-		if (node->m_hashKey == LockID)
-		{
-			PlayerClient* pOwner = node->m_value;
-
-			// A player's corpse has the same key and can replace them in the table.
-			if (pOwner->Type == SPAWN_CORPSE)
-			{
-				std::string name = pOwner->Name;
-				return pSpawnManager->GetSpawnByName(name.substr(0, name.find("'s corpse")).c_str());
-			}
-
-			return pOwner;
-		}
+		if (pSpawn->HashKey == LockID && pSpawn->Type < SPAWN_CORPSE)
+			return pSpawn;
 	}
 
 	return nullptr;
