@@ -2574,7 +2574,7 @@ public:
 
 class CSpellGemWnd;
 
-// size: 0x3e0
+// size: 0x3f8
 class [[offsetcomments]] CCastSpellWnd : public CSidlScreenWnd, public PopDialogHandler, public WndEventHandler
 {
 	FORCE_SYMBOLS
@@ -2642,16 +2642,19 @@ public:
 /*0x388*/ CTileLayoutWnd*      pSpellGemLayout;                // CSPW_SpellGemLayout
 /*0x390*/ CXWnd*               pHorizontalBook;                // CSPW_HorizontalOrientationBook
 /*0x398*/ CXWnd*               pVerticalBook;                  // CSPW_VerticalOrientationBook
-/*0x3a0*/ ArrayClass<SpellCategoryMajor*> CategorizedSpells;
-/*0x3b8*/ int                  SpellSelectMenuID;
-/*0x3bc*/ int                  GemMemming;
-/*0x3c0*/ int                  LoadoutMenu;
-/*0x3c4*/ int                  SaveLoadoutIndex;
-/*0x3c8*/ CContextMenu*        pMainMenu;
-/*0x3d0*/ CContextMenu*        pLoadMenu;
-/*0x3d8*/ CContextMenu*        pSaveMenu;
-/*0x3e0*/ CContextMenu*        pDeleteMenu;
-/*0x3e8*/
+/*0x3a0*/ bool                 bIsCasterClass;
+/*0x3a4*/ int                  LastCastGem;                    // -1 until a gem is cast
+/*0x3a8*/ uint32_t             LastCastTime;
+/*0x3b0*/ ArrayClass<SpellCategoryMajor*> CategorizedSpells;
+/*0x3c8*/ int                  SpellSelectMenuID;
+/*0x3cc*/ int                  GemMemming;
+/*0x3d0*/ int                  LoadoutMenu;
+/*0x3d4*/ int                  SaveLoadoutIndex;
+/*0x3d8*/ CContextMenu*        pMainMenu;
+/*0x3e0*/ CContextMenu*        pLoadMenu;
+/*0x3e8*/ CContextMenu*        pSaveMenu;
+/*0x3f0*/ CContextMenu*        pDeleteMenu;
+/*0x3f8*/
 };
 
 inline namespace deprecated {
