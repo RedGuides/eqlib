@@ -46,12 +46,21 @@ PlayerClient* PlayerClient::GetEncounterLockOwner() const
 		return nullptr;
 	}
 
-	// The hash table can have the player's corpse instead of the player.
-	for (PlayerClient* pSpawn = pSpawnManager->FirstSpawn; pSpawn; pSpawn = pSpawn->GetNext())
+	PlayerHashTable& hashtable = pSpawnManager->m_hashTable;
+	for (PlayerHashTable::Node* node = hashtable.m_table[LockID % hashtable.TABLE_SIZE]; node; node = node->m_hashNext)
 	{
-		if (pSpawn->HashKey == LockID && pSpawn->Type != SPAWN_CORPSE)
+		if (node->m_hashKey == LockID)
 		{
-			return pSpawn;
+			PlayerClient* pOwner = node->m_value;
+
+			// A player's corpse has the same key and can replace them in the table.
+			if (pOwner->Type == SPAWN_CORPSE)
+			{
+				std::string name = pOwner->Name;
+				return pSpawnManager->GetSpawnByName(name.substr(0, name.find("'s corpse")).c_str());
+			}
+
+			return pOwner;
 		}
 	}
 
