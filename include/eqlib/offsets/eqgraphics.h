@@ -21,6 +21,7 @@
 #define __eqgraphics_fopen_x                                       0x180285BA4
 
 #define CEQGBitmap__GetFirstBitmap_x                               0x180003250
+#define CEQGBitmap__LoadD3DTexture_x                               0x180003400
 
 #define CParticleSystem__Render_x                                  0x1800B3FE0
 #define CParticleSystem__CreateSpellEmitter_x                      0x1800A3A80

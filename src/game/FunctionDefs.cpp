@@ -2156,6 +2156,7 @@ FUNCTION_AT_ADDRESS(unsigned int, LoginServerAPI::JoinServer(int, void*, int), E
 //----------------------------------------------------------------------------
 
 FUNCTION_AT_ADDRESS(CEQGBitmap*, CEQGBitmap::GetFirstBitmap(), CEQGBitmap__GetFirstBitmap);
+FUNCTION_AT_ADDRESS(int, CEQGBitmap::LoadD3DTexture(bool), CEQGBitmap__LoadD3DTexture);
 
 #if HAS_DIRECTX_11
 //----------------------------------------------------------------------------

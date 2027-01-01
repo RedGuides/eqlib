@@ -1545,6 +1545,7 @@ void InitializeEQGameOffsets()
 // EQGraphicsDX9.dll Offsets
 uintptr_t __eqgraphics_fopen = 0;
 uintptr_t CEQGBitmap__GetFirstBitmap = 0;
+uintptr_t CEQGBitmap__LoadD3DTexture = 0;
 uintptr_t CParticleSystem__Render = 0;
 uintptr_t CParticleSystem__CreateSpellEmitter = 0;
 uintptr_t CRender__RenderScene = 0;
@@ -1566,6 +1567,7 @@ void InitializeEQGraphicsOffsets(uintptr_t BaseAddress)
 
 	__eqgraphics_fopen = FixEQGraphicsOffset(__eqgraphics_fopen_x);
 	CEQGBitmap__GetFirstBitmap = FixEQGraphicsOffset(CEQGBitmap__GetFirstBitmap_x);
+	CEQGBitmap__LoadD3DTexture = FixEQGraphicsOffset(CEQGBitmap__LoadD3DTexture_x);
 	CParticleSystem__Render = FixEQGraphicsOffset(CParticleSystem__Render_x);
 	CParticleSystem__CreateSpellEmitter = FixEQGraphicsOffset(CParticleSystem__CreateSpellEmitter_x);
 	CRender__RenderScene = FixEQGraphicsOffset(CRender__RenderScene_x);
@@ -1586,6 +1588,7 @@ void CleanupEQGraphicsOffsets()
 
 	__eqgraphics_fopen = 0;
 	CEQGBitmap__GetFirstBitmap = 0;
+	CEQGBitmap__LoadD3DTexture = 0;
 	CParticleSystem__Render = 0;
 	CParticleSystem__CreateSpellEmitter = 0;
 	CRender__RenderScene = 0;
