@@ -566,6 +566,46 @@ public:
 
 #endif
 
+// One row of racedata.txt.
+class [[offsetcomments]] CRaceGenderInfo
+{
+public:
+	enum RaceFlags
+	{
+		Flag_None                     = 0x00,
+		Flag_IsBoat                   = 0x01,
+		Flag_IsZoneControlledBoat     = 0x02,
+		Flag_HasParentAnimations      = 0x04,
+		Flag_IsNewRace                = 0x08,
+		Flag_IsBoatCastingAllowed     = 0x10,
+		Flag_IsPlayerRace             = 0x20,
+	};
+
+/*0x00*/ char m_tag[0x18];
+/*0x18*/ int  m_race;
+/*0x1c*/ int  m_gender;
+/*0x20*/ int  m_fallbackRace;
+/*0x24*/ int  m_flags;
+/*0x28*/
+};
+
+class [[offsetcomments]] CRaceGenderInfoManager
+{
+public:
+	using RaceGenderInfoTable = ObjectHashTable<CRaceGenderInfo, uint32_t>;
+
+	EQLIB_OBJECT static CRaceGenderInfoManager& Instance();
+
+	// Keys are not unique, so this also compares race and gender. Null if there is no entry.
+	EQLIB_OBJECT RaceGenderInfoTable::Node* FindRaceGenderInfo(EQRace race, int gender);
+
+	// Copies the tag for race and gender into tag; HUM or HUF if there is none.
+	EQLIB_OBJECT void GetTagFromRaceGender(char* tag, EQRace race, int gender);
+
+/*0x00*/ RaceGenderInfoTable m_raceGenderInfo; // key is race + gender
+/*0x18*/
+};
+
 EQLIB_OBJECT char* build_token_string_PARAM(char* pBuffer, int token,
 	const char* param0 = nullptr,
 	const char* param1 = nullptr,
